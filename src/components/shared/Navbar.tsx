@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 
 import { authClient } from "@/lib/auth-client";
+import { normalizeRole, ROLE_DASHBOARD, ROLE_LABELS } from "@/lib/roles";
 import { cn } from "@/lib/utils";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { buttonVariants } from "@/components/ui/button";
@@ -31,33 +32,6 @@ const NAV_LINKS = [
   { label: "Services", href: "/services" },
   { label: "How It Works", href: "/about" },
 ];
-
-export type UserRole = "customer" | "technician" | "admin";
-
-/** Human-readable label for each role badge. */
-const ROLE_LABELS: Record<UserRole, string> = {
-  customer: "Customer",
-  technician: "Technician",
-  admin: "Admin",
-};
-
-/** Dashboard route for each role. */
-const ROLE_DASHBOARD: Record<UserRole, string> = {
-  customer: "/dashboard/customer",
-  technician: "/dashboard/technician",
-  admin: "/dashboard/admin",
-};
-
-/**
- * Read the user's role from the session.
- * Better Auth's default user schema has no role field yet, so this safely
- * falls back to "customer" until a real role field is added to the session.
- */
-function getUserRole(user: unknown): UserRole {
-  const role = (user as { role?: unknown } | null | undefined)?.role;
-  const value = typeof role === "string" ? role.toLowerCase() : "";
-  return value === "technician" || value === "admin" ? value : "customer";
-}
 
 /** Turn a name like "John Smith" into initials like "JS" for the avatar. */
 function getInitials(name?: string | null, email?: string | null): string {
@@ -85,7 +59,7 @@ export default function Navbar() {
   // Live Better Auth session: updates automatically on sign-in / sign-out.
   const { data: session, isPending } = authClient.useSession();
   const user = session?.user;
-  const role = getUserRole(user);
+  const role = normalizeRole(user);
   const displayName =
     user?.name?.trim() || user?.email?.split("@")[0] || "User";
 

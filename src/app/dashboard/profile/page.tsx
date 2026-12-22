@@ -1,9 +1,289 @@
-// TODO: build the update-profile form here.
+"use client";
+
+import { useEffect, useState, type FormEvent } from "react";
+import { useRouter } from "next/navigation";
+import { CircleAlert, Loader2 } from "lucide-react";
+import { toast } from "sonner";
+
+import { authClient } from "@/lib/auth-client";
+import { normalizeRole, ROLE_LABELS } from "@/lib/roles";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+
+/** The user fields this page needs (a slice of the session user). */
+interface ProfileUser {
+  name: string;
+  email: string;
+  image?: string | null;
+  phone?: string | null;
+  area?: string | null;
+  bio?: string | null;
+}
+
 export default function ProfilePage() {
+  const router = useRouter();
+  const { data: session, isPending } = authClient.useSession();
+  const user = session?.user;
+
+  // Signed-out visitors go to sign-in first (and come back here afterwards).
+  useEffect(() => {
+    if (!isPending && !user) {
+      router.replace("/sign-in?callbackUrl=/dashboard/profile");
+    }
+  }, [isPending, user, router]);
+
+  if (isPending) {
+    return <ProfileSkeleton />;
+  }
+
+  if (!user) {
+    return null; // redirecting…
+  }
+
+  // The form mounts only once the session user is known, so its inputs can
+  // start from the saved values (no effect-based prefill needed).
+  return <ProfileForm user={user} />;
+}
+
+function ProfileForm({ user }: { user: ProfileUser }) {
+  const router = useRouter();
+  const role = normalizeRole(user);
+
+  const [name, setName] = useState(user.name ?? "");
+  const [image, setImage] = useState(user.image ?? "");
+  const [phone, setPhone] = useState(user.phone ?? "");
+  const [area, setArea] = useState(user.area ?? "");
+  const [bio, setBio] = useState(user.bio ?? "");
+  const [nameError, setNameError] = useState<string | undefined>(undefined);
+  const [loading, setLoading] = useState(false);
+
+  const trimmedImage = image.trim();
+  const initials = (name.trim() || user.email)
+    .split(/\s+/)
+    .map((part) => part[0])
+    .slice(0, 2)
+    .join("")
+    .toUpperCase();
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    if (!name.trim()) {
+      setNameError("Name is required.");
+      return;
+    }
+    setNameError(undefined);
+
+    setLoading(true);
+    // Note: `role` is deliberately NOT sent here. Profile editing can never
+    // change a user's role (the server also strips it if it ever arrives).
+    const { error } = await authClient.updateUser({
+      name: name.trim(),
+      image: trimmedImage || undefined,
+      phone: phone.trim(),
+      area: area.trim(),
+      bio: bio.trim(),
+    });
+
+    if (error) {
+      toast.error("Could not update your profile. Please try again.");
+      setLoading(false);
+      return;
+    }
+
+    toast.success("Profile updated successfully.");
+    setLoading(false);
+    router.refresh();
+  }
+
   return (
-    <main className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-      <h1 className="text-3xl font-bold tracking-tight text-slate-900">Profile</h1>
-      <p className="mt-3 text-slate-500">This page is under construction.</p>
+    <main className="mx-auto w-full max-w-2xl px-4 py-10 sm:px-6 sm:py-14">
+      <h1 className="sr-only">Profile</h1>
+      <Card className="shadow-lg shadow-slate-900/5">
+        <CardHeader>
+          <CardTitle className="text-2xl font-bold">Profile</CardTitle>
+          <CardDescription>
+            Update your name and contact details. Your role is managed by
+            FixMate and cannot be changed here.
+          </CardDescription>
+        </CardHeader>
+
+        <CardContent>
+          <form onSubmit={handleSubmit} noValidate className="space-y-5">
+            {/* Avatar preview + identity */}
+            <div className="flex items-center gap-4">
+              <Avatar size="lg">
+                {trimmedImage ? (
+                  <AvatarImage src={trimmedImage} alt={name.trim() || user.email} />
+                ) : null}
+                <AvatarFallback className="bg-indigo-50 font-semibold text-[#4F46E5]">
+                  {initials}
+                </AvatarFallback>
+              </Avatar>
+              <div className="min-w-0">
+                <p className="truncate font-semibold text-slate-900">
+                  {name.trim() || user.email}
+                </p>
+                <p className="truncate text-sm text-slate-500">{user.email}</p>
+              </div>
+            </div>
+
+            {/* Full name */}
+            <div className="space-y-2">
+              <Label htmlFor="profile-name">Full Name</Label>
+              <Input
+                id="profile-name"
+                type="text"
+                value={name}
+                onChange={(event) => {
+                  setName(event.target.value);
+                  setNameError(undefined);
+                }}
+                autoComplete="name"
+                placeholder="Your full name"
+                disabled={loading}
+                aria-invalid={Boolean(nameError)}
+                aria-describedby={nameError ? "profile-name-error" : undefined}
+                className="h-10"
+              />
+              <FieldError id="profile-name-error" message={nameError} />
+            </div>
+
+            {/* Profile image URL */}
+            <div className="space-y-2">
+              <Label htmlFor="profile-image">Profile Image URL</Label>
+              <Input
+                id="profile-image"
+                type="url"
+                value={image}
+                onChange={(event) => setImage(event.target.value)}
+                autoComplete="off"
+                placeholder="https://…"
+                disabled={loading}
+                className="h-10"
+              />
+            </div>
+
+            {/* Phone + area */}
+            <div className="grid gap-5 sm:grid-cols-2">
+              <div className="space-y-2">
+                <Label htmlFor="profile-phone">Phone</Label>
+                <Input
+                  id="profile-phone"
+                  type="tel"
+                  value={phone}
+                  onChange={(event) => setPhone(event.target.value)}
+                  autoComplete="tel"
+                  placeholder="e.g. 01XXX-XXXXXX"
+                  disabled={loading}
+                  className="h-10"
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="profile-area">Area</Label>
+                <Input
+                  id="profile-area"
+                  type="text"
+                  value={area}
+                  onChange={(event) => setArea(event.target.value)}
+                  autoComplete="off"
+                  placeholder="e.g. Mirpur, Dhaka"
+                  disabled={loading}
+                  className="h-10"
+                />
+              </div>
+            </div>
+
+            {/* Bio */}
+            <div className="space-y-2">
+              <Label htmlFor="profile-bio">Bio</Label>
+              <textarea
+                id="profile-bio"
+                value={bio}
+                onChange={(event) => setBio(event.target.value)}
+                autoComplete="off"
+                placeholder="A sentence or two about yourself…"
+                disabled={loading}
+                rows={4}
+                className="flex w-full rounded-lg border border-input bg-transparent px-3 py-2 text-sm transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50"
+              />
+            </div>
+
+            {/* Role: read-only. Managed by FixMate admins, never editable. */}
+            <div className="space-y-2">
+              <span className="text-sm leading-none font-medium">Role</span>
+              <div className="flex flex-wrap items-center gap-3 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5">
+                <span className="inline-flex rounded-full bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-[#4F46E5] ring-1 ring-indigo-100">
+                  {ROLE_LABELS[role]}
+                </span>
+                <span className="text-xs text-slate-500">
+                  Managed by FixMate — cannot be changed from your profile.
+                </span>
+              </div>
+            </div>
+
+            <Button
+              type="submit"
+              disabled={loading}
+              className="h-11 w-full rounded-full bg-[#4F46E5] text-white hover:bg-[#4338CA] sm:w-auto sm:px-8"
+            >
+              {loading ? (
+                <>
+                  <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+                  Saving…
+                </>
+              ) : (
+                "Save Changes"
+              )}
+            </Button>
+          </form>
+        </CardContent>
+      </Card>
+    </main>
+  );
+}
+
+/** Small red validation message shown under a field. */
+function FieldError({ id, message }: { id: string; message?: string }) {
+  if (!message) return null;
+  return (
+    <p id={id} className="flex items-center gap-1.5 text-xs font-medium text-red-600">
+      <CircleAlert className="size-3.5 shrink-0" aria-hidden="true" />
+      {message}
+    </p>
+  );
+}
+
+/** Shown while the session is loading (avoids flashing an empty form). */
+function ProfileSkeleton() {
+  return (
+    <main
+      className="mx-auto w-full max-w-2xl px-4 py-10 sm:px-6 sm:py-14"
+      aria-hidden="true"
+    >
+      <div className="rounded-xl bg-white p-6 shadow-lg shadow-slate-900/5 ring-1 ring-foreground/10">
+        <div className="h-7 w-32 animate-pulse rounded bg-slate-100" />
+        <div className="mt-3 h-4 w-72 max-w-full animate-pulse rounded bg-slate-100" />
+        <div className="mt-6 space-y-4">
+          <div className="flex items-center gap-4">
+            <div className="size-10 animate-pulse rounded-full bg-slate-100" />
+            <div className="h-5 w-44 animate-pulse rounded bg-slate-100" />
+          </div>
+          <div className="h-10 animate-pulse rounded-lg bg-slate-100" />
+          <div className="h-10 animate-pulse rounded-lg bg-slate-100" />
+          <div className="h-24 animate-pulse rounded-lg bg-slate-100" />
+          <div className="h-11 w-40 animate-pulse rounded-full bg-slate-100" />
+        </div>
+      </div>
     </main>
   );
 }
