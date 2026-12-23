@@ -35,7 +35,7 @@ export default function PaymentCancelPage() {
             className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#4F46E5] px-6 text-sm font-medium text-white transition-colors hover:bg-[#4338CA] focus-visible:ring-2 focus-visible:ring-[#4F46E5]/40 focus-visible:outline-none"
           >
             <RotateCcw className="size-4" aria-hidden="true" />
-            Return to My Bookings
+            Try Again
           </Link>
           <Link
             href="/services"

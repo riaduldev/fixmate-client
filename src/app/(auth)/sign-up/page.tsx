@@ -125,29 +125,34 @@ export default function SignUpPage() {
     }
 
     setLoading(true);
-    const { error } = await authClient.signUp.email({
-      name: name.trim(),
-      email: email.trim(),
-      password,
-      role,
-    });
+    try {
+      const { error } = await authClient.signUp.email({
+        name: name.trim(),
+        email: email.trim(),
+        password,
+        role,
+      });
 
-    if (error) {
-      // Show a friendly message only — never raw server error details.
-      const message = error.message?.toLowerCase() ?? "";
-      if (message.includes("already")) {
-        setErrors({ email: "This email is already registered." });
-        toast.error("This email is already registered. Try signing in instead.");
-      } else {
-        toast.error("Could not create your account. Please try again.");
+      if (error) {
+        // Show a friendly message only — never raw server error details.
+        const message = error.message?.toLowerCase() ?? "";
+        if (message.includes("already")) {
+          setErrors({ email: "This email is already registered." });
+          toast.error("This email is already registered. Try signing in instead.");
+        } else {
+          toast.error("Could not create your account. Please try again.");
+        }
+        return;
       }
-      setLoading(false);
-      return;
-    }
 
-    toast.success("Account created. Welcome to FixMate!");
-    router.push(ROLE_DASHBOARD[role]);
-    router.refresh();
+      toast.success("Account created. Welcome to FixMate!");
+      // Full navigation so the fresh session cookie is used everywhere.
+      window.location.assign(ROLE_DASHBOARD[role]);
+    } catch {
+      toast.error("Could not create your account. Check your connection and try again.");
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (

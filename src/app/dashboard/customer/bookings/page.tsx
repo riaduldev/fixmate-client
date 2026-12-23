@@ -60,8 +60,11 @@ export default function CustomerBookingsPage() {
       // The backend creates the Stripe Checkout session; we only follow
       // the URL it returns. Payment status is updated by its webhook.
       const { url } = await authFetch<{ url: string }>(
-        `/api/payments/checkout/${booking.id}`,
-        { method: "POST" }
+        "/api/payments/create-checkout-session",
+        {
+          method: "POST",
+          body: JSON.stringify({ bookingId: booking.id }),
+        }
       );
       window.location.assign(url);
     } catch (requestError) {

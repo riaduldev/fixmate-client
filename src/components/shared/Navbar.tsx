@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import {
   ChevronDown,
   LayoutDashboard,
@@ -43,7 +43,6 @@ function isActiveRoute(pathname: string | null, href: string): boolean {
 
 export default function Navbar() {
   const pathname = usePathname();
-  const router = useRouter();
 
   // Live Better Auth session: updates automatically on sign-in / sign-out.
   const { data: session, isPending } = authClient.useSession();
@@ -73,8 +72,9 @@ export default function Navbar() {
       return;
     }
     setMobileOpen(false);
-    router.push("/");
-    router.refresh();
+    // Full reload: drops every cached session value from the page.
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- required after sign-out
+    window.location.assign("/");
   }
 
   // Shared styles for the Sign Up call-to-action (desktop + mobile).

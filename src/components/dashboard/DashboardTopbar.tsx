@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { ChevronDown, LogOut, Menu, UserRound } from "lucide-react";
 import { toast } from "sonner";
 
@@ -34,7 +33,6 @@ export default function DashboardTopbar({
   role,
   onOpenSidebar,
 }: DashboardTopbarProps) {
-  const router = useRouter();
   const displayName = user.name.trim() || user.email.split("@")[0] || "User";
 
   async function handleSignOut() {
@@ -43,8 +41,9 @@ export default function DashboardTopbar({
       toast.error("Could not sign out. Please try again.");
       return;
     }
-    router.push("/");
-    router.refresh();
+    // Full reload: drops every cached session value from the page.
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- required after sign-out
+    window.location.assign("/");
   }
 
   return (

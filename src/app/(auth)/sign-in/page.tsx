@@ -93,35 +93,41 @@ function SignInForm() {
     }
 
     setLoading(true);
-    const { data, error } = await authClient.signIn.email({
-      email: email.trim(),
-      password,
-    });
+    try {
+      const { data, error } = await authClient.signIn.email({
+        email: email.trim(),
+        password,
+      });
 
-    if (error) {
-      // Friendly message only — never show raw server error details.
-      const code = error.code?.toLowerCase() ?? "";
-      const message = error.message?.toLowerCase() ?? "";
-      if (code.includes("invalid") || message.includes("invalid")) {
-        toast.error("Invalid email or password.");
-      } else {
-        toast.error("Could not sign in. Please try again.");
+      if (error) {
+        // Friendly message only — never show raw server error details.
+        const code = error.code?.toLowerCase() ?? "";
+        const message = error.message?.toLowerCase() ?? "";
+        if (code.includes("invalid") || message.includes("invalid")) {
+          toast.error("Invalid email or password.");
+        } else {
+          toast.error("Could not sign in. Please try again.");
+        }
+        return;
       }
+
+      // Work out the role from the signed-in user (never from the form),
+      // then honour a safe ?callbackUrl= or fall back to the role dashboard.
+      // (data.user is normally present; getSession() is a safety net.)
+      const signedInUser =
+        data?.user ?? (await authClient.getSession()).data?.user;
+      const role = normalizeRole(signedInUser);
+      const target = getSafeRedirectTarget(callbackUrl, role);
+
+      toast.success("Welcome back!");
+      // A full navigation guarantees the new session cookie is picked up by
+      // every layout and never leaves the form stuck in its loading state.
+      window.location.assign(target);
+    } catch {
+      toast.error("Could not sign in. Check your connection and try again.");
+    } finally {
       setLoading(false);
-      return;
     }
-
-    // Work out the role from the signed-in user (never from the form),
-    // then honour a safe ?callbackUrl= or fall back to the role dashboard.
-    // (data.user is normally present; getSession() is a safety net.)
-    const signedInUser =
-      data?.user ?? (await authClient.getSession()).data?.user;
-    const role = normalizeRole(signedInUser);
-    const target = getSafeRedirectTarget(callbackUrl, role);
-
-    toast.success("Welcome back!");
-    router.push(target);
-    router.refresh();
   }
 
   return (

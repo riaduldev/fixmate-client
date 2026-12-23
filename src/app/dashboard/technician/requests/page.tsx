@@ -233,6 +233,20 @@ export default function TechnicianRequestsPage() {
                         Mark Completed
                       </Button>
                     )}
+
+                    {booking.status === "completed" && (
+                      <span
+                        className={
+                          booking.paymentStatus === "paid"
+                            ? "inline-flex items-center rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-medium text-emerald-700 ring-1 ring-emerald-200"
+                            : "inline-flex items-center rounded-full bg-amber-50 px-3 py-1.5 text-xs font-medium text-amber-700 ring-1 ring-amber-200"
+                        }
+                      >
+                        {booking.paymentStatus === "paid"
+                          ? "Payment received"
+                          : "Awaiting customer payment"}
+                      </span>
+                    )}
                   </div>
                 </div>
               </li>
