@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Loader2, Search, Users } from "lucide-react";
+import { BadgeCheck, Loader2, Search, Users } from "lucide-react";
 import { toast } from "sonner";
 
 import { authClient } from "@/lib/auth-client";
@@ -15,6 +15,7 @@ import EmptyState from "@/components/dashboard/EmptyState";
 import ErrorState from "@/components/dashboard/ErrorState";
 import TableSkeleton from "@/components/skeletons/TableSkeleton";
 import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 
 const ASSIGNABLE_ROLES = ["customer", "technician", "admin"] as const;
 
@@ -38,6 +39,30 @@ export default function AdminUsersPage() {
         requestError instanceof ApiError
           ? requestError.message
           : "Could not change the role. Please try again."
+      );
+    } finally {
+      setBusyId(null);
+    }
+  }
+
+  async function toggleVerification(user: AdminUser) {
+    setBusyId(user.id);
+    try {
+      await authFetch(`/api/admin/users/${user.id}/verify`, {
+        method: "PATCH",
+        body: JSON.stringify({ isVerified: !user.isVerified }),
+      });
+      toast.success(
+        user.isVerified
+          ? `${user.name || user.email} is no longer verified.`
+          : `${user.name || user.email} is now a verified technician.`
+      );
+      refetch();
+    } catch (requestError) {
+      toast.error(
+        requestError instanceof ApiError
+          ? requestError.message
+          : "Could not update verification. Please try again."
       );
     } finally {
       setBusyId(null);
@@ -144,6 +169,27 @@ export default function AdminUsersPage() {
                               </option>
                             ))}
                           </select>
+                          {user.role === "technician" && (
+                            <Button
+                              type="button"
+                              variant={user.isVerified ? "secondary" : "outline"}
+                              size="sm"
+                              onClick={() => void toggleVerification(user)}
+                              disabled={busy}
+                              title={
+                                user.isVerified
+                                  ? "Remove the verified badge"
+                                  : "Mark this technician as verified"
+                              }
+                              className="rounded-full"
+                            >
+                              <BadgeCheck
+                                className={user.isVerified ? "size-4 text-primary" : "size-4"}
+                                aria-hidden="true"
+                              />
+                              {user.isVerified ? "Verified" : "Verify"}
+                            </Button>
+                          )}
                           {busy && (
                             <Loader2 className="size-4 animate-spin text-slate-400" aria-hidden="true" />
                           )}

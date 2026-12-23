@@ -29,6 +29,8 @@ export interface AdminUser {
   image?: string | null;
   phone?: string;
   area?: string;
+  /** Only technicians can be verified (shows the public badge). */
+  isVerified?: boolean;
   createdAt?: string;
 }
 

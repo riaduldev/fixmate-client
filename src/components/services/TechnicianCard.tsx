@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { MapPin, UserRound } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, MapPin, UserRound } from "lucide-react";
 import type { TechnicianSummary } from "@/types/service";
 
 /**
@@ -58,6 +59,14 @@ export default function TechnicianCard({
           {technician.bio}
         </p>
       )}
+
+      <Link
+        href={`/technicians/${technician.id}`}
+        className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
+      >
+        View full profile
+        <ArrowRight className="size-3.5" aria-hidden="true" />
+      </Link>
     </section>
   );
 }

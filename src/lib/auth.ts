@@ -40,6 +40,15 @@ export const auth = betterAuth({
       phone: { type: "string", required: false, defaultValue: "" },
       area: { type: "string", required: false, defaultValue: "" },
       bio: { type: "string", required: false, defaultValue: "" },
+      // Public technician profile fields (shown on /technicians/[id]).
+      // Optional: customers/admins simply leave them empty.
+      specialty: { type: "string", required: false, defaultValue: "" },
+      skills: { type: "string[]", required: false, defaultValue: [] },
+      experience: { type: "number", required: false, defaultValue: 0 },
+      serviceAreas: { type: "string[]", required: false, defaultValue: [] },
+      // `input: false` = users can never set this themselves through
+      // authClient.updateUser; only a trusted process (admin/seed) may.
+      isVerified: { type: "boolean", required: false, defaultValue: false, input: false },
     },
   },
   databaseHooks: {

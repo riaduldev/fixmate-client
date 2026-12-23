@@ -29,6 +29,19 @@ interface ProfileUser {
   phone?: string | null;
   area?: string | null;
   bio?: string | null;
+  // Public technician profile fields (only technicians fill them in).
+  specialty?: string | null;
+  experience?: number | null;
+  skills?: string[] | null;
+  serviceAreas?: string[] | null;
+}
+
+/** "AC repair, fridge" -> ["AC repair", "fridge"] (comma separated input). */
+function toList(value: string): string[] {
+  return value
+    .split(",")
+    .map((item) => item.trim())
+    .filter(Boolean);
 }
 
 export default function ProfilePage() {
@@ -65,6 +78,15 @@ function ProfileForm({ user }: { user: ProfileUser }) {
   const [phone, setPhone] = useState(user.phone ?? "");
   const [area, setArea] = useState(user.area ?? "");
   const [bio, setBio] = useState(user.bio ?? "");
+  // Technician-only fields, edited as plain text and saved as arrays.
+  const [specialty, setSpecialty] = useState(user.specialty ?? "");
+  const [experience, setExperience] = useState(
+    typeof user.experience === "number" ? String(user.experience) : ""
+  );
+  const [skills, setSkills] = useState((user.skills ?? []).join(", "));
+  const [serviceAreas, setServiceAreas] = useState(
+    (user.serviceAreas ?? []).join(", ")
+  );
   const [nameError, setNameError] = useState<string | undefined>(undefined);
   const [loading, setLoading] = useState(false);
   const [uploading, setUploading] = useState(false);
@@ -123,6 +145,15 @@ function ProfileForm({ user }: { user: ProfileUser }) {
       phone: phone.trim(),
       area: area.trim(),
       bio: bio.trim(),
+      // Public profile fields: only technicians see/edit them.
+      ...(role === "technician"
+        ? {
+            specialty: specialty.trim(),
+            experience: Number(experience) || 0,
+            skills: toList(skills),
+            serviceAreas: toList(serviceAreas),
+          }
+        : {}),
     });
 
     if (error) {
@@ -257,6 +288,78 @@ function ProfileForm({ user }: { user: ProfileUser }) {
                 className="flex w-full rounded-lg border border-input bg-transparent px-3 py-2 text-sm transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50"
               />
             </div>
+
+            {/* Technician-only public profile fields */}
+            {role === "technician" && (
+              <fieldset className="space-y-4 rounded-xl border border-slate-200 p-4">
+                <legend className="px-1 text-sm font-medium">
+                  Public technician profile
+                </legend>
+                <p className="text-xs text-slate-500">
+                  These details appear on your public profile page.
+                </p>
+
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="space-y-2">
+                    <Label htmlFor="profile-specialty">Specialty</Label>
+                    <Input
+                      id="profile-specialty"
+                      type="text"
+                      value={specialty}
+                      onChange={(event) => setSpecialty(event.target.value)}
+                      placeholder="e.g. AC & Refrigerator Repair"
+                      disabled={loading}
+                      className="h-10"
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="profile-experience">Experience (years)</Label>
+                    <Input
+                      id="profile-experience"
+                      type="number"
+                      min={0}
+                      value={experience}
+                      onChange={(event) => setExperience(event.target.value)}
+                      placeholder="e.g. 5"
+                      disabled={loading}
+                      className="h-10"
+                    />
+                  </div>
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="profile-skills">Skills</Label>
+                  <Input
+                    id="profile-skills"
+                    type="text"
+                    value={skills}
+                    onChange={(event) => setSkills(event.target.value)}
+                    placeholder="e.g. AC repair, Fridge repair"
+                    disabled={loading}
+                    className="h-10"
+                  />
+                  <p className="text-xs text-slate-500">
+                    Separate each skill with a comma.
+                  </p>
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="profile-service-areas">Service areas</Label>
+                  <Input
+                    id="profile-service-areas"
+                    type="text"
+                    value={serviceAreas}
+                    onChange={(event) => setServiceAreas(event.target.value)}
+                    placeholder="e.g. Mirpur, Dhanmondi"
+                    disabled={loading}
+                    className="h-10"
+                  />
+                  <p className="text-xs text-slate-500">
+                    Separate each area with a comma.
+                  </p>
+                </div>
+              </fieldset>
+            )}
 
             {/* Role: read-only. Managed by FixMate admins, never editable. */}
             <div className="space-y-2">

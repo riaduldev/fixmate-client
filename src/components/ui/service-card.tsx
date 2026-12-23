@@ -98,9 +98,18 @@ export default function ServiceCard({ service }: { service: Service }) {
 
           <p className="mt-1 flex items-center gap-1.5 text-sm text-muted-foreground">
             <UserRound className="size-4 shrink-0" aria-hidden="true" />
-            <span className="line-clamp-1">
-              {service.technicianName ?? "Verified Technician"}
-            </span>
+            {service.technicianId ? (
+              <Link
+                href={`/technicians/${service.technicianId}`}
+                className="line-clamp-1 transition-colors hover:text-primary hover:underline"
+              >
+                {service.technicianName ?? "Verified Technician"}
+              </Link>
+            ) : (
+              <span className="line-clamp-1">
+                {service.technicianName ?? "Verified Technician"}
+              </span>
+            )}
           </p>
 
           <Button

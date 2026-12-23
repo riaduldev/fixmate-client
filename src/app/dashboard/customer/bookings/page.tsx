@@ -8,6 +8,7 @@ import {
   CreditCard,
   Loader2,
   MapPin,
+  Star,
   Wrench,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -18,6 +19,7 @@ import { useApi } from "@/hooks/use-api";
 import type { Booking } from "@/types/booking";
 import PageHeader from "@/components/dashboard/PageHeader";
 import BookingTimeline from "@/components/bookings/BookingTimeline";
+import ReviewForm from "@/components/bookings/ReviewForm";
 import StatusBadge from "@/components/ui/status-badge";
 import ConfirmModal from "@/components/dashboard/ConfirmModal";
 import EmptyState from "@/components/dashboard/EmptyState";
@@ -31,6 +33,8 @@ export default function CustomerBookingsPage() {
   const [bookingToCancel, setBookingToCancel] = useState<Booking | null>(null);
   const [cancelling, setCancelling] = useState(false);
   const [payingId, setPayingId] = useState<string | null>(null);
+  /** Id of the booking whose review form is open. */
+  const [reviewingId, setReviewingId] = useState<string | null>(null);
 
   async function confirmCancel() {
     if (!bookingToCancel) return;
@@ -109,6 +113,8 @@ export default function CustomerBookingsPage() {
             const canCancel = booking.status === "requested";
             const canPay =
               booking.status === "completed" && booking.paymentStatus === "unpaid";
+            const canReview =
+              booking.status === "completed" && booking.paymentStatus === "paid";
             const paying = payingId === booking.id;
 
             return (
@@ -138,7 +144,16 @@ export default function CustomerBookingsPage() {
                       <p className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-500">
                         <span className="inline-flex items-center gap-1.5">
                           <Wrench className="size-4" aria-hidden="true" />
-                          {booking.technicianName ?? "Verified Technician"}
+                          {booking.technicianId ? (
+                            <Link
+                              href={`/technicians/${booking.technicianId}`}
+                              className="transition-colors hover:text-primary hover:underline"
+                            >
+                              {booking.technicianName ?? "Verified Technician"}
+                            </Link>
+                          ) : (
+                            booking.technicianName ?? "Verified Technician"
+                          )}
                         </span>
                         <span className="inline-flex items-center gap-1.5">
                           <CalendarCheck className="size-4" aria-hidden="true" />
@@ -208,6 +223,17 @@ export default function CustomerBookingsPage() {
                         Pay Now
                       </Button>
                     )}
+                    {canReview && reviewingId !== booking.id && (
+                      <Button
+                        type="button"
+                        variant="outline"
+                        onClick={() => setReviewingId(booking.id)}
+                        className="h-9 rounded-full"
+                      >
+                        <Star className="size-4" aria-hidden="true" />
+                        Write a review
+                      </Button>
+                    )}
                   </div>
                 </div>
 
@@ -216,6 +242,18 @@ export default function CustomerBookingsPage() {
                   statusHistory={booking.statusHistory}
                   paid={booking.paymentStatus === "paid"}
                 />
+
+                {reviewingId === booking.id && (
+                  <ReviewForm
+                    bookingId={booking.id}
+                    serviceTitle={booking.serviceTitle}
+                    onDone={() => {
+                      setReviewingId(null);
+                      refetch();
+                    }}
+                    onCancel={() => setReviewingId(null)}
+                  />
+                )}
               </li>
             );
           })}

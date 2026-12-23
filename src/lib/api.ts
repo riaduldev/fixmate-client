@@ -1,4 +1,8 @@
 import type { ApiResponse, Service, ServicesPage } from "@/types/service";
+import type {
+  TechnicianProfile,
+  TechnicianReviews,
+} from "@/types/technician";
 
 
 const API_BASE_URL = (
@@ -76,4 +80,53 @@ export async function getServiceById(id: string): Promise<Service | null> {
 export async function getFeaturedServices(): Promise<Service[]> {
   const { items } = await getServices({ limit: 6 });
   return items;
+}
+
+/**
+ * Fetch one public technician profile.
+ * Returns null when the technician does not exist (the page shows a 404).
+ */
+export async function getTechnicianById(
+  id: string
+): Promise<TechnicianProfile | null> {
+  const response = await fetch(
+    `${API_BASE_URL}/api/technicians/${encodeURIComponent(id)}`
+  );
+  if (response.status === 404) {
+    return null;
+  }
+  if (!response.ok) {
+    throw new Error(`Failed to fetch technician (${response.status})`);
+  }
+
+  const body = (await response.json()) as ApiResponse<TechnicianProfile>;
+  return body.data ?? null;
+}
+
+/** The technician's approved, available services. */
+export async function getTechnicianServices(id: string): Promise<Service[]> {
+  const response = await fetch(
+    `${API_BASE_URL}/api/technicians/${encodeURIComponent(id)}/services`
+  );
+  if (!response.ok) {
+    throw new Error(`Failed to fetch technician services (${response.status})`);
+  }
+
+  const body = (await response.json()) as ApiResponse<Service[]>;
+  return body.data ?? [];
+}
+
+/** Reviews of the technician's completed + paid bookings, with summary. */
+export async function getTechnicianReviews(
+  id: string
+): Promise<TechnicianReviews> {
+  const response = await fetch(
+    `${API_BASE_URL}/api/technicians/${encodeURIComponent(id)}/reviews`
+  );
+  if (!response.ok) {
+    throw new Error(`Failed to fetch technician reviews (${response.status})`);
+  }
+
+  const body = (await response.json()) as ApiResponse<TechnicianReviews>;
+  return body.data ?? { items: [], averageRating: null, reviewCount: 0, distribution: {} };
 }

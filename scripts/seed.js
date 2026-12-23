@@ -57,6 +57,11 @@ const SEED_USERS = [
     password: TECH_PASSWORD,
     phone: "+8801711000002",
     area: "Mirpur, Dhaka",
+    specialty: "Smartphone & Laptop Repair",
+    skills: ["Screen replacement", "Battery replacement", "Motherboard repair"],
+    experience: 6,
+    serviceAreas: ["Mirpur", "Uttara", "Dhanmondi"],
+    isVerified: true,
   },
   {
     key: "sumaiya",
@@ -66,6 +71,11 @@ const SEED_USERS = [
     password: TECH_PASSWORD,
     phone: "+8801711000003",
     area: "Dhanmondi, Dhaka",
+    specialty: "Home Appliance Repair",
+    skills: ["AC servicing", "Refrigerator repair", "Washing machine repair"],
+    experience: 4,
+    serviceAreas: ["Dhanmondi", "Mohammadpur", "Mirpur"],
+    isVerified: true,
   },
   {
     key: "mehedi",
@@ -75,6 +85,11 @@ const SEED_USERS = [
     password: TECH_PASSWORD,
     phone: "+8801711000004",
     area: "Agrabad, Chattogram",
+    specialty: "Electrical & TV Repair",
+    skills: ["TV repair", "Electrical wiring", "Appliance installation"],
+    experience: 8,
+    serviceAreas: ["Agrabad", "Zindabazar", "Sylhet"],
+    isVerified: false,
   },
   {
     key: "nusrat",
@@ -219,9 +234,21 @@ async function seedUsers(db) {
 
     // Keep the role and profile fields in sync (Better Auth stores users in
     // the "user" collection; role is an additional field on that document).
+    // Technician-only public profile fields are copied when configured.
+    const profileFields = {};
+    for (const key of ["specialty", "skills", "experience", "serviceAreas", "isVerified"]) {
+      if (config[key] !== undefined) profileFields[key] = config[key];
+    }
     await db.collection("user").updateOne(
       { email: config.email },
-      { $set: { role: config.role, phone: config.phone, area: config.area } }
+      {
+        $set: {
+          role: config.role,
+          phone: config.phone,
+          area: config.area,
+          ...profileFields,
+        },
+      }
     );
 
     const document = await db.collection("user").findOne({ email: config.email });
