@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -13,7 +13,7 @@ import {
 import { toast } from "sonner";
 
 import { authClient } from "@/lib/auth-client";
-import { ROLE_DASHBOARD } from "@/lib/roles";
+import { normalizeRole, ROLE_DASHBOARD } from "@/lib/roles";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -103,6 +103,16 @@ export default function SignUpPage() {
   const [role, setRole] = useState<SignUpRole>("customer");
   const [errors, setErrors] = useState<FormErrors>({});
   const [loading, setLoading] = useState(false);
+
+  // Already signed in? Send the visitor straight to their own dashboard
+  // (case 4). The `!loading` guard keeps this from overriding the redirect
+  // right after a successful sign-up.
+  const { data: session, isPending: sessionPending } = authClient.useSession();
+  const currentUser = session?.user;
+  useEffect(() => {
+    if (sessionPending || !currentUser || loading) return;
+    router.replace(ROLE_DASHBOARD[normalizeRole(currentUser)]);
+  }, [sessionPending, currentUser, loading, router]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();

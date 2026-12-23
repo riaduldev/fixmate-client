@@ -14,6 +14,7 @@ import {
 
 import { authClient } from "@/lib/auth-client";
 import { normalizeRole, ROLE_DASHBOARD, ROLE_LABELS } from "@/lib/roles";
+import { getInitials } from "@/lib/initials";
 import { cn } from "@/lib/utils";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { buttonVariants } from "@/components/ui/button";
@@ -32,18 +33,6 @@ const NAV_LINKS = [
   { label: "Services", href: "/services" },
   { label: "How It Works", href: "/about" },
 ];
-
-/** Turn a name like "John Smith" into initials like "JS" for the avatar. */
-function getInitials(name?: string | null, email?: string | null): string {
-  const source = name?.trim() || email?.trim() || "";
-  if (!source) return "?";
-  return source
-    .split(/\s+/)
-    .map((part) => part[0])
-    .slice(0, 2)
-    .join("")
-    .toUpperCase();
-}
 
 /** "/" is active only on the exact home route; others also match nested routes. */
 function isActiveRoute(pathname: string | null, href: string): boolean {

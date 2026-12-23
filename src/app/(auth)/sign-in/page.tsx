@@ -1,13 +1,13 @@
 "use client";
 
-import { Suspense, useState, type FormEvent } from "react";
+import { Suspense, useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { CircleAlert, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 
 import { authClient } from "@/lib/auth-client";
-import { normalizeRole } from "@/lib/roles";
+import { normalizeRole, ROLE_DASHBOARD } from "@/lib/roles";
 import { getSafeRedirectTarget } from "@/lib/auth-redirect";
 import { Button } from "@/components/ui/button";
 import {
@@ -71,6 +71,16 @@ function SignInForm() {
   const [password, setPassword] = useState("");
   const [errors, setErrors] = useState<FormErrors>({});
   const [loading, setLoading] = useState(false);
+
+  // Already signed in? Send the visitor straight to their own dashboard
+  // (case 4). The `!loading` guard keeps this from overriding the
+  // callbackUrl target right after a successful sign-in.
+  const { data: session, isPending: sessionPending } = authClient.useSession();
+  const currentUser = session?.user;
+  useEffect(() => {
+    if (sessionPending || !currentUser || loading) return;
+    router.replace(ROLE_DASHBOARD[normalizeRole(currentUser)]);
+  }, [sessionPending, currentUser, loading, router]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();

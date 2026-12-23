@@ -1,12 +1,6 @@
 import type { ApiResponse, Service } from "@/types/service";
 
-/**
- * Helpers for talking to the FixMate backend API.
- *
- * These run only on the server (Server Components), so requests are
- * server-to-server and never need CORS. The base URL comes from
- * NEXT_PUBLIC_API_URL (see .env) and falls back to the local dev server.
- */
+
 const API_BASE_URL = (
   process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000"
 ).replace(/\/$/, "");
@@ -42,6 +36,26 @@ export async function getServices({
 
   const body = (await response.json()) as ApiResponse<Service[]>;
   return body.data ?? [];
+}
+
+/**
+ * Fetch one approved, available service from GET /api/services/:id.
+ * Returns null when the service does not exist (the page shows a 404
+ * via notFound()). Throws on network/server errors.
+ */
+export async function getServiceById(id: string): Promise<Service | null> {
+  const response = await fetch(
+    `${API_BASE_URL}/api/services/${encodeURIComponent(id)}`
+  );
+  if (response.status === 404) {
+    return null;
+  }
+  if (!response.ok) {
+    throw new Error(`Failed to fetch service (${response.status})`);
+  }
+
+  const body = (await response.json()) as ApiResponse<Service>;
+  return body.data ?? null;
 }
 
 /** The 6 newest approved, available services for the home page. */

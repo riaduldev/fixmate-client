@@ -1,9 +1,66 @@
-// TODO: build the admin dashboard overview.
-export default function AdminDashboardPage() {
+import Link from "next/link";
+import {
+  CalendarCheck,
+  ClipboardList,
+  Layers,
+  Receipt,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
+
+import { requireUser } from "@/lib/session";
+import PageHeader from "@/components/dashboard/PageHeader";
+import AdminOverview from "@/components/dashboard/admin/AdminOverview";
+
+/** Shortcut cards under the stats. */
+const QUICK_ACTIONS: { href: string; label: string; icon: LucideIcon }[] = [
+  { href: "/dashboard/admin/users", label: "Manage Users", icon: Users },
+  { href: "/dashboard/admin/services", label: "Manage Services", icon: Layers },
+  { href: "/dashboard/admin/bookings", label: "Manage Bookings", icon: ClipboardList },
+  { href: "/dashboard/admin/transactions", label: "Transactions", icon: Receipt },
+];
+
+export default async function AdminDashboardPage() {
+  const user = await requireUser();
+  const firstName = user.name?.trim().split(/\s+/)[0] || "there";
+
   return (
-    <main className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-      <h1 className="text-3xl font-bold tracking-tight text-slate-900">Admin Dashboard</h1>
-      <p className="mt-3 text-slate-500">This page is under construction.</p>
-    </main>
+    <div className="mx-auto w-full max-w-6xl space-y-8">
+      <PageHeader
+        title={`Welcome back, ${firstName}`}
+        description="Platform overview for administrators."
+        action={
+          <Link
+            href="/dashboard/admin/bookings"
+            className="inline-flex h-10 items-center gap-2 rounded-full border border-slate-200 bg-white px-4 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-950 focus-visible:ring-2 focus-visible:ring-[#4F46E5]/40 focus-visible:outline-none"
+          >
+            <CalendarCheck className="size-4" aria-hidden="true" />
+            Bookings
+          </Link>
+        }
+      />
+
+      <AdminOverview />
+
+      <section aria-labelledby="management-heading">
+        <h2 id="management-heading" className="text-sm font-semibold tracking-wide text-slate-500 uppercase">
+          Management
+        </h2>
+        <div className="mt-3 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          {QUICK_ACTIONS.map((action) => (
+            <Link
+              key={action.href}
+              href={action.href}
+              className="group flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-md focus-visible:ring-2 focus-visible:ring-[#4F46E5]/40 focus-visible:outline-none"
+            >
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-[#4F46E5] transition-colors group-hover:bg-[#4F46E5] group-hover:text-white">
+                <action.icon className="size-5" aria-hidden="true" />
+              </span>
+              <span className="truncate font-semibold text-slate-800">{action.label}</span>
+            </Link>
+          ))}
+        </div>
+      </section>
+    </div>
   );
 }

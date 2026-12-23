@@ -1,0 +1,51 @@
+import {
+  CalendarCheck,
+  ClipboardList,
+  CreditCard,
+  Inbox,
+  LayoutDashboard,
+  Layers,
+  PlusCircle,
+  Receipt,
+  UserRound,
+  Users,
+  Wrench,
+  type LucideIcon,
+} from "lucide-react";
+
+import type { UserRole } from "@/lib/roles";
+
+export interface DashboardNavItem {
+  label: string;
+  href: string;
+  icon: LucideIcon;
+}
+
+/** Sidebar links for each role. The hrefs mirror the app router folders. */
+export const DASHBOARD_NAV: Record<UserRole, DashboardNavItem[]> = {
+  customer: [
+    { label: "Overview", href: "/dashboard/customer", icon: LayoutDashboard },
+    { label: "My Bookings", href: "/dashboard/customer/bookings", icon: CalendarCheck },
+    { label: "My Payments", href: "/dashboard/customer/payments", icon: CreditCard },
+  ],
+  technician: [
+    { label: "Overview", href: "/dashboard/technician", icon: LayoutDashboard },
+    { label: "Add Service", href: "/dashboard/technician/add-service", icon: PlusCircle },
+    { label: "My Services", href: "/dashboard/technician/my-services", icon: Wrench },
+    { label: "Booking Requests", href: "/dashboard/technician/requests", icon: Inbox },
+  ],
+  admin: [
+    { label: "Overview", href: "/dashboard/admin", icon: LayoutDashboard },
+    { label: "Manage Users", href: "/dashboard/admin/users", icon: Users },
+    { label: "Manage Services", href: "/dashboard/admin/services", icon: Layers },
+    { label: "Manage Bookings", href: "/dashboard/admin/bookings", icon: ClipboardList },
+    { label: "Transactions", href: "/dashboard/admin/transactions", icon: Receipt },
+  ],
+};
+
+/** Profile link is available to every signed-in role. */
+export const PROFILE_NAV_ITEM: DashboardNavItem = {
+  label: "Profile",
+  href: "/dashboard/profile",
+  icon: UserRound,
+};

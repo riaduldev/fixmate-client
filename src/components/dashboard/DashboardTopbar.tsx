@@ -1,0 +1,126 @@
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { ChevronDown, LogOut, Menu, UserRound } from "lucide-react";
+import { toast } from "sonner";
+
+import { authClient } from "@/lib/auth-client";
+import { getInitials } from "@/lib/initials";
+import { ROLE_LABELS, type UserRole } from "@/lib/roles";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import Logo from "@/components/shared/Logo";
+
+interface DashboardTopbarProps {
+  user: { name: string; email: string; image?: string | null };
+  role: UserRole;
+  onOpenSidebar: () => void;
+}
+
+/**
+ * Sticky top bar of the dashboard: mobile sidebar toggle on the left,
+ * the signed-in user (avatar, name, role) and a profile dropdown with
+ * "Update Profile" and "Sign Out" on the right.
+ */
+export default function DashboardTopbar({
+  user,
+  role,
+  onOpenSidebar,
+}: DashboardTopbarProps) {
+  const router = useRouter();
+  const displayName = user.name.trim() || user.email.split("@")[0] || "User";
+
+  async function handleSignOut() {
+    const { error } = await authClient.signOut();
+    if (error) {
+      toast.error("Could not sign out. Please try again.");
+      return;
+    }
+    router.push("/");
+    router.refresh();
+  }
+
+  return (
+    <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-slate-200 bg-white/90 px-4 backdrop-blur sm:px-6">
+      <div className="flex items-center gap-3">
+        {/* Mobile: open the sidebar drawer */}
+        <button
+          type="button"
+          onClick={onOpenSidebar}
+          aria-label="Open sidebar"
+          aria-controls="dashboard-sidebar"
+          className="inline-flex size-10 items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-[#4F46E5]/40 focus-visible:outline-none lg:hidden"
+        >
+          <Menu className="size-5" />
+        </button>
+        {/* Mobile: the sidebar (with the logo) is hidden, so show it here */}
+        <div className="lg:hidden">
+          <Logo />
+        </div>
+        <span className="hidden text-sm font-medium text-slate-400 lg:inline">
+          Dashboard
+        </span>
+      </div>
+
+      <div className="flex items-center gap-2 sm:gap-3">
+        <span className="hidden rounded-full bg-indigo-50 px-2.5 py-1 text-xs font-medium text-[#4F46E5] ring-1 ring-indigo-100 sm:inline-flex">
+          {ROLE_LABELS[role]}
+        </span>
+
+        <DropdownMenu>
+          <DropdownMenuTrigger
+            className="flex items-center gap-2 rounded-full py-1 pr-1.5 pl-1 outline-none transition-colors hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-[#4F46E5]/40"
+            aria-label="Open account menu"
+          >
+            <Avatar>
+              {user.image ? <AvatarImage src={user.image} alt={displayName} /> : null}
+              <AvatarFallback className="bg-indigo-50 font-medium text-[#4F46E5]">
+                {getInitials(user.name, user.email)}
+              </AvatarFallback>
+            </Avatar>
+            <span className="hidden max-w-36 truncate text-sm font-medium text-slate-800 sm:block">
+              {displayName}
+            </span>
+            <ChevronDown className="size-4 text-slate-500" />
+          </DropdownMenuTrigger>
+
+          <DropdownMenuContent align="end" style={{ minWidth: "16rem" }}>
+            <div className="px-2.5 py-2">
+              <p className="truncate text-sm font-semibold text-slate-900">
+                {displayName}
+              </p>
+              <p className="truncate text-xs text-slate-500">{user.email}</p>
+              <span className="mt-1.5 inline-flex rounded-full bg-indigo-50 px-2 py-0.5 text-xs font-medium text-[#4F46E5] ring-1 ring-indigo-100">
+                {ROLE_LABELS[role]}
+              </span>
+            </div>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem
+              render={<Link href="/dashboard/profile" />}
+              className="gap-2.5 px-2.5 py-2"
+            >
+              <UserRound className="size-4" />
+              Update Profile
+            </DropdownMenuItem>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem
+              variant="destructive"
+              onClick={() => void handleSignOut()}
+              className="gap-2.5 px-2.5 py-2"
+            >
+              <LogOut className="size-4" />
+              Sign Out
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </div>
+    </header>
+  );
+}

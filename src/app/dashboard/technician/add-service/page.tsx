@@ -1,9 +1,14 @@
-// TODO: build the add-service form for technicians.
+import PageHeader from "@/components/dashboard/PageHeader";
+import AddServiceForm from "@/components/technician/AddServiceForm";
+
 export default function AddServicePage() {
   return (
-    <main className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-      <h1 className="text-3xl font-bold tracking-tight text-slate-900">Add a Service</h1>
-      <p className="mt-3 text-slate-500">This page is under construction.</p>
-    </main>
+    <div className="mx-auto w-full max-w-3xl space-y-6">
+      <PageHeader
+        title="Add a Service"
+        description="List a repair you can do. Approved services appear on the public services page."
+      />
+      <AddServiceForm />
+    </div>
   );
 }
