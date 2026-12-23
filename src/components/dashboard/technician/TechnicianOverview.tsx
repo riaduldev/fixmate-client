@@ -11,7 +11,7 @@ import StatCard from "@/components/dashboard/StatCard";
 import StatusBadge from "@/components/dashboard/StatusBadge";
 import EmptyState from "@/components/dashboard/EmptyState";
 import ErrorState from "@/components/dashboard/ErrorState";
-import LoadingRows from "@/components/dashboard/LoadingRows";
+import StatsSkeleton from "@/components/skeletons/StatsSkeleton";
 
 /** Statistics + incoming requests for the technician dashboard. */
 export default function TechnicianOverview() {
@@ -19,7 +19,7 @@ export default function TechnicianOverview() {
   const requests = useApi<Booking[]>("/api/bookings/technician");
 
   if (services.loading || requests.loading) {
-    return <LoadingRows rows={2} className="h-28" />;
+    return <StatsSkeleton />;
   }
 
   const error = services.error ?? requests.error;
@@ -70,7 +70,7 @@ export default function TechnicianOverview() {
             <EmptyState
               icon={Inbox}
               title="No booking requests yet"
-              description="Customer requests for your services will appear here."
+              message="Customer requests for your services will appear here."
             />
           ) : (
             <ul className="divide-y divide-slate-100 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">

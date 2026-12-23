@@ -20,9 +20,10 @@ import type { Booking, BookingStatus } from "@/types/booking";
 import PageHeader from "@/components/dashboard/PageHeader";
 import StatusBadge from "@/components/dashboard/StatusBadge";
 import FinalAmountModal from "@/components/dashboard/FinalAmountModal";
+import ConfirmModal from "@/components/dashboard/ConfirmModal";
 import EmptyState from "@/components/dashboard/EmptyState";
 import ErrorState from "@/components/dashboard/ErrorState";
-import LoadingRows from "@/components/dashboard/LoadingRows";
+import TableSkeleton from "@/components/skeletons/TableSkeleton";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -50,6 +51,7 @@ export default function TechnicianRequestsPage() {
   const [filter, setFilter] = useState<"all" | BookingStatus>("all");
   const [busyId, setBusyId] = useState<string | null>(null);
   const [completing, setCompleting] = useState<Booking | null>(null);
+  const [rejecting, setRejecting] = useState<Booking | null>(null);
 
   async function updateStatus(
     id: string,
@@ -66,6 +68,7 @@ export default function TechnicianRequestsPage() {
       });
       toast.success(SUCCESS_MESSAGES[status] ?? "Booking updated.");
       setCompleting(null);
+      setRejecting(null);
       refetch();
     } catch (requestError) {
       toast.error(
@@ -109,14 +112,14 @@ export default function TechnicianRequestsPage() {
       </div>
 
       {loading ? (
-        <LoadingRows rows={3} className="h-32" />
+        <TableSkeleton rows={3} />
       ) : error ? (
         <ErrorState message={error} onRetry={refetch} />
       ) : !data || data.length === 0 ? (
         <EmptyState
           icon={Inbox}
           title="No requests yet"
-          description="When a customer books one of your services, the request will appear here."
+          message="When a customer books one of your services, the request will appear here."
           action={
             <Link
               href="/dashboard/technician/my-services"
@@ -130,7 +133,7 @@ export default function TechnicianRequestsPage() {
         <EmptyState
           icon={Inbox}
           title={`No ${bookingStatusLabel(filter).toLowerCase()} requests`}
-          description="Try another filter - every request is visible under All."
+          message="Try another filter - every request is visible under All."
         />
       ) : (
         <ul className="space-y-3">
@@ -193,7 +196,7 @@ export default function TechnicianRequestsPage() {
                         <Button
                           type="button"
                           variant="outline"
-                          onClick={() => void updateStatus(booking.id, "rejected")}
+                          onClick={() => setRejecting(booking)}
                           disabled={busy}
                           className="h-9 rounded-full text-red-600 hover:bg-red-50 hover:text-red-700"
                         >
@@ -264,6 +267,19 @@ export default function TechnicianRequestsPage() {
           onConfirm={(amount) =>
             void updateStatus(completing.id, "completed", amount)
           }
+        />
+      )}
+
+      {rejecting && (
+        <ConfirmModal
+          title="Reject this request?"
+          message={`The request for "${rejecting.serviceTitle}" from ${rejecting.customerName} will be rejected. This cannot be undone.`}
+          confirmLabel="Reject Request"
+          cancelLabel="Keep Request"
+          loading={busyId === rejecting.id}
+          destructive
+          onConfirm={() => void updateStatus(rejecting.id, "rejected")}
+          onCancel={() => setRejecting(null)}
         />
       )}
     </div>

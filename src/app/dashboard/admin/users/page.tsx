@@ -13,7 +13,7 @@ import PageHeader from "@/components/dashboard/PageHeader";
 import StatusBadge from "@/components/dashboard/StatusBadge";
 import EmptyState from "@/components/dashboard/EmptyState";
 import ErrorState from "@/components/dashboard/ErrorState";
-import LoadingRows from "@/components/dashboard/LoadingRows";
+import TableSkeleton from "@/components/skeletons/TableSkeleton";
 import { Input } from "@/components/ui/input";
 
 const ASSIGNABLE_ROLES = ["customer", "technician", "admin"] as const;
@@ -79,14 +79,14 @@ export default function AdminUsersPage() {
       </div>
 
       {loading ? (
-        <LoadingRows rows={4} />
+        <TableSkeleton rows={4} />
       ) : error ? (
         <ErrorState message={error} onRetry={refetch} />
       ) : users.length === 0 ? (
         <EmptyState
           icon={Users}
           title={needle ? "No matching users" : "No users found"}
-          description={
+          message={
             needle
               ? "Try a different name, email or role."
               : "Registered users will be listed here."

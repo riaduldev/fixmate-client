@@ -12,11 +12,11 @@ import { formatCurrency, formatDate } from "@/lib/format";
 import type { Service } from "@/types/service";
 import PageHeader from "@/components/dashboard/PageHeader";
 import StatusBadge from "@/components/dashboard/StatusBadge";
-import ConfirmDialog from "@/components/dashboard/ConfirmDialog";
+import ConfirmModal from "@/components/dashboard/ConfirmModal";
 import ServiceForm from "@/components/technician/ServiceForm";
 import EmptyState from "@/components/dashboard/EmptyState";
 import ErrorState from "@/components/dashboard/ErrorState";
-import LoadingRows from "@/components/dashboard/LoadingRows";
+import TableSkeleton from "@/components/skeletons/TableSkeleton";
 import { Button } from "@/components/ui/button";
 
 export default function MyServicesPage() {
@@ -88,14 +88,14 @@ export default function MyServicesPage() {
       />
 
       {loading ? (
-        <LoadingRows rows={3} className="h-28" />
+        <TableSkeleton rows={3} />
       ) : error ? (
         <ErrorState message={error} onRetry={refetch} />
       ) : !data || data.length === 0 ? (
         <EmptyState
           icon={Wrench}
           title="No services listed yet"
-          description="Create your first service. It stays pending until an admin approves it, then it appears publicly."
+          message="Create your first service. It stays pending until an admin approves it, then it appears publicly."
           action={
             <Link
               href="/dashboard/technician/add-service"
@@ -242,9 +242,9 @@ export default function MyServicesPage() {
       )}
 
       {serviceToDelete && (
-        <ConfirmDialog
+        <ConfirmModal
           title="Delete this service?"
-          description={`"${serviceToDelete.title}" will be permanently removed. Existing bookings keep their copied service information.`}
+          message={`"${serviceToDelete.title}" will be permanently removed. Existing bookings keep their copied service information.`}
           confirmLabel="Delete Service"
           cancelLabel="Keep Service"
           loading={deleting}

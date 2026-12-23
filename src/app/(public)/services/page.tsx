@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import Link from "next/link";
 import { connection } from "next/server";
 import { CircleAlert, SearchX } from "lucide-react";
 import { getServices } from "@/lib/api";
@@ -6,6 +7,7 @@ import ServiceCard, {
   ServiceCardSkeleton,
 } from "@/components/services/ServiceCard";
 import ServicesFilters from "@/components/services/ServicesFilters";
+import EmptyState from "@/components/dashboard/EmptyState";
 
 interface ServicesSearchParams {
   category?: string;
@@ -88,17 +90,25 @@ async function ServicesResults({
   if (services.length === 0) {
     const filtering = Boolean(q || category || mode || area);
     return (
-      <div className="flex flex-col items-center rounded-2xl border border-dashed border-slate-300 bg-slate-50 px-6 py-10 text-center">
-        <SearchX className="size-10 text-slate-400" aria-hidden="true" />
-        <h2 className="mt-3 font-semibold text-slate-800">
-          No repair services found
-        </h2>
-        <p className="mt-1 text-sm text-slate-500">
-          {filtering
+      <EmptyState
+        icon={SearchX}
+        title={filtering ? "No matching services" : "No repair services found"}
+        message={
+          filtering
             ? "Try adjusting your search or filters."
-            : "Approved repair services will appear here soon. Please check back later."}
-        </p>
-      </div>
+            : "Approved repair services will appear here soon. Please check back later."
+        }
+        action={
+          filtering ? (
+            <Link
+              href="/services"
+              className="inline-flex h-10 items-center rounded-full border border-slate-200 bg-white px-5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-950 focus-visible:ring-2 focus-visible:ring-[#4F46E5]/40 focus-visible:outline-none"
+            >
+              Clear Filters
+            </Link>
+          ) : undefined
+        }
+      />
     );
   }
 

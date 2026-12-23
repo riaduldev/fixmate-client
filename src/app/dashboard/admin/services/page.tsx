@@ -13,7 +13,7 @@ import PageHeader from "@/components/dashboard/PageHeader";
 import StatusBadge from "@/components/dashboard/StatusBadge";
 import EmptyState from "@/components/dashboard/EmptyState";
 import ErrorState from "@/components/dashboard/ErrorState";
-import LoadingRows from "@/components/dashboard/LoadingRows";
+import TableSkeleton from "@/components/skeletons/TableSkeleton";
 import { Button } from "@/components/ui/button";
 
 type ApprovalFilter = "all" | "pending" | "approved" | "rejected";
@@ -84,14 +84,14 @@ export default function AdminServicesPage() {
       </div>
 
       {loading ? (
-        <LoadingRows rows={4} />
+        <TableSkeleton rows={4} />
       ) : error ? (
         <ErrorState message={error} onRetry={refetch} />
       ) : services.length === 0 ? (
         <EmptyState
           icon={Layers}
           title="No services found"
-          description={
+          message={
             filter === "all"
               ? "Services submitted by technicians will appear here."
               : `There are no ${filter} services right now.`

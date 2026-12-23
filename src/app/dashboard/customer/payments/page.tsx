@@ -11,7 +11,7 @@ import PageHeader from "@/components/dashboard/PageHeader";
 import StatusBadge from "@/components/dashboard/StatusBadge";
 import EmptyState from "@/components/dashboard/EmptyState";
 import ErrorState from "@/components/dashboard/ErrorState";
-import LoadingRows from "@/components/dashboard/LoadingRows";
+import TableSkeleton from "@/components/skeletons/TableSkeleton";
 
 export default function CustomerPaymentsPage() {
   const { data, error, loading, refetch } = useApi<Payment[]>("/api/payments/mine");
@@ -24,14 +24,14 @@ export default function CustomerPaymentsPage() {
       />
 
       {loading ? (
-        <LoadingRows rows={3} />
+        <TableSkeleton rows={3} />
       ) : error ? (
         <ErrorState message={error} onRetry={refetch} />
       ) : !data || data.length === 0 ? (
         <EmptyState
           icon={CreditCard}
           title="No payments yet"
-          description="Payments are made after a repair is completed. Your receipts will appear here."
+          message="Payments are made after a repair is completed. Your receipts will appear here."
           action={
             <Link
               href="/dashboard/customer/bookings"

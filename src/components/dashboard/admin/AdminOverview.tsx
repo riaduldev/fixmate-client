@@ -7,14 +7,14 @@ import { formatCurrency } from "@/lib/format";
 import type { AdminStats } from "@/types/admin";
 import StatCard from "@/components/dashboard/StatCard";
 import ErrorState from "@/components/dashboard/ErrorState";
-import LoadingRows from "@/components/dashboard/LoadingRows";
+import StatsSkeleton from "@/components/skeletons/StatsSkeleton";
 
 /** Live platform counters for the admin dashboard. */
 export default function AdminOverview() {
   const { data, error, loading, refetch } = useApi<AdminStats>("/api/admin/stats");
 
   if (loading) {
-    return <LoadingRows rows={1} className="h-28" />;
+    return <StatsSkeleton />;
   }
   if (error) {
     return <ErrorState message={error} onRetry={refetch} />;

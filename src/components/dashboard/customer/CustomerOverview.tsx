@@ -13,7 +13,7 @@ import StatCard from "@/components/dashboard/StatCard";
 import StatusBadge from "@/components/dashboard/StatusBadge";
 import EmptyState from "@/components/dashboard/EmptyState";
 import ErrorState from "@/components/dashboard/ErrorState";
-import LoadingRows from "@/components/dashboard/LoadingRows";
+import StatsSkeleton from "@/components/skeletons/StatsSkeleton";
 
 /**
  * Statistics + recent bookings for the customer dashboard.
@@ -24,7 +24,7 @@ export default function CustomerOverview() {
   const payments = useApi<Payment[]>("/api/payments/mine");
 
   if (bookings.loading || payments.loading) {
-    return <LoadingRows rows={2} className="h-28" />;
+    return <StatsSkeleton />;
   }
 
   const error = bookings.error ?? payments.error;
@@ -81,7 +81,7 @@ export default function CustomerOverview() {
             <EmptyState
               icon={CalendarCheck}
               title="No bookings yet"
-              description="Your repair requests will appear here once you book a service."
+              message="Your repair requests will appear here once you book a service."
               action={
                 <Link
                   href="/services"

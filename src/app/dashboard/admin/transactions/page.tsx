@@ -10,7 +10,8 @@ import PageHeader from "@/components/dashboard/PageHeader";
 import StatusBadge from "@/components/dashboard/StatusBadge";
 import EmptyState from "@/components/dashboard/EmptyState";
 import ErrorState from "@/components/dashboard/ErrorState";
-import LoadingRows from "@/components/dashboard/LoadingRows";
+import StatsSkeleton from "@/components/skeletons/StatsSkeleton";
+import TableSkeleton from "@/components/skeletons/TableSkeleton";
 
 export default function AdminTransactionsPage() {
   const { data, error, loading, refetch } = useApi<Payment[]>("/api/admin/transactions");
@@ -28,7 +29,7 @@ export default function AdminTransactionsPage() {
       />
 
       {loading ? (
-        <LoadingRows rows={1} className="h-24" />
+        <StatsSkeleton cards={1} />
       ) : error ? null : (
         <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-5 shadow-sm">
           <p className="flex items-center gap-2 text-sm font-medium text-emerald-700">
@@ -45,14 +46,14 @@ export default function AdminTransactionsPage() {
       )}
 
       {loading ? (
-        <LoadingRows rows={4} />
+        <TableSkeleton rows={4} />
       ) : error ? (
         <ErrorState message={error} onRetry={refetch} />
       ) : !data || data.length === 0 ? (
         <EmptyState
           icon={Receipt}
           title="No transactions yet"
-          description="Payment records appear here after customers pay for completed repairs."
+          message="Payment records appear here after customers pay for completed repairs."
         />
       ) : (
         <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">

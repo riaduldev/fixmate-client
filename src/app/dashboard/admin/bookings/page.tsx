@@ -11,7 +11,7 @@ import PageHeader from "@/components/dashboard/PageHeader";
 import StatusBadge from "@/components/dashboard/StatusBadge";
 import EmptyState from "@/components/dashboard/EmptyState";
 import ErrorState from "@/components/dashboard/ErrorState";
-import LoadingRows from "@/components/dashboard/LoadingRows";
+import TableSkeleton from "@/components/skeletons/TableSkeleton";
 
 const STATUS_FILTERS: { value: "all" | BookingStatus; label: string }[] = [
   { value: "all", label: "All statuses" },
@@ -61,14 +61,14 @@ export default function AdminBookingsPage() {
       </div>
 
       {loading ? (
-        <LoadingRows rows={4} />
+        <TableSkeleton rows={4} />
       ) : error ? (
         <ErrorState message={error} onRetry={refetch} />
       ) : bookings.length === 0 ? (
         <EmptyState
           icon={CalendarCheck}
           title="No bookings found"
-          description={
+          message={
             filter === "all"
               ? "Customer booking requests will appear here."
               : `There are no ${bookingStatusLabel(filter).toLowerCase()} bookings right now.`

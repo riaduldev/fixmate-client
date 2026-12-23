@@ -18,10 +18,10 @@ import { useApi } from "@/hooks/use-api";
 import type { Booking } from "@/types/booking";
 import PageHeader from "@/components/dashboard/PageHeader";
 import StatusBadge from "@/components/dashboard/StatusBadge";
-import ConfirmDialog from "@/components/dashboard/ConfirmDialog";
+import ConfirmModal from "@/components/dashboard/ConfirmModal";
 import EmptyState from "@/components/dashboard/EmptyState";
 import ErrorState from "@/components/dashboard/ErrorState";
-import LoadingRows from "@/components/dashboard/LoadingRows";
+import TableSkeleton from "@/components/skeletons/TableSkeleton";
 import { Button } from "@/components/ui/button";
 
 export default function CustomerBookingsPage() {
@@ -85,14 +85,14 @@ export default function CustomerBookingsPage() {
       />
 
       {loading ? (
-        <LoadingRows rows={3} className="h-28" />
+        <TableSkeleton rows={3} />
       ) : error ? (
         <ErrorState message={error} onRetry={refetch} />
       ) : !data || data.length === 0 ? (
         <EmptyState
           icon={CalendarCheck}
           title="No bookings yet"
-          description="Book a repair and your requests and their status will be listed here."
+          message="Book a repair and your requests and their status will be listed here."
           action={
             <Link
               href="/services"
@@ -216,9 +216,9 @@ export default function CustomerBookingsPage() {
       )}
 
       {bookingToCancel && (
-        <ConfirmDialog
+        <ConfirmModal
           title="Cancel this booking?"
-          description={`The request for "${bookingToCancel.serviceTitle}" will be cancelled. The technician will no longer see it.`}
+          message={`The request for "${bookingToCancel.serviceTitle}" will be cancelled. The technician will no longer see it.`}
           confirmLabel="Cancel Booking"
           cancelLabel="Keep Booking"
           loading={cancelling}

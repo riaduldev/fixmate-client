@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 
 import { ApiError, authFetch } from "@/lib/auth-fetch";
+import { toast } from "sonner";
 
 type ConfirmStatus = "loading" | "confirmed" | "pending" | "error";
 
@@ -67,6 +68,7 @@ function PaymentConfirmationInner() {
       .then((data) => {
         if (cancelled) return;
         if (data.paymentStatus === "paid") {
+          toast.success("Payment confirmed.");
           setState({ status: "confirmed", payment: data.payment ?? null });
         } else {
           setState({
@@ -78,6 +80,11 @@ function PaymentConfirmationInner() {
       })
       .catch((error: unknown) => {
         if (cancelled) return;
+        toast.error(
+          error instanceof ApiError
+            ? error.message
+            : "Could not verify the payment."
+        );
         setState({
           status: "error",
           message:

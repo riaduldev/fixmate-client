@@ -38,7 +38,7 @@ export default function Error({
           onClick={() => retry()}
           className="inline-flex h-10 items-center rounded-full bg-[#4F46E5] px-5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-[#4338CA] focus-visible:ring-2 focus-visible:ring-[#4F46E5]/40 focus-visible:outline-none"
         >
-          Try again
+          Try Again
         </button>
         <Link
           href="/"

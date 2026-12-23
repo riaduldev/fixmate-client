@@ -5,33 +5,38 @@ import { Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 
-interface ConfirmDialogProps {
+interface ConfirmModalProps {
   title: string;
-  description: string;
+  /** Short explanation of what will happen. */
+  message: string;
   confirmLabel?: string;
   cancelLabel?: string;
-  /** Shows a spinner and disables both buttons. */
+  /** Shows a spinner and disables both buttons while the action runs. */
   loading?: boolean;
-  /** Red confirm button for destructive actions (cancel, delete…). */
+  /** Red confirm button for destructive actions (delete, cancel, reject…). */
   destructive?: boolean;
   onConfirm: () => void;
   onCancel: () => void;
 }
 
 /**
- * Small accessible confirmation dialog. Render it only while it should be
- * visible (e.g. `{bookingToCancel && <ConfirmDialog … />}`).
+ * One reusable confirmation dialog for destructive actions
+ * (delete a service, cancel a booking, reject a request…).
+ *
+ * Render it only while it should be visible:
+ * `{serviceToDelete && <ConfirmModal … />}`.
+ * Pass `loading` while the request is in flight so nobody can double-submit.
  */
-export default function ConfirmDialog({
+export default function ConfirmModal({
   title,
-  description,
+  message,
   confirmLabel = "Confirm",
   cancelLabel = "Keep it",
   loading = false,
   destructive = false,
   onConfirm,
   onCancel,
-}: ConfirmDialogProps) {
+}: ConfirmModalProps) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <button
@@ -45,15 +50,15 @@ export default function ConfirmDialog({
       <div
         role="dialog"
         aria-modal="true"
-        aria-labelledby="confirm-dialog-title"
-        aria-describedby="confirm-dialog-description"
+        aria-labelledby="confirm-modal-title"
+        aria-describedby="confirm-modal-message"
         className="relative w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-xl"
       >
-        <h2 id="confirm-dialog-title" className="text-lg font-semibold text-slate-900">
+        <h2 id="confirm-modal-title" className="text-lg font-semibold text-slate-900">
           {title}
         </h2>
-        <p id="confirm-dialog-description" className="mt-2 text-sm leading-relaxed text-slate-500">
-          {description}
+        <p id="confirm-modal-message" className="mt-2 text-sm leading-relaxed text-slate-500">
+          {message}
         </p>
 
         <div className="mt-6 flex justify-end gap-2">

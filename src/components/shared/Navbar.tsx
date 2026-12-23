@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { toast } from "sonner";
 import {
   ChevronDown,
   LayoutDashboard,
@@ -68,9 +69,10 @@ export default function Navbar() {
   async function handleSignOut() {
     const { error } = await authClient.signOut();
     if (error) {
-      console.error("Failed to sign out:", error.message);
+      toast.error("Could not sign out. Please try again.");
       return;
     }
+    toast.success("Signed out.");
     setMobileOpen(false);
     // Full reload: drops every cached session value from the page.
     // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- required after sign-out
