@@ -7,7 +7,7 @@ const API_BASE_URL = (
 
 interface GetServicesParams {
   category?: string;
-  q?: string;
+  search?: string;
   mode?: string;
   area?: string;
   sort?: string;
@@ -22,7 +22,7 @@ interface GetServicesParams {
  */
 export async function getServices({
   category,
-  q,
+  search,
   mode,
   area,
   sort,
@@ -30,7 +30,7 @@ export async function getServices({
 }: GetServicesParams = {}): Promise<Service[]> {
   const params = new URLSearchParams();
   if (category) params.set("category", category);
-  if (q) params.set("q", q);
+  if (search) params.set("search", search);
   if (mode) params.set("mode", mode);
   if (area) params.set("area", area);
   if (sort) params.set("sort", sort);

@@ -8,7 +8,6 @@ export const SERVICE_MODES = ["Home Visit", "Shop Drop-off"] as const;
 /** Sort options shown in the services toolbar (value = URL/API param). */
 export const SERVICE_SORT_OPTIONS = [
   { value: "newest", label: "Newest first" },
-  { value: "price-asc", label: "Price: low to high" },
-  { value: "price-desc", label: "Price: high to low" },
-  { value: "title-asc", label: "Name: A to Z" },
+  { value: "price_asc", label: "Price: low to high" },
+  { value: "price_desc", label: "Price: high to low" },
 ] as const;

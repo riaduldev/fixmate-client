@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition, type FormEvent } from "react";
+import { useEffect, useRef, useState, useTransition, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { RotateCcw, Search } from "lucide-react";
 
@@ -13,7 +13,7 @@ import { Label } from "@/components/ui/label";
 
 /** Current filter values, read from the URL by the services page. */
 export interface ServicesFilterValues {
-  q?: string;
+  search?: string;
   category?: string;
   mode?: string;
   area?: string;
@@ -21,7 +21,10 @@ export interface ServicesFilterValues {
 }
 
 /** All URL params this toolbar can set, in a stable order. */
-const FILTER_KEYS = ["q", "category", "mode", "area", "sort"] as const;
+const FILTER_KEYS = ["search", "category", "mode", "area", "sort"] as const;
+
+/** How long to wait after the last keystroke before applying the search. */
+const SEARCH_DEBOUNCE_MS = 400;
 
 /**
  * Search + filter controls for /services. The URL is the single source of
@@ -36,13 +39,30 @@ export default function ServicesFilters({
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
 
-  // Text inputs are applied on submit, so they keep local state. They are
+  // Text inputs keep local state so typing feels instant. They are
   // initialised from the URL (the single source of truth) when the page
   // first renders; selecting a filter re-renders the page with new values.
-  const [search, setSearch] = useState(current.q ?? "");
+  const [search, setSearch] = useState(current.search ?? "");
   const [area, setArea] = useState(current.area ?? "");
 
+  // Pending debounce timer for the search input (null = nothing waiting).
+  const searchTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // Clear a pending timer if the user leaves the page.
+  useEffect(() => {
+    return () => {
+      if (searchTimer.current) clearTimeout(searchTimer.current);
+    };
+  }, []);
+
   function apply(next: ServicesFilterValues) {
+    // Any immediate filter change cancels a pending debounced search,
+    // so an old keystroke can never overwrite the newer URL.
+    if (searchTimer.current) {
+      clearTimeout(searchTimer.current);
+      searchTimer.current = null;
+    }
+
     const merged = { ...current, ...next };
     const params = new URLSearchParams();
     for (const key of FILTER_KEYS) {
@@ -57,13 +77,20 @@ export default function ServicesFilters({
     });
   }
 
+  /** Type, then wait for a pause before applying the search to the URL. */
+  function handleSearchChange(value: string) {
+    setSearch(value);
+    if (searchTimer.current) clearTimeout(searchTimer.current);
+    searchTimer.current = setTimeout(() => apply({ search: value }), SEARCH_DEBOUNCE_MS);
+  }
+
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    apply({ q: search, area });
+    apply({ search, area });
   }
 
   const hasFilters = Boolean(
-    current.q ||
+    current.search ||
       current.category ||
       current.mode ||
       current.area ||
@@ -95,7 +122,7 @@ export default function ServicesFilters({
               id="services-search"
               type="search"
               value={search}
-              onChange={(event) => setSearch(event.target.value)}
+              onChange={(event) => handleSearchChange(event.target.value)}
               placeholder="Title or keyword, e.g. screen"
               className="h-10 pl-9"
             />
@@ -126,7 +153,7 @@ export default function ServicesFilters({
             id="services-category"
             value={current.category ?? ""}
             onChange={(event) =>
-              apply({ q: search, area, category: event.target.value })
+              apply({ search, area, category: event.target.value })
             }
             className={selectClassName}
           >
@@ -147,7 +174,7 @@ export default function ServicesFilters({
             <select
               id="services-mode"
               value={current.mode ?? ""}
-              onChange={(event) => apply({ q: search, area, mode: event.target.value })}
+              onChange={(event) => apply({ search, area, mode: event.target.value })}
               className={selectClassName}
             >
               <option value="">Any mode</option>
@@ -166,7 +193,7 @@ export default function ServicesFilters({
             <select
               id="services-sort"
               value={current.sort ?? "newest"}
-              onChange={(event) => apply({ q: search, area, sort: event.target.value })}
+              onChange={(event) => apply({ search, area, sort: event.target.value })}
               className={selectClassName}
             >
               {SERVICE_SORT_OPTIONS.map((option) => (

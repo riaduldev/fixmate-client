@@ -11,7 +11,7 @@ import EmptyState from "@/components/dashboard/EmptyState";
 
 interface ServicesSearchParams {
   category?: string;
-  q?: string;
+  search?: string;
   mode?: string;
   area?: string;
   sort?: string;
@@ -27,7 +27,7 @@ export default async function ServicesPage({
 }: {
   searchParams: Promise<ServicesSearchParams>;
 }) {
-  const { category, q, mode, area, sort } = await searchParams;
+  const { category, search, mode, area, sort } = await searchParams;
 
   return (
     <main className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
@@ -39,13 +39,13 @@ export default async function ServicesPage({
         filter and sort to find the right repair.
       </p>
 
-      <ServicesFilters current={{ q, category, mode, area, sort }} />
+      <ServicesFilters current={{ search, category, mode, area, sort }} />
 
       <div className="mt-10">
         <Suspense fallback={<ServicesGridSkeleton />}>
           <ServicesResults
             category={category}
-            q={q}
+            search={search}
             mode={mode}
             area={area}
             sort={sort}
@@ -59,7 +59,7 @@ export default async function ServicesPage({
 /** Fetches the filtered services from the backend API. */
 async function ServicesResults({
   category,
-  q,
+  search,
   mode,
   area,
   sort,
@@ -70,7 +70,7 @@ async function ServicesResults({
 
   let services;
   try {
-    services = await getServices({ category, q, mode, area, sort, limit: 20 });
+    services = await getServices({ category, search, mode, area, sort, limit: 20 });
   } catch (error) {
     console.error("Failed to load services:", error);
     return (
@@ -88,7 +88,7 @@ async function ServicesResults({
   }
 
   if (services.length === 0) {
-    const filtering = Boolean(q || category || mode || area);
+    const filtering = Boolean(search || category || mode || area);
     return (
       <EmptyState
         icon={SearchX}
