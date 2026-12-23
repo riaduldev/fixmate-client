@@ -3,6 +3,7 @@
 import Link from "next/link";
 import {
   ChevronDown,
+  House,
   LogOut,
   Menu,
   PanelLeft,
@@ -87,6 +88,15 @@ export default function DashboardTopbar({
         <span className="hidden text-sm font-medium text-slate-400 lg:inline">
           Dashboard
         </span>
+        {/* Home: present on every dashboard page, all screen sizes */}
+        <Link
+          href="/"
+          aria-label="Go to the FixMate home page"
+          title="Home"
+          className="inline-flex size-10 items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-muted hover:text-primary focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
+        >
+          <House className="size-5" aria-hidden="true" />
+        </Link>
       </div>
 
       <div className="flex items-center gap-2 sm:gap-3">

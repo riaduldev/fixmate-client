@@ -83,6 +83,8 @@ export default function CustomerOverview() {
         description="How much you have paid for each repair service."
         data={paymentsByService}
         valuePrefix="$"
+        orientation="horizontal"
+        height={Math.max(220, paymentsByService.length * 44)}
         emptyMessage="No payments yet - they appear here after you pay for a completed repair."
       />
 
