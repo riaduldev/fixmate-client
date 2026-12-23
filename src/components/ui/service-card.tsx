@@ -5,6 +5,7 @@ import { House, MapPin, Store, UserRound, Wrench } from "lucide-react";
 import { formatCurrency } from "@/lib/format";
 import type { Service } from "@/types/service";
 import { Button } from "@/components/ui/button";
+import RatingSummary from "@/components/services/RatingSummary";
 
 /**
  * One service in a grid, styled like a repair ticket (FixMate's signature
@@ -51,6 +52,12 @@ export default function ServiceCard({ service }: { service: Service }) {
         <h3 className="line-clamp-2 text-lg font-semibold text-card-foreground">
           {service.title}
         </h3>
+
+        <RatingSummary
+          averageRating={service.averageRating}
+          reviewCount={service.reviewCount}
+          className="mt-1"
+        />
 
         <div className="mt-2 space-y-1.5 text-sm text-muted-foreground">
           {service.serviceMode && (

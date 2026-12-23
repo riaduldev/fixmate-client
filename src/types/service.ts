@@ -26,6 +26,9 @@ export interface Service {
   technicianName?: string;
   /** Only returned by GET /api/services/:id. */
   technician?: TechnicianSummary | null;
+  /** Review summary computed by the server (MongoDB aggregation). */
+  averageRating?: number | null;
+  reviewCount?: number;
   createdAt?: string;
   // Not returned by the API yet (kept optional so the UI works when they
   // are added on the server later).
@@ -37,6 +40,13 @@ export interface Service {
   approvalStatus?: "pending" | "approved" | "rejected";
   isAvailable?: boolean;
   updatedAt?: string;
+}
+
+/** One page of services plus the totals of the whole (filtered) result. */
+export interface ServicesPage {
+  items: Service[];
+  total: number;
+  totalPages: number;
 }
 
 /** Standard API envelope used by the FixMate server. */

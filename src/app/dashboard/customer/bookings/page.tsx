@@ -17,6 +17,7 @@ import { formatCurrency, formatDate } from "@/lib/format";
 import { useApi } from "@/hooks/use-api";
 import type { Booking } from "@/types/booking";
 import PageHeader from "@/components/dashboard/PageHeader";
+import BookingTimeline from "@/components/bookings/BookingTimeline";
 import StatusBadge from "@/components/ui/status-badge";
 import ConfirmModal from "@/components/dashboard/ConfirmModal";
 import EmptyState from "@/components/dashboard/EmptyState";
@@ -209,6 +210,12 @@ export default function CustomerBookingsPage() {
                     )}
                   </div>
                 </div>
+
+                <BookingTimeline
+                  status={booking.status}
+                  statusHistory={booking.statusHistory}
+                  paid={booking.paymentStatus === "paid"}
+                />
               </li>
             );
           })}

@@ -19,6 +19,7 @@ import {
 import { getServiceById } from "@/lib/api";
 import BookingRequestForm from "@/components/services/BookingRequestForm";
 import TechnicianCard from "@/components/services/TechnicianCard";
+import RatingSummary from "@/components/services/RatingSummary";
 
 /**
  * /services/[id] — public service details page.
@@ -110,6 +111,12 @@ export default async function ServiceDetailsPage({
             <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
               {service.title}
             </h1>
+
+            <RatingSummary
+              averageRating={service.averageRating}
+              reviewCount={service.reviewCount}
+              className="mt-2"
+            />
 
             <p className="mt-3 leading-relaxed text-slate-600">
               {service.description ??

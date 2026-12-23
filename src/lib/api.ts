@@ -1,4 +1,4 @@
-import type { ApiResponse, Service } from "@/types/service";
+import type { ApiResponse, Service, ServicesPage } from "@/types/service";
 
 
 const API_BASE_URL = (
@@ -11,12 +11,14 @@ interface GetServicesParams {
   mode?: string;
   area?: string;
   sort?: string;
+  page?: number;
   limit?: number;
 }
 
 /**
- * Fetch approved, available services from GET /api/services.
- * Search, filters and sorting are all handled by the backend.
+ * Fetch one page of approved, available services from GET /api/services.
+ * Search, filters, sorting and pagination are all handled by the backend
+ * (MongoDB), so the client never filters or sorts.
  * Throws an Error when the API is unreachable or returns an error,
  * so callers can show their own error state.
  */
@@ -26,14 +28,16 @@ export async function getServices({
   mode,
   area,
   sort,
+  page,
   limit,
-}: GetServicesParams = {}): Promise<Service[]> {
+}: GetServicesParams = {}): Promise<ServicesPage> {
   const params = new URLSearchParams();
   if (category) params.set("category", category);
   if (search) params.set("search", search);
   if (mode) params.set("mode", mode);
   if (area) params.set("area", area);
   if (sort) params.set("sort", sort);
+  if (page) params.set("page", String(page));
   if (limit) params.set("limit", String(limit));
 
   const query = params.toString();
@@ -44,8 +48,8 @@ export async function getServices({
     throw new Error(`Failed to fetch services (${response.status})`);
   }
 
-  const body = (await response.json()) as ApiResponse<Service[]>;
-  return body.data ?? [];
+  const body = (await response.json()) as ApiResponse<ServicesPage>;
+  return body.data ?? { items: [], total: 0, totalPages: 0 };
 }
 
 /**
@@ -69,6 +73,7 @@ export async function getServiceById(id: string): Promise<Service | null> {
 }
 
 /** The 6 newest approved, available services for the home page. */
-export function getFeaturedServices(): Promise<Service[]> {
-  return getServices({ limit: 6 });
+export async function getFeaturedServices(): Promise<Service[]> {
+  const { items } = await getServices({ limit: 6 });
+  return items;
 }

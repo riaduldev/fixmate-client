@@ -7,6 +7,7 @@ import ServiceCard, {
   ServiceCardSkeleton,
 } from "@/components/ui/service-card";
 import ServicesFilters from "@/components/services/ServicesFilters";
+import ServicesPagination from "@/components/services/ServicesPagination";
 import EmptyState from "@/components/dashboard/EmptyState";
 
 interface ServicesSearchParams {
@@ -15,6 +16,8 @@ interface ServicesSearchParams {
   mode?: string;
   area?: string;
   sort?: string;
+  /** 1-based page number; the server applies skip/limit. */
+  page?: string;
 }
 
 /**
@@ -27,7 +30,7 @@ export default async function ServicesPage({
 }: {
   searchParams: Promise<ServicesSearchParams>;
 }) {
-  const { category, search, mode, area, sort } = await searchParams;
+  const { category, search, mode, area, sort, page } = await searchParams;
 
   return (
     <main className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
@@ -49,6 +52,7 @@ export default async function ServicesPage({
             mode={mode}
             area={area}
             sort={sort}
+            page={page}
           />
         </Suspense>
       </div>
@@ -63,14 +67,24 @@ async function ServicesResults({
   mode,
   area,
   sort,
+  page,
 }: ServicesSearchParams) {
   // Wait for a real request (outside try/catch on purpose) so prerendering
   // stops here and the Suspense skeleton shows until the fetch resolves.
   await connection();
 
+  const currentPage = Math.max(Number.parseInt(page ?? "1", 10) || 1, 1);
+
   let services;
   try {
-    services = await getServices({ category, search, mode, area, sort, limit: 20 });
+    services = await getServices({
+      category,
+      search,
+      mode,
+      area,
+      sort,
+      page: currentPage,
+    });
   } catch (error) {
     console.error("Failed to load services:", error);
     return (
@@ -87,7 +101,7 @@ async function ServicesResults({
     );
   }
 
-  if (services.length === 0) {
+  if (services.items.length === 0) {
     const filtering = Boolean(search || category || mode || area);
     return (
       <EmptyState
@@ -113,11 +127,18 @@ async function ServicesResults({
   }
 
   return (
-    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-      {services.map((service) => (
-        <ServiceCard key={service.id} service={service} />
-      ))}
-    </div>
+    <>
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        {services.items.map((service) => (
+          <ServiceCard key={service.id} service={service} />
+        ))}
+      </div>
+      <ServicesPagination
+        page={currentPage}
+        totalPages={services.totalPages}
+        current={{ search, category, mode, area, sort }}
+      />
+    </>
   );
 }
 
