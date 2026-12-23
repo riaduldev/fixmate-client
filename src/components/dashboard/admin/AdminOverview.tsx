@@ -4,45 +4,104 @@ import { Layers, Receipt, Users, Wrench } from "lucide-react";
 
 import { useApi } from "@/hooks/use-api";
 import { formatCurrency } from "@/lib/format";
-import type { AdminStats } from "@/types/admin";
-import StatCard from "@/components/dashboard/StatCard";
+import { isPaidPayment } from "@/lib/payment-status";
+import { getStatusStyle } from "@/lib/status-config";
+import type { AdminStats, Payment } from "@/types/admin";
+import StatsCard from "@/components/ui/stats-card";
 import ErrorState from "@/components/dashboard/ErrorState";
+import BarChartCard from "@/components/dashboard/charts/BarChartCard";
 import StatsSkeleton from "@/components/skeletons/StatsSkeleton";
 
-/** Live platform counters for the admin dashboard. */
+/** Live platform counters + charts for the admin dashboard. */
 export default function AdminOverview() {
   const { data, error, loading, refetch } = useApi<AdminStats>("/api/admin/stats");
+  const transactions = useApi<Payment[]>("/api/admin/transactions");
 
-  if (loading) {
+  if (loading || transactions.loading) {
     return <StatsSkeleton />;
   }
-  if (error) {
-    return <ErrorState message={error} onRetry={refetch} />;
+  const firstError = error ?? transactions.error;
+  if (firstError) {
+    return (
+      <ErrorState
+        message={firstError}
+        onRetry={() => {
+          refetch();
+          transactions.refetch();
+        }}
+      />
+    );
   }
 
   const stats = data;
+
+  // Chart data - built from the real API responses, never invented.
+  const bookingStatusData = stats
+    ? [
+        { key: "requested", label: "Requested", value: stats.bookings.requested },
+        { key: "accepted", label: "Accepted", value: stats.bookings.accepted },
+        { key: "in-progress", label: "In Progress", value: stats.bookings.inProgress },
+        { key: "completed", label: "Completed", value: stats.bookings.completed },
+        { key: "rejected", label: "Rejected", value: stats.bookings.rejected },
+        { key: "cancelled", label: "Cancelled", value: stats.bookings.cancelled },
+      ].map((item) => ({
+        name: item.label,
+        value: item.value,
+        color: getStatusStyle(item.key).color,
+      }))
+    : [];
+
+  const revenueByService = Object.entries(
+    (transactions.data ?? []).filter(isPaidPayment).reduce<Record<string, number>>(
+      (totals, payment) => {
+        const title = payment.serviceTitle ?? "Other";
+        totals[title] = (totals[title] ?? 0) + (payment.amount ?? 0);
+        return totals;
+      },
+      {}
+    )
+  )
+    .map(([name, value]) => ({ name, value }))
+    .sort((a, b) => b.value - a.value)
+    .slice(0, 6);
+
   return (
     <div className="space-y-6">
       <section aria-label="Overview statistics" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard label="Total users" value={String(stats?.users ?? 0)} icon={Users} />
-        <StatCard
+        <StatsCard label="Total users" value={String(stats?.users ?? 0)} icon={Users} />
+        <StatsCard
           label="Total technicians"
           value={String(stats?.technicians ?? 0)}
           icon={Wrench}
         />
-        <StatCard
+        <StatsCard
           label="Pending services"
           value={String(stats?.services.pending ?? 0)}
           hint="Waiting for approval"
           icon={Layers}
         />
-        <StatCard
+        <StatsCard
           label="Revenue"
           value={formatCurrency(stats?.revenue ?? 0, "$0")}
           hint="From paid transactions"
           icon={Receipt}
         />
       </section>
+
+      <div className="grid gap-6 lg:grid-cols-2">
+        <BarChartCard
+          title="Bookings by status"
+          description="Every booking on the platform, grouped by its current status."
+          data={bookingStatusData}
+        />
+        <BarChartCard
+          title="Revenue by service"
+          description="Paid transactions grouped by service."
+          data={revenueByService}
+          valuePrefix="$"
+          emptyMessage="No paid transactions yet."
+        />
+      </div>
 
       {stats && (
         <section

@@ -36,7 +36,7 @@ export default function TechnicianCard({
             className="size-12 rounded-full object-cover"
           />
         ) : (
-          <span className="flex size-12 items-center justify-center rounded-full bg-indigo-50 text-[#4F46E5]">
+          <span className="flex size-12 items-center justify-center rounded-full bg-accent text-primary">
             <UserRound className="size-6" aria-hidden="true" />
           </span>
         )}

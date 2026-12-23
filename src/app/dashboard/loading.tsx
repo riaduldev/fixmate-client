@@ -7,7 +7,7 @@ import TableSkeleton from "@/components/skeletons/TableSkeleton";
  */
 export default function DashboardLoading() {
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-6">
+    <div className="w-full space-y-6">
       <div className="space-y-2" aria-hidden="true">
         <div className="h-8 w-56 animate-pulse rounded bg-slate-200" />
         <div className="h-4 w-80 max-w-full animate-pulse rounded bg-slate-100" />

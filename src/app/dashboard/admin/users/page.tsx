@@ -10,7 +10,7 @@ import { useApi } from "@/hooks/use-api";
 import { formatDate } from "@/lib/format";
 import type { AdminUser } from "@/types/admin";
 import PageHeader from "@/components/dashboard/PageHeader";
-import StatusBadge from "@/components/dashboard/StatusBadge";
+import StatusBadge from "@/components/ui/status-badge";
 import EmptyState from "@/components/dashboard/EmptyState";
 import ErrorState from "@/components/dashboard/ErrorState";
 import TableSkeleton from "@/components/skeletons/TableSkeleton";
@@ -54,7 +54,7 @@ export default function AdminUsersPage() {
   );
 
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-6">
+    <div className="w-full space-y-6">
       <PageHeader
         title="Manage Users"
         description="Every customer, technician and admin on the platform."

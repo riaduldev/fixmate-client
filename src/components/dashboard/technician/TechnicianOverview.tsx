@@ -7,8 +7,8 @@ import { useApi } from "@/hooks/use-api";
 import { formatDate } from "@/lib/format";
 import type { Service } from "@/types/service";
 import type { Booking } from "@/types/booking";
-import StatCard from "@/components/dashboard/StatCard";
-import StatusBadge from "@/components/dashboard/StatusBadge";
+import StatsCard from "@/components/ui/stats-card";
+import StatusBadge from "@/components/ui/status-badge";
 import EmptyState from "@/components/dashboard/EmptyState";
 import ErrorState from "@/components/dashboard/ErrorState";
 import StatsSkeleton from "@/components/skeletons/StatsSkeleton";
@@ -45,10 +45,10 @@ export default function TechnicianOverview() {
   return (
     <div className="space-y-8">
       <section aria-label="Overview statistics" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard label="My services" value={String(serviceList.length)} icon={Wrench} />
-        <StatCard label="Approved services" value={String(approved)} hint="Visible publicly" icon={Star} />
-        <StatCard label="New requests" value={String(pendingRequests)} hint="Waiting for your response" icon={Inbox} />
-        <StatCard label="Completed jobs" value={String(completed)} icon={CheckCircle2} />
+        <StatsCard label="My services" value={String(serviceList.length)} icon={Wrench} />
+        <StatsCard label="Approved services" value={String(approved)} hint="Visible publicly" icon={Star} />
+        <StatsCard label="New requests" value={String(pendingRequests)} hint="Waiting for your response" icon={Inbox} />
+        <StatsCard label="Completed jobs" value={String(completed)} icon={CheckCircle2} />
       </section>
 
       <section aria-labelledby="incoming-requests-heading">
@@ -59,7 +59,7 @@ export default function TechnicianOverview() {
           {requestList.length > 0 && (
             <Link
               href="/dashboard/technician/requests"
-              className="text-sm font-medium text-[#4F46E5] hover:underline"
+              className="text-sm font-medium text-primary hover:underline"
             >
               View all
             </Link>

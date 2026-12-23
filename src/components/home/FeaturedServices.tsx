@@ -2,7 +2,7 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { CircleAlert, SearchX } from "lucide-react";
 import { getFeaturedServices } from "@/lib/api";
-import ServiceCard, { ServiceCardSkeleton } from "@/components/services/ServiceCard";
+import ServiceCard, { ServiceCardSkeleton } from "@/components/ui/service-card";
 import EmptyState from "@/components/dashboard/EmptyState";
 
 /**
@@ -47,7 +47,7 @@ export default async function FeaturedServices() {
         action={
           <Link
             href="/services"
-            className="inline-flex h-10 items-center rounded-full border border-slate-200 bg-white px-5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-950 focus-visible:ring-2 focus-visible:ring-[#4F46E5]/40 focus-visible:outline-none"
+            className="inline-flex h-10 items-center rounded-full border border-slate-200 bg-white px-5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-950 focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
           >
             Browse Services
           </Link>
@@ -67,7 +67,7 @@ export default async function FeaturedServices() {
       <div className="mt-10 text-center">
         <Link
           href="/services"
-          className="inline-flex h-11 items-center rounded-full border border-slate-300 bg-white px-6 text-sm font-medium text-slate-700 transition-colors hover:border-[#4F46E5] hover:text-[#4F46E5] focus-visible:ring-2 focus-visible:ring-[#4F46E5]/40 focus-visible:outline-none"
+          className="inline-flex h-11 items-center rounded-full border border-slate-300 bg-white px-6 text-sm font-medium text-slate-700 transition-colors hover:border-primary hover:text-primary focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
         >
           View All Services
         </Link>

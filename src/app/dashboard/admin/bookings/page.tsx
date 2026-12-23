@@ -8,7 +8,7 @@ import { formatCurrency, formatDate } from "@/lib/format";
 import { bookingStatusLabel } from "@/lib/booking-status";
 import type { Booking, BookingStatus } from "@/types/booking";
 import PageHeader from "@/components/dashboard/PageHeader";
-import StatusBadge from "@/components/dashboard/StatusBadge";
+import StatusBadge from "@/components/ui/status-badge";
 import EmptyState from "@/components/dashboard/EmptyState";
 import ErrorState from "@/components/dashboard/ErrorState";
 import TableSkeleton from "@/components/skeletons/TableSkeleton";
@@ -36,7 +36,7 @@ export default function AdminBookingsPage() {
   );
 
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-6">
+    <div className="w-full space-y-6">
       <PageHeader
         title="All Bookings"
         description="Every repair request across customers and technicians."

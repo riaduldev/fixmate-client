@@ -1,5 +1,7 @@
 import Link from "next/link";
-import { Mail, MapPin, Wrench } from "lucide-react";
+import { Mail, MapPin } from "lucide-react";
+
+import Logo from "@/components/shared/Logo";
 
 /** Quick links shown in the footer's "Explore" column. */
 const EXPLORE_LINKS = [
@@ -26,33 +28,19 @@ const CURRENT_YEAR = new Date().getFullYear();
 
 export default function Footer() {
   return (
-    <footer className="mt-auto border-t border-slate-200 bg-slate-50">
+    <footer className="mt-auto border-t border-border bg-muted/40">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {/* Brand */}
           <div className="lg:col-span-2">
-            <Link
-              href="/"
-              className="inline-flex items-center gap-2.5 focus-visible:ring-2 focus-visible:ring-[#4F46E5]/40 focus-visible:outline-none"
-              aria-label="FixMate home"
-            >
-              <span className="flex size-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#4F46E5] to-[#7C3AED] text-white shadow-sm">
-                <Wrench className="size-4" aria-hidden="true" />
-              </span>
-              <span className="text-xl font-extrabold tracking-tight text-slate-900">
-                Fix
-                <span className="bg-gradient-to-r from-[#4F46E5] to-[#7C3AED] bg-clip-text text-transparent">
-                  Mate
-                </span>
-              </span>
-            </Link>
+            <Logo />
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-500">
               Smart device and home appliance repair, made simple. Find
               verified technicians, book a repair, and pay only after the job
               is done.
             </p>
             <p className="mt-4 flex items-center gap-2 text-sm text-slate-500">
-              <MapPin className="size-4 shrink-0 text-[#4F46E5]" aria-hidden="true" />
+              <MapPin className="size-4 shrink-0 text-primary" aria-hidden="true" />
               Serving repair requests across Bangladesh
             </p>
           </div>
@@ -65,7 +53,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-slate-500 transition-colors hover:text-[#4F46E5]"
+                    className="text-sm text-slate-500 transition-colors hover:text-primary"
                   >
                     {link.label}
                   </Link>
@@ -82,7 +70,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-slate-500 transition-colors hover:text-[#4F46E5]"
+                    className="text-sm text-slate-500 transition-colors hover:text-primary"
                   >
                     {link.label}
                   </Link>
@@ -90,7 +78,7 @@ export default function Footer() {
               ))}
             </ul>
             <p className="mt-6 flex items-center gap-2 text-sm text-slate-500">
-              <Mail className="size-4 shrink-0 text-[#4F46E5]" aria-hidden="true" />
+              <Mail className="size-4 shrink-0 text-primary" aria-hidden="true" />
               Reach us through the app once support is live
             </p>
           </nav>

@@ -5,7 +5,7 @@ import { CircleAlert, SearchX } from "lucide-react";
 import { getServices } from "@/lib/api";
 import ServiceCard, {
   ServiceCardSkeleton,
-} from "@/components/services/ServiceCard";
+} from "@/components/ui/service-card";
 import ServicesFilters from "@/components/services/ServicesFilters";
 import EmptyState from "@/components/dashboard/EmptyState";
 
@@ -102,7 +102,7 @@ async function ServicesResults({
           filtering ? (
             <Link
               href="/services"
-              className="inline-flex h-10 items-center rounded-full border border-slate-200 bg-white px-5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-950 focus-visible:ring-2 focus-visible:ring-[#4F46E5]/40 focus-visible:outline-none"
+              className="inline-flex h-10 items-center rounded-full border border-slate-200 bg-white px-5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-950 focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
             >
               Clear Filters
             </Link>

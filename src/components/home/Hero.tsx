@@ -1,50 +1,35 @@
 import Link from "next/link";
 import {
   CreditCard,
-  Laptop,
-  Refrigerator,
   Search,
   ShieldCheck,
-  Smartphone,
-  Tv,
-  WashingMachine,
   Wallet,
-  Wrench,
-  Zap,
 } from "lucide-react";
+
+import StatusBadge from "@/components/ui/status-badge";
 
 /**
  * Home page hero: headline, a working search box (submits to /services?q=…),
- * the two main CTAs, and a built-in visual panel made of icons
- * (no external photo, so it always loads instantly).
+ * the two main CTAs, and a "repair ticket" visual - FixMate's signature
+ * element - built with plain markup so it always loads instantly.
  */
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-indigo-50/80 via-white to-white">
-      {/* Soft decorative blobs */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 -right-24 size-96 rounded-full bg-indigo-200/40 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-40 -left-32 size-80 rounded-full bg-violet-200/30 blur-3xl"
-      />
-
-      <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 py-14 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8 lg:py-24">
+    <section className="border-b border-border bg-background">
+      <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-14 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8 lg:py-24">
         {/* Left: copy, search and CTAs */}
         <div>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-medium text-[#4F46E5] ring-1 ring-indigo-100">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-accent px-3 py-1 text-xs font-medium text-accent-foreground ring-1 ring-primary/15">
             <ShieldCheck className="size-3.5" aria-hidden="true" />
             Verified repair professionals
           </span>
 
-          <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
+          <h1 className="mt-5 text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
             Broken Device? Get It Fixed by{" "}
-            <span className="text-[#4F46E5]">Verified Technicians.</span>
+            <span className="text-primary">Verified Technicians.</span>
           </h1>
 
-          <p className="mt-5 max-w-xl text-lg text-slate-600">
+          <p className="mt-5 max-w-xl text-lg text-muted-foreground">
             From smartphones to home appliances, find trusted repair
             professionals and get your devices fixed without the hassle.
           </p>
@@ -54,10 +39,10 @@ export default function Hero() {
             action="/services"
             method="get"
             role="search"
-            className="mt-7 flex max-w-xl items-center gap-1 rounded-full border border-slate-200 bg-white p-1.5 shadow-lg shadow-slate-900/5 ring-1 ring-slate-900/5 focus-within:ring-2 focus-within:ring-[#4F46E5]/40"
+            className="mt-7 flex max-w-xl items-center gap-1 rounded-full border border-border bg-card p-1.5 shadow-sm focus-within:ring-2 focus-within:ring-ring/40"
           >
             <Search
-              className="ml-3 size-5 shrink-0 text-slate-400"
+              className="ml-3 size-5 shrink-0 text-muted-foreground"
               aria-hidden="true"
             />
             <label htmlFor="hero-search" className="sr-only">
@@ -68,11 +53,11 @@ export default function Hero() {
               name="q"
               type="search"
               placeholder="Search repairs, e.g. smartphone screen…"
-              className="min-w-0 flex-1 bg-transparent px-2 text-sm text-slate-900 outline-none placeholder:text-slate-400"
+              className="min-w-0 flex-1 bg-transparent px-2 text-sm text-foreground outline-none placeholder:text-muted-foreground"
             />
             <button
               type="submit"
-              className="inline-flex h-10 shrink-0 items-center rounded-full bg-[#4F46E5] px-5 text-sm font-medium text-white transition-colors hover:bg-[#4338CA] focus-visible:ring-2 focus-visible:ring-[#4F46E5]/40 focus-visible:outline-none"
+              className="inline-flex h-10 shrink-0 items-center rounded-full bg-cta px-5 text-sm font-medium text-cta-foreground transition-colors hover:bg-cta/90 focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
             >
               Search
             </button>
@@ -81,80 +66,110 @@ export default function Hero() {
           <div className="mt-5 flex flex-wrap items-center gap-3">
             <Link
               href="/services"
-              className="inline-flex h-11 items-center rounded-full bg-[#4F46E5] px-6 text-sm font-medium text-white shadow-sm transition-colors hover:bg-[#4338CA] focus-visible:ring-2 focus-visible:ring-[#4F46E5]/40 focus-visible:outline-none"
+              className="inline-flex h-11 items-center rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground shadow-sm transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
             >
               Explore Services
             </Link>
             <Link
               href="/about"
-              className="inline-flex h-11 items-center rounded-full border border-slate-200 bg-white px-6 text-sm font-medium text-slate-700 transition-colors hover:border-indigo-200 hover:text-slate-950 focus-visible:ring-2 focus-visible:ring-[#4F46E5]/40 focus-visible:outline-none"
+              className="inline-flex h-11 items-center rounded-full border border-border bg-card px-6 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
             >
               How It Works
             </Link>
           </div>
 
-          <p className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-500">
+          <p className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted-foreground">
             <span className="inline-flex items-center gap-1.5">
-              <ShieldCheck className="size-4 text-[#4F46E5]" aria-hidden="true" />
+              <ShieldCheck className="size-4 text-primary" aria-hidden="true" />
               Verified technicians
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <CreditCard className="size-4 text-[#4F46E5]" aria-hidden="true" />
+              <CreditCard className="size-4 text-primary" aria-hidden="true" />
               Pay after service
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <Wallet className="size-4 text-[#4F46E5]" aria-hidden="true" />
+              <Wallet className="size-4 text-primary" aria-hidden="true" />
               Transparent pricing
             </span>
           </p>
         </div>
 
-        {/* Right: built-in visual panel (decorative icons, no external photo) */}
-        <div className="relative mx-auto w-full max-w-lg lg:max-w-none" aria-hidden="true">
-          <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#4F46E5] via-indigo-600 to-violet-600 shadow-2xl shadow-indigo-600/20">
-            <div className="flex size-36 items-center justify-center rounded-full bg-white/10 ring-1 ring-white/20 sm:size-44">
-              <div className="flex size-28 items-center justify-center rounded-full bg-white/15 sm:size-36">
-                <Wrench className="size-14 text-white sm:size-16" />
-              </div>
-            </div>
-            {/* Device icons along the bottom of the panel */}
-            <div className="absolute inset-x-0 bottom-5 flex items-center justify-center gap-4 text-white/80 sm:gap-6">
-              <Smartphone className="size-6" />
-              <Laptop className="size-6" />
-              <Refrigerator className="size-6" />
-              <Tv className="size-6" />
-              <WashingMachine className="size-6" />
-              <Zap className="size-6" />
-            </div>
-          </div>
-
-          {/* Floating trust cards */}
-          <div className="absolute -top-4 -right-2 flex items-center gap-2.5 rounded-2xl bg-white px-4 py-3 shadow-lg ring-1 ring-slate-900/5 sm:-right-4">
-            <span className="flex size-9 items-center justify-center rounded-full bg-indigo-50 text-[#4F46E5]">
-              <ShieldCheck className="size-5" />
-            </span>
-            <span>
-              <span className="block text-sm font-semibold text-slate-900">
-                Verified
-              </span>
-              <span className="block text-xs text-slate-500">Technicians</span>
-            </span>
-          </div>
-          <div className="absolute -bottom-4 -left-2 flex items-center gap-2.5 rounded-2xl bg-white px-4 py-3 shadow-lg ring-1 ring-slate-900/5 sm:-left-4">
-            <span className="flex size-9 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
-              <CreditCard className="size-5" />
-            </span>
-            <span>
-              <span className="block text-sm font-semibold text-slate-900">
-                Pay After Service
-              </span>
-              <span className="block text-xs text-slate-500">
-                Only when the job is done
-              </span>
-            </span>
-          </div>
+        {/* Right: the signature repair-ticket visual */}
+        <div className="relative mx-auto w-full max-w-md">
+          <RepairTicket />
         </div>
       </div>
     </section>
+  );
+}
+
+/** Decorative job ticket that shows how a FixMate repair looks. */
+function RepairTicket() {
+  return (
+    <div className="relative rounded-3xl border border-border bg-card p-6 shadow-xl shadow-primary/5 sm:p-8">
+      <div className="flex items-start justify-between gap-4 border-b border-border pb-4">
+        <div>
+          <p className="font-mono text-[11px] font-semibold tracking-widest text-cta uppercase">
+            Job Ticket
+          </p>
+          <p className="font-heading text-lg font-bold text-foreground">
+            #FM-2041
+          </p>
+        </div>
+        <StatusBadge status="in-progress" />
+      </div>
+
+      <dl className="mt-4 space-y-3 text-sm" aria-hidden="true">
+        <div className="flex items-center justify-between gap-4">
+          <dt className="text-muted-foreground">Device</dt>
+          <dd className="font-medium text-foreground">Smartphone screen</dd>
+        </div>
+        <div className="flex items-center justify-between gap-4">
+          <dt className="text-muted-foreground">Technician</dt>
+          <dd className="font-medium text-foreground">Rakib Hasan</dd>
+        </div>
+        <div className="flex items-center justify-between gap-4">
+          <dt className="text-muted-foreground">Area</dt>
+          <dd className="font-medium text-foreground">Mirpur, Dhaka</dd>
+        </div>
+      </dl>
+
+      {/* Tear line with cut-out notches */}
+      <div className="relative my-5 border-t border-dashed border-border">
+        <span
+          aria-hidden="true"
+          className="absolute -top-2.5 -left-8 size-5 rounded-full border border-border bg-background"
+        />
+        <span
+          aria-hidden="true"
+          className="absolute -top-2.5 -right-8 size-5 rounded-full border border-border bg-background"
+        />
+      </div>
+
+      <div className="flex items-end justify-between gap-4">
+        <div>
+          <p className="text-xs text-muted-foreground">Service total</p>
+          <p className="font-heading text-2xl font-bold text-foreground">
+            $89.00
+          </p>
+        </div>
+        <span className="rounded-full bg-cta px-3 py-1 text-xs font-semibold text-cta-foreground">
+          Pay after service
+        </span>
+      </div>
+
+      {/* Decorative barcode */}
+      <div className="mt-5 flex h-9 items-stretch gap-1" aria-hidden="true">
+        {[3, 1, 2, 1, 4, 1, 2, 3, 1, 2, 1, 3, 2, 1, 4, 1, 2, 1].map(
+          (width, index) => (
+            <span
+              key={index}
+              className="rounded-[1px] bg-foreground/70"
+              style={{ width: `${width}px` }}
+            />
+          )
+        )}
+      </div>
+    </div>
   );
 }

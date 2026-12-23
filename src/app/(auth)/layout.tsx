@@ -8,7 +8,7 @@ import Logo from "@/components/shared/Logo";
  */
 export default function AuthLayout({ children }: { children: ReactNode }) {
   return (
-    <main className="w-full flex-1 bg-gradient-to-b from-indigo-50/70 to-white">
+    <main className="w-full flex-1 bg-muted/40">
       <div className="mx-auto w-full max-w-md px-4 py-10 sm:py-16">
         <div className="mb-8 flex justify-center">
           <Logo />

@@ -18,7 +18,7 @@ import { formatCurrency, formatDate } from "@/lib/format";
 import { bookingStatusLabel } from "@/lib/booking-status";
 import type { Booking, BookingStatus } from "@/types/booking";
 import PageHeader from "@/components/dashboard/PageHeader";
-import StatusBadge from "@/components/dashboard/StatusBadge";
+import StatusBadge from "@/components/ui/status-badge";
 import FinalAmountModal from "@/components/dashboard/FinalAmountModal";
 import ConfirmModal from "@/components/dashboard/ConfirmModal";
 import EmptyState from "@/components/dashboard/EmptyState";
@@ -85,7 +85,7 @@ export default function TechnicianRequestsPage() {
     data?.filter((booking) => filter === "all" || booking.status === filter) ?? [];
 
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-6">
+    <div className="w-full space-y-6">
       <PageHeader
         title="Manage Requests"
         description="Accept, reject and track the repair requests sent to you."
@@ -102,8 +102,8 @@ export default function TechnicianRequestsPage() {
             className={cn(
               "rounded-full border px-4 py-1.5 text-sm font-medium transition-colors",
               filter === option.value
-                ? "border-[#4F46E5] bg-[#4F46E5] text-white"
-                : "border-slate-200 bg-white text-slate-600 hover:border-indigo-200 hover:text-[#4F46E5]"
+                ? "border-primary bg-primary text-white"
+                : "border-slate-200 bg-white text-slate-600 hover:border-primary/20 hover:text-primary"
             )}
           >
             {option.label}
@@ -123,7 +123,7 @@ export default function TechnicianRequestsPage() {
           action={
             <Link
               href="/dashboard/technician/my-services"
-              className="inline-flex h-10 items-center rounded-full border border-slate-200 bg-white px-5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-950 focus-visible:ring-2 focus-visible:ring-[#4F46E5]/40 focus-visible:outline-none"
+              className="inline-flex h-10 items-center rounded-full border border-slate-200 bg-white px-5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-950 focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
             >
               View My Services
             </Link>
@@ -206,7 +206,7 @@ export default function TechnicianRequestsPage() {
                           type="button"
                           onClick={() => void updateStatus(booking.id, "accepted")}
                           disabled={busy}
-                          className="h-9 rounded-full bg-[#4F46E5] text-white hover:bg-[#4338CA]"
+                          className="h-9 rounded-full bg-primary text-white hover:bg-primary/90"
                         >
                           {busy && <Loader2 className="size-4 animate-spin" aria-hidden="true" />}
                           Accept Request

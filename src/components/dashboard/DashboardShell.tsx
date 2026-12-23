@@ -19,9 +19,9 @@ interface DashboardShellProps {
 }
 
 /**
- * Client shell shared by every dashboard page: role-based sidebar on the
- * left, top bar with the user menu, and the page content on the right.
- * The public Navbar/Footer are never rendered here.
+ * Client shell shared by every dashboard page: role-based collapsible
+ * sidebar on the left, top bar with the user menu, and the page content
+ * (full width) on the right. The public Navbar/Footer are never here.
  */
 export default function DashboardShell({
   user,
@@ -29,21 +29,22 @@ export default function DashboardShell({
   children,
 }: DashboardShellProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
-
-  // The sidebar closes the drawer itself on link clicks (see its onClose
-  // callback), so no route-change effect is needed here.
+  const [collapsed, setCollapsed] = useState(false);
 
   return (
-    <div className="min-h-screen bg-slate-50 lg:flex">
+    <div className="min-h-screen bg-background lg:flex">
       <DashboardSidebar
         role={role}
         mobileOpen={mobileOpen}
+        collapsed={collapsed}
         onClose={() => setMobileOpen(false)}
       />
       <div className="flex min-w-0 flex-1 flex-col">
         <DashboardTopbar
           user={user}
           role={role}
+          collapsed={collapsed}
+          onToggleCollapsed={() => setCollapsed((value) => !value)}
           onOpenSidebar={() => setMobileOpen(true)}
         />
         <main className="flex-1 p-4 sm:p-6 lg:p-8">{children}</main>

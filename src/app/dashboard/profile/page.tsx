@@ -156,7 +156,7 @@ function ProfileForm({ user }: { user: ProfileUser }) {
                 {trimmedImage ? (
                   <AvatarImage src={trimmedImage} alt={name.trim() || user.email} />
                 ) : null}
-                <AvatarFallback className="bg-indigo-50 font-semibold text-[#4F46E5]">
+                <AvatarFallback className="bg-accent font-semibold text-primary">
                   {initials}
                 </AvatarFallback>
               </Avatar>
@@ -194,7 +194,7 @@ function ProfileForm({ user }: { user: ProfileUser }) {
               <Label htmlFor="profile-image">Profile Photo</Label>
               <label
                 htmlFor="profile-image"
-                className="flex h-10 w-full cursor-pointer items-center gap-2 rounded-lg border border-dashed border-slate-300 bg-slate-50 px-3 text-sm text-slate-500 transition-colors hover:border-indigo-300 hover:text-[#4F46E5]"
+                className="flex h-10 w-full cursor-pointer items-center gap-2 rounded-lg border border-dashed border-slate-300 bg-slate-50 px-3 text-sm text-slate-500 transition-colors hover:border-primary/40 hover:text-primary"
               >
                 {uploading ? (
                   <Loader2 className="size-4 animate-spin" aria-hidden="true" />
@@ -262,7 +262,7 @@ function ProfileForm({ user }: { user: ProfileUser }) {
             <div className="space-y-2">
               <span className="text-sm leading-none font-medium">Role</span>
               <div className="flex flex-wrap items-center gap-3 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5">
-                <span className="inline-flex rounded-full bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-[#4F46E5] ring-1 ring-indigo-100">
+                <span className="inline-flex rounded-full bg-accent px-2.5 py-1 text-xs font-semibold text-primary ring-1 ring-primary/20">
                   {ROLE_LABELS[role]}
                 </span>
                 <span className="text-xs text-slate-500">
@@ -274,7 +274,7 @@ function ProfileForm({ user }: { user: ProfileUser }) {
             <Button
               type="submit"
               disabled={busy}
-              className="h-11 w-full rounded-full bg-[#4F46E5] text-white hover:bg-[#4338CA] sm:w-auto sm:px-8"
+              className="h-11 w-full rounded-full bg-primary text-white hover:bg-primary/90 sm:w-auto sm:px-8"
             >
               {loading ? (
                 <>

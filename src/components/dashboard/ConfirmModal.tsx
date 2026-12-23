@@ -79,7 +79,7 @@ export default function ConfirmModal({
               "h-10 rounded-full px-5 text-white",
               destructive
                 ? "bg-red-600 hover:bg-red-700"
-                : "bg-[#4F46E5] hover:bg-[#4338CA]"
+                : "bg-primary hover:bg-primary/90"
             )}
           >
             {loading && <Loader2 className="size-4 animate-spin" aria-hidden="true" />}

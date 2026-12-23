@@ -17,7 +17,7 @@ import { formatCurrency, formatDate } from "@/lib/format";
 import { useApi } from "@/hooks/use-api";
 import type { Booking } from "@/types/booking";
 import PageHeader from "@/components/dashboard/PageHeader";
-import StatusBadge from "@/components/dashboard/StatusBadge";
+import StatusBadge from "@/components/ui/status-badge";
 import ConfirmModal from "@/components/dashboard/ConfirmModal";
 import EmptyState from "@/components/dashboard/EmptyState";
 import ErrorState from "@/components/dashboard/ErrorState";
@@ -78,7 +78,7 @@ export default function CustomerBookingsPage() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-6">
+    <div className="w-full space-y-6">
       <PageHeader
         title="My Bookings"
         description="Every repair request you have sent, in one place."
@@ -96,7 +96,7 @@ export default function CustomerBookingsPage() {
           action={
             <Link
               href="/services"
-              className="inline-flex h-10 items-center rounded-full bg-[#4F46E5] px-5 text-sm font-medium text-white transition-colors hover:bg-[#4338CA] focus-visible:ring-2 focus-visible:ring-[#4F46E5]/40 focus-visible:outline-none"
+              className="inline-flex h-10 items-center rounded-full bg-primary px-5 text-sm font-medium text-white transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
             >
               Browse Services
             </Link>
@@ -126,7 +126,7 @@ export default function CustomerBookingsPage() {
                         className="size-12 shrink-0 rounded-xl object-cover"
                       />
                     ) : (
-                      <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-[#4F46E5]">
+                      <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-accent text-primary">
                         <Wrench className="size-5" aria-hidden="true" />
                       </span>
                     )}

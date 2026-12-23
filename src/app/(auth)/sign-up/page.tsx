@@ -239,8 +239,8 @@ export default function SignUpPage() {
                       disabled={loading}
                       className="peer sr-only"
                     />
-                    <span className="flex flex-col items-center gap-1.5 rounded-xl border-2 border-slate-200 p-4 text-center transition peer-checked:border-[#4F46E5] peer-checked:bg-indigo-50 peer-focus-visible:ring-2 peer-focus-visible:ring-[#4F46E5]/40 peer-focus-visible:outline-none hover:border-indigo-300 peer-disabled:opacity-50">
-                      <option.icon className="size-7 text-[#4F46E5]" aria-hidden="true" />
+                    <span className="flex flex-col items-center gap-1.5 rounded-xl border-2 border-slate-200 p-4 text-center transition peer-checked:border-primary peer-checked:bg-accent peer-focus-visible:ring-2 peer-focus-visible:ring-ring/50 peer-focus-visible:outline-none hover:border-primary/40 peer-disabled:opacity-50">
+                      <option.icon className="size-7 text-primary" aria-hidden="true" />
                       <span className="font-semibold text-slate-900">{option.label}</span>
                       <span className="text-xs text-slate-500">{option.description}</span>
                     </span>
@@ -252,7 +252,7 @@ export default function SignUpPage() {
             <Button
               type="submit"
               disabled={loading}
-              className="h-11 w-full rounded-full bg-[#4F46E5] text-white hover:bg-[#4338CA]"
+              className="h-11 w-full rounded-full bg-primary text-white hover:bg-primary/90"
             >
               {loading ? (
                 <>
@@ -282,7 +282,7 @@ export default function SignUpPage() {
             Already have an account?{" "}
             <Link
               href="/sign-in"
-              className="font-semibold text-[#4F46E5] hover:underline"
+              className="font-semibold text-primary hover:underline"
             >
               Sign In
             </Link>

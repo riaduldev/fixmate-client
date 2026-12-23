@@ -117,7 +117,7 @@ export default function BookingRequestForm({
   if (!user) {
     return (
       <div className="rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm">
-        <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-indigo-50 text-[#4F46E5]">
+        <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-accent text-primary">
           <Wrench className="size-6" aria-hidden="true" />
         </span>
         <h2 className="mt-4 text-lg font-semibold text-slate-900">
@@ -129,7 +129,7 @@ export default function BookingRequestForm({
         </p>
         <Link
           href={`/sign-in?callbackUrl=${callbackUrl}`}
-          className="mt-5 inline-flex h-10 items-center rounded-full bg-[#4F46E5] px-6 text-sm font-medium text-white transition-colors hover:bg-[#4338CA] focus-visible:ring-2 focus-visible:ring-[#4F46E5]/40 focus-visible:outline-none"
+          className="mt-5 inline-flex h-10 items-center rounded-full bg-primary px-6 text-sm font-medium text-white transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
         >
           Request Repair
         </Link>
@@ -196,7 +196,7 @@ export default function BookingRequestForm({
   if (!showForm) {
     return (
       <div className="rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm">
-        <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-indigo-50 text-[#4F46E5]">
+        <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-accent text-primary">
           <Wrench className="size-6" aria-hidden="true" />
         </span>
         <h2 className="mt-4 text-lg font-semibold text-slate-900">
@@ -208,7 +208,7 @@ export default function BookingRequestForm({
         <Button
           type="button"
           onClick={() => setShowForm(true)}
-          className="mt-5 h-10 rounded-full bg-[#4F46E5] px-6 text-white hover:bg-[#4338CA]"
+          className="mt-5 h-10 rounded-full bg-primary px-6 text-white hover:bg-primary/90"
         >
           Request Repair
         </Button>
@@ -426,7 +426,7 @@ function RepairRequestForm({
           <Button
             type="submit"
             disabled={loading}
-            className="h-11 flex-1 rounded-full bg-[#4F46E5] text-white hover:bg-[#4338CA]"
+            className="h-11 flex-1 rounded-full bg-primary text-white hover:bg-primary/90"
           >
             {loading ? (
               <>

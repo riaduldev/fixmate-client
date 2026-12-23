@@ -182,7 +182,7 @@ export default function ServicesFilters({
         <div className="flex items-end gap-2 sm:col-span-2">
           <Button
             type="submit"
-            className="h-10 rounded-full bg-[#4F46E5] px-6 text-white hover:bg-[#4338CA]"
+            className="h-10 rounded-full bg-primary px-6 text-white hover:bg-primary/90"
           >
             Apply filters
           </Button>

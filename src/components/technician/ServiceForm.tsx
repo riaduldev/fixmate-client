@@ -327,7 +327,7 @@ export default function ServiceForm({
           <Label htmlFor="service-image">Service image (optional)</Label>
           <label
             htmlFor="service-image"
-            className="flex h-10 cursor-pointer items-center gap-2 rounded-lg border border-dashed border-slate-300 bg-slate-50 px-3 text-sm text-slate-500 transition-colors hover:border-indigo-300 hover:text-[#4F46E5]"
+            className="flex h-10 cursor-pointer items-center gap-2 rounded-lg border border-dashed border-slate-300 bg-slate-50 px-3 text-sm text-slate-500 transition-colors hover:border-primary/40 hover:text-primary"
           >
             {uploading ? (
               <Loader2 className="size-4 animate-spin" aria-hidden="true" />
@@ -388,7 +388,7 @@ export default function ServiceForm({
         <Button
           type="submit"
           disabled={busy}
-          className="h-11 rounded-full bg-[#4F46E5] px-8 text-white hover:bg-[#4338CA]"
+          className="h-11 rounded-full bg-primary px-8 text-white hover:bg-primary/90"
         >
           {loading ? (
             <>

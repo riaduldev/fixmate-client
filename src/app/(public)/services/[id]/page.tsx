@@ -46,7 +46,7 @@ export default async function ServiceDetailsPage({
       <main className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
         <Link
           href="/services"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 transition-colors hover:text-[#4F46E5]"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 transition-colors hover:text-primary"
         >
           <ArrowLeft className="size-4" aria-hidden="true" />
           Back to services
@@ -77,7 +77,7 @@ export default async function ServiceDetailsPage({
     <main className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
       <Link
         href="/services"
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 transition-colors hover:text-[#4F46E5]"
+        className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 transition-colors hover:text-primary"
       >
         <ArrowLeft className="size-4" aria-hidden="true" />
         Back to services
@@ -101,7 +101,7 @@ export default async function ServiceDetailsPage({
                 <Wrench className="size-16" aria-hidden="true" />
               </div>
             )}
-            <span className="absolute top-4 left-4 rounded-full bg-white/90 px-3 py-1 text-xs font-medium text-[#4F46E5] shadow-sm backdrop-blur">
+            <span className="absolute top-4 left-4 rounded-full bg-white/90 px-3 py-1 text-xs font-medium text-primary shadow-sm backdrop-blur">
               {service.category}
             </span>
           </div>
@@ -145,8 +145,8 @@ export default async function ServiceDetailsPage({
               />
             </dl>
 
-            <div className="mt-6 flex flex-wrap items-center gap-2 rounded-xl bg-indigo-50/70 px-4 py-3 text-sm text-indigo-900">
-              <Tag className="size-4 shrink-0 text-[#4F46E5]" aria-hidden="true" />
+            <div className="mt-6 flex flex-wrap items-center gap-2 rounded-xl bg-accent px-4 py-3 text-sm text-accent-foreground">
+              <Tag className="size-4 shrink-0 text-primary" aria-hidden="true" />
               Listed category: <span className="font-medium">{service.category}</span>
             </div>
           </div>
@@ -160,7 +160,7 @@ export default async function ServiceDetailsPage({
 
           <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5 text-sm text-slate-600">
             <p className="flex items-center gap-2 font-medium text-slate-800">
-              <CalendarCheck className="size-4 text-[#4F46E5]" aria-hidden="true" />
+              <CalendarCheck className="size-4 text-primary" aria-hidden="true" />
               How a request works
             </p>
             <ol className="mt-3 list-decimal space-y-1.5 pl-5">
@@ -187,7 +187,7 @@ function InfoItem({
 }) {
   return (
     <div className="flex items-start gap-3 rounded-xl border border-slate-100 bg-slate-50/60 p-3.5">
-      <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-white text-[#4F46E5] shadow-sm">
+      <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-white text-primary shadow-sm">
         <Icon className="size-4" aria-hidden="true" />
       </span>
       <div className="min-w-0">

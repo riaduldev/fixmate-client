@@ -1,5 +1,5 @@
 import { Quote, Star } from "lucide-react";
-import SectionHeading from "@/components/shared/SectionHeading";
+import SectionHeading from "@/components/ui/section-heading";
 
 /**
  * Illustrative sample stories only. There is no real review data in the
@@ -40,9 +40,9 @@ export default function Testimonials() {
           {SAMPLE_TESTIMONIALS.map((item) => (
             <figure
               key={item.quote}
-              className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-md"
+              className="flex h-full flex-col rounded-2xl border border-border bg-card p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-md"
             >
-              <Quote className="size-7 text-indigo-200" aria-hidden="true" />
+              <Quote className="size-7 text-primary/25" aria-hidden="true" />
               <div
                 className="mt-3 flex gap-0.5 text-amber-400"
                 aria-label="Illustrative five-star rating"
@@ -58,8 +58,8 @@ export default function Testimonials() {
               <blockquote className="mt-3 flex-1 text-sm leading-relaxed text-slate-600">
                 “{item.quote}”
               </blockquote>
-              <figcaption className="mt-5 border-t border-slate-100 pt-4">
-                <span className="block text-sm font-semibold text-slate-900">
+              <figcaption className="mt-5 border-t border-border pt-4">
+                <span className="block text-sm font-semibold text-foreground">
                   {item.name}
                 </span>
                 <span className="block text-xs text-slate-500">{item.detail}</span>

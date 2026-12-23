@@ -5,7 +5,7 @@ import {
   Wallet,
   type LucideIcon,
 } from "lucide-react";
-import SectionHeading from "@/components/shared/SectionHeading";
+import SectionHeading from "@/components/ui/section-heading";
 
 interface TrustPoint {
   title: string;
@@ -39,7 +39,7 @@ const TRUST_POINTS: TrustPoint[] = [
 
 export default function WhyChooseUs() {
   return (
-    <section className="bg-indigo-50/60 py-16 sm:py-20">
+    <section className="bg-muted/40 py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           title="Why Choose FixMate"
@@ -50,13 +50,13 @@ export default function WhyChooseUs() {
           {TRUST_POINTS.map((point) => (
             <div
               key={point.title}
-              className="rounded-2xl border border-indigo-100 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-md"
+              className="rounded-2xl border border-border bg-card p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-md"
             >
-              <span className="flex size-12 items-center justify-center rounded-xl bg-[#4F46E5] text-white shadow-sm">
+              <span className="flex size-12 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm">
                 <point.icon className="size-6" aria-hidden="true" />
               </span>
-              <h3 className="mt-4 font-semibold text-slate-900">{point.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-500">
+              <h3 className="mt-4 font-semibold text-foreground">{point.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                 {point.description}
               </p>
             </div>

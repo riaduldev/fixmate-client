@@ -17,6 +17,8 @@ interface DashboardSidebarProps {
   role: UserRole;
   /** Mobile drawer state (the desktop sidebar is always visible on lg). */
   mobileOpen: boolean;
+  /** Desktop icon-only mode. */
+  collapsed: boolean;
   onClose: () => void;
 }
 
@@ -34,10 +36,12 @@ function isActivePath(pathname: string, href: string, role: UserRole): boolean {
 function SidebarLink({
   item,
   active,
+  compact,
   onNavigate,
 }: {
   item: DashboardNavItem;
   active: boolean;
+  compact: boolean;
   onNavigate: () => void;
 }) {
   const Icon = item.icon;
@@ -46,20 +50,26 @@ function SidebarLink({
       href={item.href}
       onClick={onNavigate}
       aria-current={active ? "page" : undefined}
+      aria-label={compact ? item.label : undefined}
+      title={compact ? item.label : undefined}
       className={cn(
         "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors",
+        compact && "justify-center px-0",
         active
-          ? "bg-indigo-50 text-[#4F46E5]"
-          : "text-slate-600 hover:bg-slate-50 hover:text-slate-950"
+          ? "bg-accent text-primary"
+          : "text-slate-600 hover:bg-muted hover:text-slate-950"
       )}
     >
       <Icon
-        className={cn("size-4.5 shrink-0", active ? "text-[#4F46E5]" : "text-slate-400")}
+        className={cn(
+          "size-4.5 shrink-0",
+          active ? "text-primary" : "text-slate-400"
+        )}
         aria-hidden="true"
       />
-      {item.label}
-      {active && (
-        <span className="ml-auto size-1.5 rounded-full bg-[#4F46E5]" aria-hidden="true" />
+      {!compact && item.label}
+      {active && !compact && (
+        <span className="ml-auto size-1.5 rounded-full bg-primary" aria-hidden="true" />
       )}
     </Link>
   );
@@ -68,62 +78,81 @@ function SidebarLink({
 export default function DashboardSidebar({
   role,
   mobileOpen,
+  collapsed,
   onClose,
 }: DashboardSidebarProps) {
   const pathname = usePathname();
   const items = [...DASHBOARD_NAV[role], PROFILE_NAV_ITEM];
 
-  const content = (
-    <div className="flex h-full flex-col px-4 py-5">
-      {/* Brand + close (mobile only) */}
-      <div className="flex items-center justify-between">
-        <Logo />
-        <button
-          type="button"
+  /** Shared sidebar body; the mobile drawer is never collapsed. */
+  function renderContent(compact: boolean, showClose: boolean) {
+    return (
+      <div className="flex h-full flex-col overflow-y-auto px-4 py-5">
+        {/* Brand + close (mobile only) */}
+        <div className={cn("flex items-center", compact ? "justify-center" : "justify-between")}>
+          <Logo compact={compact} />
+          {showClose && (
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close sidebar"
+              className="inline-flex size-9 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
+            >
+              <X className="size-5" />
+            </button>
+          )}
+        </div>
+
+        {/* Role badge */}
+        {!compact && (
+          <div className="mt-6 flex items-center gap-2 rounded-xl bg-accent px-3 py-2.5 ring-1 ring-primary/20">
+            <span className="text-xs font-medium tracking-wide text-primary uppercase">
+              {ROLE_LABELS[role]} workspace
+            </span>
+          </div>
+        )}
+
+        {/* Navigation */}
+        <nav aria-label="Dashboard" className={cn("flex-1 space-y-1", compact ? "mt-6" : "mt-5")}>
+          {items.map((item) => (
+            <SidebarLink
+              key={item.href}
+              item={item}
+              active={isActivePath(pathname, item.href, role)}
+              compact={compact}
+              onNavigate={onClose}
+            />
+          ))}
+        </nav>
+
+        {/* Back to public site */}
+        <Link
+          href="/"
           onClick={onClose}
-          aria-label="Close sidebar"
-          className="inline-flex size-9 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-[#4F46E5]/40 focus-visible:outline-none lg:hidden"
+          aria-label={compact ? "Back to FixMate" : undefined}
+          title={compact ? "Back to FixMate" : undefined}
+          className={cn(
+            "mt-4 flex items-center gap-2 rounded-xl border border-border px-3 py-2.5 text-sm font-medium text-slate-600 transition-colors hover:border-primary/20 hover:text-primary focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none",
+            compact && "justify-center px-0"
+          )}
         >
-          <X className="size-5" />
-        </button>
+          <ArrowLeft className="size-4" aria-hidden="true" />
+          {!compact && "Back to FixMate"}
+        </Link>
       </div>
-
-      {/* Role badge */}
-      <div className="mt-6 flex items-center gap-2 rounded-xl bg-indigo-50/80 px-3 py-2.5 ring-1 ring-indigo-100">
-        <span className="text-xs font-medium tracking-wide text-indigo-500 uppercase">
-          {ROLE_LABELS[role]} workspace
-        </span>
-      </div>
-
-      {/* Navigation */}
-      <nav aria-label="Dashboard" className="mt-5 flex-1 space-y-1">
-        {items.map((item) => (
-          <SidebarLink
-            key={item.href}
-            item={item}
-            active={isActivePath(pathname, item.href, role)}
-            onNavigate={onClose}
-          />
-        ))}
-      </nav>
-
-      {/* Back to public site */}
-      <Link
-        href="/"
-        onClick={onClose}
-        className="mt-4 flex items-center gap-2 rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-medium text-slate-600 transition-colors hover:border-indigo-200 hover:text-[#4F46E5] focus-visible:ring-2 focus-visible:ring-[#4F46E5]/40 focus-visible:outline-none"
-      >
-        <ArrowLeft className="size-4" aria-hidden="true" />
-        Back to FixMate
-      </Link>
-    </div>
-  );
+    );
+  }
 
   return (
     <>
-      {/* Desktop sidebar */}
-      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 border-r border-slate-200 bg-white lg:block">
-        {content}
+      {/* Desktop sidebar (collapsible) */}
+      <aside
+        className={cn(
+          "sticky top-0 hidden h-screen shrink-0 border-r border-border bg-card transition-[width] duration-200 lg:block",
+          collapsed ? "w-20" : "w-64"
+        )}
+      >
+        {renderContent(collapsed, false)}
       </aside>
 
       {/* Mobile drawer + backdrop */}
@@ -146,11 +175,11 @@ export default function DashboardSidebar({
         <aside
           id="dashboard-sidebar"
           className={cn(
-            "absolute inset-y-0 left-0 w-72 max-w-[85vw] bg-white shadow-xl transition-transform duration-300",
+            "absolute inset-y-0 left-0 w-72 max-w-[85vw] bg-card shadow-xl transition-transform duration-300",
             mobileOpen ? "translate-x-0" : "-translate-x-full"
           )}
         >
-          {content}
+          {renderContent(false, true)}
         </aside>
       </div>
     </>

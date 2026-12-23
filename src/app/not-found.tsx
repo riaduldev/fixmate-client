@@ -32,13 +32,13 @@ function RepairToolsIllustration() {
 
       {/* wrench */}
       <g transform="rotate(-35 100 80)">
-        <rect x="95" y="32" width="10" height="54" rx="5" fill="#4F46E5" />
-        <path d="M90 38a10 10 0 0 1 20 0v6a10 10 0 0 1-20 0z" fill="#4F46E5" />
+        <rect x="95" y="32" width="10" height="54" rx="5" fill="#0f766e" />
+        <path d="M90 38a10 10 0 0 1 20 0v6a10 10 0 0 1-20 0z" fill="#0f766e" />
       </g>
 
       {/* screwdriver */}
       <g transform="rotate(40 100 80)">
-        <rect x="93" y="92" width="14" height="30" rx="6" fill="#4F46E5" />
+        <rect x="93" y="92" width="14" height="30" rx="6" fill="#0f766e" />
         <rect x="98" y="58" width="4" height="36" rx="2" fill="#818CF8" />
         <rect x="96" y="50" width="8" height="10" rx="2" fill="#818CF8" />
       </g>
@@ -51,7 +51,7 @@ export default function NotFound() {
   return (
     <main className="flex min-h-[60vh] flex-col items-center justify-center px-4 text-center">
       <RepairToolsIllustration />
-      <p className="mt-4 text-sm font-semibold tracking-wide text-[#4F46E5] uppercase">
+      <p className="mt-4 text-sm font-semibold tracking-wide text-primary uppercase">
         404 error
       </p>
       <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
@@ -62,7 +62,7 @@ export default function NotFound() {
       </p>
       <Link
         href="/"
-        className="mt-6 inline-flex h-10 items-center rounded-full bg-[#4F46E5] px-5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-[#4338CA] focus-visible:ring-2 focus-visible:ring-[#4F46E5]/40 focus-visible:outline-none"
+        className="mt-6 inline-flex h-10 items-center rounded-full bg-primary px-5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
       >
         Back to Home
       </Link>

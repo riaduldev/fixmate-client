@@ -9,10 +9,11 @@ import { formatCurrency, formatDate } from "@/lib/format";
 import { isPaidPayment } from "@/lib/payment-status";
 import type { Booking } from "@/types/booking";
 import type { Payment } from "@/types/admin";
-import StatCard from "@/components/dashboard/StatCard";
-import StatusBadge from "@/components/dashboard/StatusBadge";
+import StatsCard from "@/components/ui/stats-card";
+import StatusBadge from "@/components/ui/status-badge";
 import EmptyState from "@/components/dashboard/EmptyState";
 import ErrorState from "@/components/dashboard/ErrorState";
+import BarChartCard from "@/components/dashboard/charts/BarChartCard";
 import StatsSkeleton from "@/components/skeletons/StatsSkeleton";
 
 /**
@@ -51,16 +52,39 @@ export default function CustomerOverview() {
     .filter(isPaidPayment)
     .reduce((sum, payment) => sum + (payment.amount ?? 0), 0);
 
+  // Paid amount per service - real data from /api/payments/mine.
+  const paymentsByService = Object.entries(
+    (payments.data ?? []).filter(isPaidPayment).reduce<Record<string, number>>(
+      (totals, payment) => {
+        const title = payment.serviceTitle ?? "Other";
+        totals[title] = (totals[title] ?? 0) + (payment.amount ?? 0);
+        return totals;
+      },
+      {}
+    )
+  )
+    .map(([name, value]) => ({ name, value }))
+    .sort((a, b) => b.value - a.value)
+    .slice(0, 6);
+
   const recent = bookingList.slice(0, 3);
 
   return (
     <div className="space-y-8">
       <section aria-label="Overview statistics" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard label="Total bookings" value={String(bookingList.length)} icon={CalendarCheck} />
-        <StatCard label="Active" value={String(active)} hint="Requested, accepted or in progress" icon={Clock} />
-        <StatCard label="Completed repairs" value={String(completed)} icon={CheckCircle2} />
-        <StatCard label="Total paid" value={formatCurrency(paid, "$0")} icon={Wallet} />
+        <StatsCard label="Total bookings" value={String(bookingList.length)} icon={CalendarCheck} />
+        <StatsCard label="Active" value={String(active)} hint="Requested, accepted or in progress" icon={Clock} />
+        <StatsCard label="Completed repairs" value={String(completed)} icon={CheckCircle2} />
+        <StatsCard label="Total paid" value={formatCurrency(paid, "$0")} icon={Wallet} />
       </section>
+
+      <BarChartCard
+        title="Payments by service"
+        description="How much you have paid for each repair service."
+        data={paymentsByService}
+        valuePrefix="$"
+        emptyMessage="No payments yet - they appear here after you pay for a completed repair."
+      />
 
       <section aria-labelledby="recent-bookings-heading">
         <div className="flex items-center justify-between">
@@ -70,7 +94,7 @@ export default function CustomerOverview() {
           {bookingList.length > 0 && (
             <Link
               href="/dashboard/customer/bookings"
-              className="text-sm font-medium text-[#4F46E5] hover:underline"
+              className="text-sm font-medium text-primary hover:underline"
             >
               View all
             </Link>
@@ -85,7 +109,7 @@ export default function CustomerOverview() {
               action={
                 <Link
                   href="/services"
-                  className="inline-flex h-10 items-center rounded-full bg-[#4F46E5] px-5 text-sm font-medium text-white transition-colors hover:bg-[#4338CA] focus-visible:ring-2 focus-visible:ring-[#4F46E5]/40 focus-visible:outline-none"
+                  className="inline-flex h-10 items-center rounded-full bg-primary px-5 text-sm font-medium text-white transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
                 >
                   Find a Service
                 </Link>

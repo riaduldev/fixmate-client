@@ -7,7 +7,7 @@ import { formatCurrency, formatDate } from "@/lib/format";
 import { getPaymentStatus, isPaidPayment } from "@/lib/payment-status";
 import type { Payment } from "@/types/admin";
 import PageHeader from "@/components/dashboard/PageHeader";
-import StatusBadge from "@/components/dashboard/StatusBadge";
+import StatusBadge from "@/components/ui/status-badge";
 import EmptyState from "@/components/dashboard/EmptyState";
 import ErrorState from "@/components/dashboard/ErrorState";
 import StatsSkeleton from "@/components/skeletons/StatsSkeleton";
@@ -22,7 +22,7 @@ export default function AdminTransactionsPage() {
     .reduce((sum, payment) => sum + (payment.amount ?? 0), 0);
 
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-6">
+    <div className="w-full space-y-6">
       <PageHeader
         title="Transactions"
         description="Payments collected through the platform."

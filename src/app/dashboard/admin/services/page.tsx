@@ -10,7 +10,7 @@ import { ApiError, authFetch } from "@/lib/auth-fetch";
 import { formatCurrency } from "@/lib/format";
 import type { Service } from "@/types/service";
 import PageHeader from "@/components/dashboard/PageHeader";
-import StatusBadge from "@/components/dashboard/StatusBadge";
+import StatusBadge from "@/components/ui/status-badge";
 import EmptyState from "@/components/dashboard/EmptyState";
 import ErrorState from "@/components/dashboard/ErrorState";
 import TableSkeleton from "@/components/skeletons/TableSkeleton";
@@ -59,7 +59,7 @@ export default function AdminServicesPage() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-6">
+    <div className="w-full space-y-6">
       <PageHeader
         title="Service Approval"
         description="Approve, reject or hide services submitted by technicians."
@@ -117,7 +117,7 @@ export default function AdminServicesPage() {
                         className="size-12 shrink-0 rounded-xl object-cover"
                       />
                     ) : (
-                      <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-[#4F46E5]">
+                      <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-accent text-primary">
                         <Layers className="size-5" aria-hidden="true" />
                       </span>
                     )}

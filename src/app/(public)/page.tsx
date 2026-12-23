@@ -8,7 +8,7 @@ import HowItWorks from "@/components/home/HowItWorks";
 import Categories from "@/components/home/Categories";
 import WhyChooseUs from "@/components/home/WhyChooseUs";
 import Testimonials from "@/components/home/Testimonials";
-import SectionHeading from "@/components/shared/SectionHeading";
+import SectionHeading from "@/components/ui/section-heading";
 
 export const metadata: Metadata = {
   title: "FixMate | Smart Device & Home Appliance Repair",

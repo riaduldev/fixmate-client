@@ -179,7 +179,7 @@ function SignInForm() {
             <Button
               type="submit"
               disabled={loading}
-              className="h-11 w-full rounded-full bg-[#4F46E5] text-white hover:bg-[#4338CA]"
+              className="h-11 w-full rounded-full bg-primary text-white hover:bg-primary/90"
             >
               {loading ? (
                 <>
@@ -211,7 +211,7 @@ function SignInForm() {
             Don’t have an account?{" "}
             <Link
               href="/sign-up"
-              className="font-semibold text-[#4F46E5] hover:underline"
+              className="font-semibold text-primary hover:underline"
             >
               Sign Up
             </Link>

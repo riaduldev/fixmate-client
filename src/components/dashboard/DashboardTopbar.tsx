@@ -1,7 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { ChevronDown, LogOut, Menu, UserRound } from "lucide-react";
+import {
+  ChevronDown,
+  LogOut,
+  Menu,
+  PanelLeft,
+  UserRound,
+} from "lucide-react";
 import { toast } from "sonner";
 
 import { authClient } from "@/lib/auth-client";
@@ -20,17 +26,21 @@ import Logo from "@/components/shared/Logo";
 interface DashboardTopbarProps {
   user: { name: string; email: string; image?: string | null };
   role: UserRole;
+  collapsed: boolean;
+  onToggleCollapsed: () => void;
   onOpenSidebar: () => void;
 }
 
 /**
- * Sticky top bar of the dashboard: mobile sidebar toggle on the left,
- * the signed-in user (avatar, name, role) and a profile dropdown with
+ * Sticky top bar of the dashboard: sidebar toggles on the left, the
+ * signed-in user (avatar, name, role) and a profile dropdown with
  * "Update Profile" and "Sign Out" on the right.
  */
 export default function DashboardTopbar({
   user,
   role,
+  collapsed,
+  onToggleCollapsed,
   onOpenSidebar,
 }: DashboardTopbarProps) {
   const displayName = user.name.trim() || user.email.split("@")[0] || "User";
@@ -47,7 +57,7 @@ export default function DashboardTopbar({
   }
 
   return (
-    <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-slate-200 bg-white/90 px-4 backdrop-blur sm:px-6">
+    <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-border bg-card px-4 sm:px-6">
       <div className="flex items-center gap-3">
         {/* Mobile: open the sidebar drawer */}
         <button
@@ -55,9 +65,20 @@ export default function DashboardTopbar({
           onClick={onOpenSidebar}
           aria-label="Open sidebar"
           aria-controls="dashboard-sidebar"
-          className="inline-flex size-10 items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-[#4F46E5]/40 focus-visible:outline-none lg:hidden"
+          className="inline-flex size-10 items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none lg:hidden"
         >
           <Menu className="size-5" />
+        </button>
+        {/* Desktop: collapse/expand the sidebar */}
+        <button
+          type="button"
+          onClick={onToggleCollapsed}
+          aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+          aria-controls="dashboard-sidebar"
+          aria-expanded={!collapsed}
+          className="hidden size-10 items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none lg:inline-flex"
+        >
+          <PanelLeft className="size-5" />
         </button>
         {/* Mobile: the sidebar (with the logo) is hidden, so show it here */}
         <div className="lg:hidden">
@@ -69,18 +90,18 @@ export default function DashboardTopbar({
       </div>
 
       <div className="flex items-center gap-2 sm:gap-3">
-        <span className="hidden rounded-full bg-indigo-50 px-2.5 py-1 text-xs font-medium text-[#4F46E5] ring-1 ring-indigo-100 sm:inline-flex">
+        <span className="hidden rounded-full bg-accent px-2.5 py-1 text-xs font-medium text-primary ring-1 ring-primary/20 sm:inline-flex">
           {ROLE_LABELS[role]}
         </span>
 
         <DropdownMenu>
           <DropdownMenuTrigger
-            className="flex items-center gap-2 rounded-full py-1 pr-1.5 pl-1 outline-none transition-colors hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-[#4F46E5]/40"
+            className="flex items-center gap-2 rounded-full py-1 pr-1.5 pl-1 outline-none transition-colors hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-ring/50"
             aria-label="Open account menu"
           >
             <Avatar>
               {user.image ? <AvatarImage src={user.image} alt={displayName} /> : null}
-              <AvatarFallback className="bg-indigo-50 font-medium text-[#4F46E5]">
+              <AvatarFallback className="bg-accent font-medium text-primary">
                 {getInitials(user.name, user.email)}
               </AvatarFallback>
             </Avatar>
@@ -96,7 +117,7 @@ export default function DashboardTopbar({
                 {displayName}
               </p>
               <p className="truncate text-xs text-slate-500">{user.email}</p>
-              <span className="mt-1.5 inline-flex rounded-full bg-indigo-50 px-2 py-0.5 text-xs font-medium text-[#4F46E5] ring-1 ring-indigo-100">
+              <span className="mt-1.5 inline-flex rounded-full bg-accent px-2 py-0.5 text-xs font-medium text-primary ring-1 ring-primary/20">
                 {ROLE_LABELS[role]}
               </span>
             </div>

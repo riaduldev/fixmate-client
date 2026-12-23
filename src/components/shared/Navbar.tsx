@@ -81,12 +81,12 @@ export default function Navbar() {
 
   // Shared styles for the Sign Up call-to-action (desktop + mobile).
   const signUpClassName =
-    "inline-flex h-9 items-center justify-center rounded-full bg-[#4F46E5] px-4 text-sm font-medium text-white shadow-sm transition-colors hover:bg-[#4338CA] focus-visible:ring-2 focus-visible:ring-[#4F46E5]/40 focus-visible:outline-none";
+    "inline-flex h-9 items-center justify-center rounded-full bg-cta px-4 text-sm font-medium text-cta-foreground shadow-sm transition-colors hover:bg-cta/90 focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none";
 
   return (
     <header
-      className={`sticky top-0 z-50 border-b border-slate-200/80 bg-white/90 backdrop-blur transition-shadow ${
-        scrolled ? "shadow-[0_1px_12px_rgba(15,23,42,0.08)]" : ""
+      className={`sticky top-0 z-50 border-b border-border bg-background transition-shadow ${
+        scrolled ? "shadow-sm" : ""
       }`}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
@@ -104,7 +104,7 @@ export default function Navbar() {
                 className={cn(
                   "group relative py-2 text-sm font-medium transition-colors",
                   active
-                    ? "text-[#4F46E5]"
+                    ? "text-primary"
                     : "text-slate-600 hover:text-slate-950"
                 )}
               >
@@ -112,7 +112,7 @@ export default function Navbar() {
                 {/* Underline bar: full width when active, grows on hover */}
                 <span
                   className={cn(
-                    "absolute inset-x-0 -bottom-0.5 h-0.5 origin-left rounded-full bg-[#4F46E5] transition-transform duration-200",
+                    "absolute inset-x-0 -bottom-0.5 h-0.5 origin-left rounded-full bg-primary transition-transform duration-200",
                     active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
                   )}
                 />
@@ -133,14 +133,14 @@ export default function Navbar() {
             <div className="hidden md:block">
               <DropdownMenu>
                 <DropdownMenuTrigger
-                  className="flex items-center gap-2 rounded-full py-1 pr-1.5 pl-1 outline-none transition-colors hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-[#4F46E5]/40"
+                  className="flex items-center gap-2 rounded-full py-1 pr-1.5 pl-1 outline-none transition-colors hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-ring/50"
                   aria-label="Open user menu"
                 >
                   <Avatar>
                     {user.image ? (
                       <AvatarImage src={user.image} alt={displayName} />
                     ) : null}
-                    <AvatarFallback className="bg-indigo-50 font-medium text-[#4F46E5]">
+                    <AvatarFallback className="bg-accent font-medium text-primary">
                       {getInitials(user.name, user.email)}
                     </AvatarFallback>
                   </Avatar>
@@ -157,7 +157,7 @@ export default function Navbar() {
                       {displayName}
                     </p>
                     <p className="truncate text-xs text-slate-500">{user.email}</p>
-                    <span className="mt-1.5 inline-flex rounded-full bg-indigo-50 px-2 py-0.5 text-xs font-medium text-[#4F46E5] ring-1 ring-indigo-100">
+                    <span className="mt-1.5 inline-flex rounded-full bg-accent px-2 py-0.5 text-xs font-medium text-accent-foreground ring-1 ring-primary/20">
                       {ROLE_LABELS[role]}
                     </span>
                   </div>
@@ -216,7 +216,7 @@ export default function Navbar() {
             aria-expanded={mobileOpen}
             aria-controls="fixmate-mobile-menu"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            className="inline-flex size-10 items-center justify-center rounded-lg text-slate-700 transition-colors hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-[#4F46E5]/40 focus-visible:outline-none md:hidden"
+            className="inline-flex size-10 items-center justify-center rounded-lg text-slate-700 transition-colors hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none md:hidden"
           >
             {mobileOpen ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>
@@ -254,7 +254,7 @@ export default function Navbar() {
                         {user.image ? (
                           <AvatarImage src={user.image} alt={displayName} />
                         ) : null}
-                        <AvatarFallback className="bg-indigo-50 font-medium text-[#4F46E5]">
+                        <AvatarFallback className="bg-accent font-medium text-primary">
                           {getInitials(user.name, user.email)}
                         </AvatarFallback>
                       </Avatar>
@@ -266,7 +266,7 @@ export default function Navbar() {
                           {user.email}
                         </p>
                       </div>
-                      <span className="ml-auto inline-flex shrink-0 rounded-full bg-indigo-50 px-2 py-0.5 text-xs font-medium text-[#4F46E5] ring-1 ring-indigo-100">
+                      <span className="ml-auto inline-flex shrink-0 rounded-full bg-accent px-2 py-0.5 text-xs font-medium text-accent-foreground ring-1 ring-primary/20">
                         {ROLE_LABELS[role]}
                       </span>
                     </div>
@@ -286,8 +286,8 @@ export default function Navbar() {
                       className={cn(
                         "flex items-center rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
                         active
-                          ? "bg-indigo-50 text-[#4F46E5]"
-                          : "text-slate-700 hover:bg-slate-50 hover:text-slate-950"
+                          ? "bg-accent text-accent-foreground"
+                          : "text-slate-700 hover:bg-muted hover:text-slate-950"
                       )}
                     >
                       {link.label}

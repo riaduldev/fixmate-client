@@ -11,7 +11,7 @@ import { ApiError, authFetch } from "@/lib/auth-fetch";
 import { formatCurrency, formatDate } from "@/lib/format";
 import type { Service } from "@/types/service";
 import PageHeader from "@/components/dashboard/PageHeader";
-import StatusBadge from "@/components/dashboard/StatusBadge";
+import StatusBadge from "@/components/ui/status-badge";
 import ConfirmModal from "@/components/dashboard/ConfirmModal";
 import ServiceForm from "@/components/technician/ServiceForm";
 import EmptyState from "@/components/dashboard/EmptyState";
@@ -73,14 +73,14 @@ export default function MyServicesPage() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-6">
+    <div className="w-full space-y-6">
       <PageHeader
         title="My Services"
         description="The repair services you have listed on FixMate."
         action={
           <Link
             href="/dashboard/technician/add-service"
-            className="inline-flex h-10 items-center rounded-full bg-[#4F46E5] px-5 text-sm font-medium text-white transition-colors hover:bg-[#4338CA] focus-visible:ring-2 focus-visible:ring-[#4F46E5]/40 focus-visible:outline-none"
+            className="inline-flex h-10 items-center rounded-full bg-primary px-5 text-sm font-medium text-white transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
           >
             Add Service
           </Link>
@@ -99,7 +99,7 @@ export default function MyServicesPage() {
           action={
             <Link
               href="/dashboard/technician/add-service"
-              className="inline-flex h-10 items-center rounded-full bg-[#4F46E5] px-5 text-sm font-medium text-white transition-colors hover:bg-[#4338CA] focus-visible:ring-2 focus-visible:ring-[#4F46E5]/40 focus-visible:outline-none"
+              className="inline-flex h-10 items-center rounded-full bg-primary px-5 text-sm font-medium text-white transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
             >
               Create Your First Service
             </Link>
@@ -127,7 +127,7 @@ export default function MyServicesPage() {
                         className="size-12 shrink-0 rounded-xl object-cover"
                       />
                     ) : (
-                      <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-[#4F46E5]">
+                      <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-accent text-primary">
                         <Wrench className="size-5" aria-hidden="true" />
                       </span>
                     )}

@@ -8,7 +8,7 @@ import { formatCurrency, formatDate } from "@/lib/format";
 import { getPaymentStatus } from "@/lib/payment-status";
 import type { Payment } from "@/types/admin";
 import PageHeader from "@/components/dashboard/PageHeader";
-import StatusBadge from "@/components/dashboard/StatusBadge";
+import StatusBadge from "@/components/ui/status-badge";
 import EmptyState from "@/components/dashboard/EmptyState";
 import ErrorState from "@/components/dashboard/ErrorState";
 import TableSkeleton from "@/components/skeletons/TableSkeleton";
@@ -17,7 +17,7 @@ export default function CustomerPaymentsPage() {
   const { data, error, loading, refetch } = useApi<Payment[]>("/api/payments/mine");
 
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-6">
+    <div className="w-full space-y-6">
       <PageHeader
         title="Payment History"
         description="Payments you made for completed repairs."
@@ -35,7 +35,7 @@ export default function CustomerPaymentsPage() {
           action={
             <Link
               href="/dashboard/customer/bookings"
-              className="inline-flex h-10 items-center rounded-full border border-slate-200 bg-white px-5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-950 focus-visible:ring-2 focus-visible:ring-[#4F46E5]/40 focus-visible:outline-none"
+              className="inline-flex h-10 items-center rounded-full border border-slate-200 bg-white px-5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-950 focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
             >
               View My Bookings
             </Link>
