@@ -98,6 +98,7 @@ export default function ServiceCard({ service }: { service: Service }) {
 
           <Button
             render={<Link href={`/services/${service.id}`} />}
+            nativeButton={false}
             variant="default"
             className="mt-4 w-full"
           >
