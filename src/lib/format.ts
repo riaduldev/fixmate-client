@@ -21,3 +21,17 @@ export function formatDate(value?: string | null): string {
     day: "numeric",
   });
 }
+
+/** "Jan 5, 2026, 3:42 PM" for an ISO date string, or "—" when missing/invalid. */
+export function formatDateTime(value?: string | null): string {
+  if (!value) return "—";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "—";
+  return date.toLocaleString("en-US", {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+  });
+}

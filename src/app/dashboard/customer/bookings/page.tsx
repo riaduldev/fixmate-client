@@ -8,6 +8,7 @@ import {
   CreditCard,
   Loader2,
   MapPin,
+  MessageCircle,
   Star,
   Wrench,
 } from "lucide-react";
@@ -197,7 +198,20 @@ export default function CustomerBookingsPage() {
                     Requested {formatDate(booking.createdAt)}
                   </p>
 
-                  <div className="flex gap-2">
+                  <div className="flex flex-wrap gap-2">
+                    <Button
+                      variant="outline"
+                      className="h-9 rounded-full"
+                      render={
+                        <Link
+                          href={`/dashboard/customer/bookings/${booking.id}/messages`}
+                        />
+                      }
+                      nativeButton={false}
+                    >
+                      <MessageCircle className="size-4" aria-hidden="true" />
+                      Messages
+                    </Button>
                     {canCancel && (
                       <Button
                         type="button"

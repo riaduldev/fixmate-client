@@ -8,6 +8,7 @@ import {
   Loader2,
   Mail,
   MapPin,
+  MessageCircle,
   Phone,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -191,6 +192,19 @@ export default function TechnicianRequestsPage() {
                   </p>
 
                   <div className="flex flex-wrap gap-2">
+                    <Button
+                      variant="outline"
+                      className="h-9 rounded-full"
+                      render={
+                        <Link
+                          href={`/dashboard/technician/bookings/${booking.id}/messages`}
+                        />
+                      }
+                      nativeButton={false}
+                    >
+                      <MessageCircle className="size-4" aria-hidden="true" />
+                      Messages
+                    </Button>
                     {booking.status === "requested" && (
                       <>
                         <Button

@@ -7,6 +7,15 @@ export type BookingStatus =
   | "rejected"
   | "cancelled";
 
+/** One chat message embedded in a booking document. */
+export interface BookingMessage {
+  senderId: string;
+  senderRole: string;
+  message: string;
+  createdAt: string;
+  read: boolean;
+}
+
 export interface Booking {
   id: string;
   serviceId: string;
@@ -32,6 +41,8 @@ export interface Booking {
    * before this feature have no history (the UI derives the steps then).
    */
   statusHistory?: Array<{ status: string; changedAt?: string }> | null;
+  /** Customer <-> technician conversation (old bookings may not have it). */
+  messages?: BookingMessage[] | null;
   createdAt: string;
   updatedAt: string;
 }
