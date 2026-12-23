@@ -4,6 +4,7 @@ import { Receipt, Wallet } from "lucide-react";
 
 import { useApi } from "@/hooks/use-api";
 import { formatCurrency, formatDate } from "@/lib/format";
+import { getPaymentStatus, isPaidPayment } from "@/lib/payment-status";
 import type { Payment } from "@/types/admin";
 import PageHeader from "@/components/dashboard/PageHeader";
 import StatusBadge from "@/components/dashboard/StatusBadge";
@@ -16,7 +17,7 @@ export default function AdminTransactionsPage() {
 
   // Revenue counts successful payments only - never unpaid/failed records.
   const totalRevenue = (data ?? [])
-    .filter((payment) => payment.status === "paid")
+    .filter(isPaidPayment)
     .reduce((sum, payment) => sum + (payment.amount ?? 0), 0);
 
   return (
@@ -90,7 +91,7 @@ export default function AdminTransactionsPage() {
                       {formatCurrency(payment.amount, "—")}
                     </td>
                     <td className="px-5 py-3.5 text-right">
-                      <StatusBadge status={payment.status ?? "unpaid"} />
+                      <StatusBadge status={getPaymentStatus(payment)} />
                     </td>
                   </tr>
                 ))}

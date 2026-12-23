@@ -5,6 +5,7 @@ import { CreditCard } from "lucide-react";
 
 import { useApi } from "@/hooks/use-api";
 import { formatCurrency, formatDate } from "@/lib/format";
+import { getPaymentStatus } from "@/lib/payment-status";
 import type { Payment } from "@/types/admin";
 import PageHeader from "@/components/dashboard/PageHeader";
 import StatusBadge from "@/components/dashboard/StatusBadge";
@@ -73,7 +74,7 @@ export default function CustomerPaymentsPage() {
                       {formatCurrency(payment.amount, "—")}
                     </td>
                     <td className="px-5 py-3.5 text-right">
-                      <StatusBadge status={payment.status ?? "unpaid"} />
+                      <StatusBadge status={getPaymentStatus(payment)} />
                     </td>
                   </tr>
                 ))}

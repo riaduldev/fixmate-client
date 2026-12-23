@@ -6,6 +6,7 @@ import { CalendarCheck, CheckCircle2, Clock, Wallet } from "lucide-react";
 import { useApi } from "@/hooks/use-api";
 import { ACTIVE_BOOKING_STATUSES } from "@/lib/booking-status";
 import { formatCurrency, formatDate } from "@/lib/format";
+import { isPaidPayment } from "@/lib/payment-status";
 import type { Booking } from "@/types/booking";
 import type { Payment } from "@/types/admin";
 import StatCard from "@/components/dashboard/StatCard";
@@ -47,7 +48,7 @@ export default function CustomerOverview() {
     (booking) => booking.status === "completed"
   ).length;
   const paid = (payments.data ?? [])
-    .filter((payment) => payment.status === "paid")
+    .filter(isPaidPayment)
     .reduce((sum, payment) => sum + (payment.amount ?? 0), 0);
 
   const recent = bookingList.slice(0, 3);

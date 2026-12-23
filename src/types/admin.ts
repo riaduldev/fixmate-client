@@ -38,12 +38,19 @@ export interface Payment {
   bookingId?: string;
   customerId?: string;
   customerName?: string;
+  customerEmail?: string;
   technicianId?: string;
   technicianName?: string;
+  technicianEmail?: string;
   serviceTitle?: string;
   amount?: number;
   currency?: string;
+  /** Current field written by the payment flow. */
+  paymentStatus?: string;
+  /** Legacy field kept for older records. */
   status?: string;
   transactionId?: string;
+  stripeSessionId?: string;
+  paidAt?: string;
   createdAt?: string;
 }
