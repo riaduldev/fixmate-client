@@ -7,8 +7,8 @@ import {
   CheckCircle2,
   CircleAlert,
   Loader2,
-  LogIn,
   ShieldAlert,
+  Wrench,
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -19,14 +19,17 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
+/** Matches the backend validation in fix-mate-server (booking.controller.js). */
+const MIN_DESCRIPTION_LENGTH = 20;
+const MAX_DESCRIPTION_LENGTH = 1000;
+const PHONE_PATTERN = /^[0-9+\-\s()]{6,20}$/;
+
 interface BookingErrors {
   phone?: string;
   address?: string;
   preferredDate?: string;
   issueDescription?: string;
 }
-
-const PHONE_PATTERN = /^[0-9+\-\s()]{6,20}$/;
 
 function validateBooking(values: {
   phone: string;
@@ -39,7 +42,7 @@ function validateBooking(values: {
   if (!values.phone.trim()) {
     errors.phone = "Phone number is required.";
   } else if (!PHONE_PATTERN.test(values.phone.trim())) {
-    errors.phone = "Please enter a valid phone number.";
+    errors.phone = "Please enter a valid phone number (6-20 digits).";
   }
 
   if (!values.address.trim()) {
@@ -54,23 +57,33 @@ function validateBooking(values: {
     errors.preferredDate = "The date cannot be in the past.";
   }
 
-  if (!values.issueDescription.trim()) {
+  const description = values.issueDescription.trim();
+  if (!description) {
     errors.issueDescription = "Please describe the problem.";
-  } else if (values.issueDescription.trim().length < 10) {
-    errors.issueDescription = "Please add a little more detail (at least 10 characters).";
+  } else if (description.length < MIN_DESCRIPTION_LENGTH) {
+    errors.issueDescription = `Please add a little more detail (at least ${MIN_DESCRIPTION_LENGTH} characters).`;
   }
 
   return errors;
 }
 
+/** The signed-in customer, as far as this form needs it. */
+interface Customer {
+  name?: string | null;
+  email: string;
+  phone?: string | null;
+}
+
 /**
- * Booking request form on the service details page.
+ * Repair request section on the service details page.
  *
  * Access rules (checked against the live session, in addition to the
  * server-side API guards):
- *  - logged out        -> a "Sign in to request" button instead of the form
- *  - technician/admin  -> a clear "only customers can book" notice
- *  - customer          -> the form, which POSTs to /api/bookings
+ *  - logged out        -> "Request Repair" sends the user to sign-in first,
+ *                         keeping this service page as the callback URL
+ *  - technician/admin  -> no button, only the "customers only" message
+ *  - customer          -> "Request Repair" opens the form, which POSTs to
+ *                         /api/bookings
  */
 export default function BookingRequestForm({
   serviceId,
@@ -83,16 +96,10 @@ export default function BookingRequestForm({
   const user = session?.user;
   const role = normalizeRole(user);
 
-  const [phone, setPhone] = useState(user?.phone ?? "");
-  const [address, setAddress] = useState("");
-  const [preferredDate, setPreferredDate] = useState("");
-  const [issueDescription, setIssueDescription] = useState("");
-  const [errors, setErrors] = useState<BookingErrors>({});
-  const [loading, setLoading] = useState(false);
+  const [showForm, setShowForm] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
   const callbackUrl = encodeURIComponent(`/services/${serviceId}`);
-  const today = new Date().toISOString().slice(0, 10);
 
   // While the session loads, keep the space stable with a small skeleton.
   if (isPending) {
@@ -106,25 +113,25 @@ export default function BookingRequestForm({
     );
   }
 
-  // Logged-out visitors: the booking action sends them to sign-in first.
+  // Logged-out visitors: the button sends them to sign-in, then back here.
   if (!user) {
     return (
       <div className="rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm">
         <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-indigo-50 text-[#4F46E5]">
-          <LogIn className="size-6" aria-hidden="true" />
+          <Wrench className="size-6" aria-hidden="true" />
         </span>
         <h2 className="mt-4 text-lg font-semibold text-slate-900">
-          Sign in to request this repair
+          Need this repair?
         </h2>
         <p className="mx-auto mt-1.5 max-w-sm text-sm text-slate-500">
-          Booking requests are only available to signed-in customers. After
-          signing in you will come back to this service.
+          Sign in as a customer to send a request. After signing in you will
+          come back to this service.
         </p>
         <Link
           href={`/sign-in?callbackUrl=${callbackUrl}`}
           className="mt-5 inline-flex h-10 items-center rounded-full bg-[#4F46E5] px-6 text-sm font-medium text-white transition-colors hover:bg-[#4338CA] focus-visible:ring-2 focus-visible:ring-[#4F46E5]/40 focus-visible:outline-none"
         >
-          Sign In to Book
+          Request Repair
         </Link>
       </div>
     );
@@ -137,12 +144,11 @@ export default function BookingRequestForm({
         <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-amber-100 text-amber-600">
           <ShieldAlert className="size-6" aria-hidden="true" />
         </span>
-        <h2 className="mt-4 text-lg font-semibold text-amber-900">
-          Customers only
-        </h2>
+        <p className="mt-4 text-sm font-semibold text-amber-900">
+          Only customers can request a repair.
+        </p>
         <p className="mx-auto mt-1.5 max-w-sm text-sm text-amber-700">
-          You are signed in as a {ROLE_LABELS[role]}. Booking requests can only
-          be sent from a customer account.
+          You are signed in as a {ROLE_LABELS[role]}.
         </p>
         <Link
           href={ROLE_DASHBOARD[role]}
@@ -152,52 +158,6 @@ export default function BookingRequestForm({
         </Link>
       </div>
     );
-  }
-
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-
-    const validationErrors = validateBooking({
-      phone,
-      address,
-      preferredDate,
-      issueDescription,
-    });
-    setErrors(validationErrors);
-    if (Object.keys(validationErrors).length > 0) {
-      return;
-    }
-
-    setLoading(true);
-    try {
-      await authFetch("/api/bookings", {
-        method: "POST",
-        body: JSON.stringify({
-          serviceId,
-          phone: phone.trim(),
-          address: address.trim(),
-          preferredDate,
-          issueDescription: issueDescription.trim(),
-        }),
-      });
-      toast.success("Booking request sent!");
-      setSubmitted(true);
-    } catch (error) {
-      toast.error(
-        error instanceof ApiError
-          ? error.message
-          : "Could not send your request. Please try again."
-      );
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  function updateField(setter: (value: string) => void, field: keyof BookingErrors) {
-    return (value: string) => {
-      setter(value);
-      setErrors((prev) => ({ ...prev, [field]: undefined }));
-    };
   }
 
   // Success panel after a real 201 from the API.
@@ -232,15 +192,152 @@ export default function BookingRequestForm({
     );
   }
 
+  // Customer, before opening the form.
+  if (!showForm) {
+    return (
+      <div className="rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm">
+        <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-indigo-50 text-[#4F46E5]">
+          <Wrench className="size-6" aria-hidden="true" />
+        </span>
+        <h2 className="mt-4 text-lg font-semibold text-slate-900">
+          Request this repair
+        </h2>
+        <p className="mx-auto mt-1.5 max-w-sm text-sm text-slate-500">
+          Send a request for {serviceTitle} with your address and preferred date.
+        </p>
+        <Button
+          type="button"
+          onClick={() => setShowForm(true)}
+          className="mt-5 h-10 rounded-full bg-[#4F46E5] px-6 text-white hover:bg-[#4338CA]"
+        >
+          Request Repair
+        </Button>
+      </div>
+    );
+  }
+
+  return (
+    <RepairRequestForm
+      serviceId={serviceId}
+      customer={user}
+      onCancel={() => setShowForm(false)}
+      onSuccess={() => {
+        setShowForm(false);
+        setSubmitted(true);
+      }}
+    />
+  );
+}
+
+/**
+ * The actual request form, mounted only once a customer is known, so the
+ * phone field can start from their profile value.
+ */
+function RepairRequestForm({
+  serviceId,
+  customer,
+  onCancel,
+  onSuccess,
+}: {
+  serviceId: string;
+  customer: Customer;
+  onCancel: () => void;
+  onSuccess: () => void;
+}) {
+  const [phone, setPhone] = useState(customer.phone ?? "");
+  const [address, setAddress] = useState("");
+  const [preferredDate, setPreferredDate] = useState("");
+  const [issueDescription, setIssueDescription] = useState("");
+  const [errors, setErrors] = useState<BookingErrors>({});
+  const [loading, setLoading] = useState(false);
+
+  const today = new Date().toISOString().slice(0, 10);
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (loading) return; // ignore double clicks / double submits
+
+    const validationErrors = validateBooking({
+      phone,
+      address,
+      preferredDate,
+      issueDescription,
+    });
+    setErrors(validationErrors);
+    if (Object.keys(validationErrors).length > 0) {
+      return;
+    }
+
+    setLoading(true);
+    try {
+      await authFetch("/api/bookings", {
+        method: "POST",
+        body: JSON.stringify({
+          serviceId,
+          phone: phone.trim(),
+          address: address.trim(),
+          preferredDate,
+          issueDescription: issueDescription.trim(),
+        }),
+      });
+      toast.success("Booking request sent!");
+      onSuccess();
+    } catch (error) {
+      // Includes the backend's 409 duplicate message.
+      toast.error(
+        error instanceof ApiError
+          ? error.message
+          : "Could not send your request. Please try again."
+      );
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  function updateField(setter: (value: string) => void, field: keyof BookingErrors) {
+    return (value: string) => {
+      setter(value);
+      setErrors((prev) => ({ ...prev, [field]: undefined }));
+    };
+  }
+
   return (
     <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
       <h2 className="text-lg font-semibold text-slate-900">Request this repair</h2>
       <p className="mt-1 text-sm text-slate-500">
-        Booking <span className="font-medium text-slate-700">{serviceTitle}</span> as{" "}
-        {user.name || user.email}.
+        Sending as{" "}
+        <span className="font-medium text-slate-700">
+          {customer.name || customer.email}
+        </span>
+        .
       </p>
 
       <form onSubmit={handleSubmit} noValidate className="mt-5 space-y-4">
+        {/* Identity comes from the session; the backend ignores these fields. */}
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div className="space-y-1.5">
+            <Label htmlFor="booking-name">Name</Label>
+            <Input
+              id="booking-name"
+              value={customer.name ?? ""}
+              readOnly
+              aria-readonly="true"
+              className="h-10 bg-slate-50 text-slate-500"
+            />
+          </div>
+          <div className="space-y-1.5">
+            <Label htmlFor="booking-email">Email</Label>
+            <Input
+              id="booking-email"
+              type="email"
+              value={customer.email}
+              readOnly
+              aria-readonly="true"
+              className="h-10 bg-slate-50 text-slate-500"
+            />
+          </div>
+        </div>
+
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-1.5">
             <Label htmlFor="booking-phone">Phone</Label>
@@ -308,30 +405,48 @@ export default function BookingRequestForm({
             }
             placeholder="What happened? Any error message, noise or damage?"
             rows={4}
+            maxLength={MAX_DESCRIPTION_LENGTH}
             disabled={loading}
             aria-invalid={Boolean(errors.issueDescription)}
+            aria-describedby="booking-issue-hint booking-issue-error"
             className="flex w-full rounded-lg border border-input bg-transparent px-3 py-2 text-sm transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50"
           />
-          <FieldError
-            id="booking-issue-error"
-            message={errors.issueDescription}
-          />
+          <div className="flex items-center justify-between gap-2">
+            <p id="booking-issue-hint" className="text-xs text-slate-400">
+              At least {MIN_DESCRIPTION_LENGTH} characters.
+            </p>
+            <p className="text-xs text-slate-400">
+              {issueDescription.length}/{MAX_DESCRIPTION_LENGTH}
+            </p>
+          </div>
+          <FieldError id="booking-issue-error" message={errors.issueDescription} />
         </div>
 
-        <Button
-          type="submit"
-          disabled={loading}
-          className="h-11 w-full rounded-full bg-[#4F46E5] text-white hover:bg-[#4338CA]"
-        >
-          {loading ? (
-            <>
-              <Loader2 className="size-4 animate-spin" aria-hidden="true" />
-              Sending…
-            </>
-          ) : (
-            "Send Booking Request"
-          )}
-        </Button>
+        <div className="flex gap-2">
+          <Button
+            type="submit"
+            disabled={loading}
+            className="h-11 flex-1 rounded-full bg-[#4F46E5] text-white hover:bg-[#4338CA]"
+          >
+            {loading ? (
+              <>
+                <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+                Sending…
+              </>
+            ) : (
+              "Send Booking Request"
+            )}
+          </Button>
+          <Button
+            type="button"
+            variant="outline"
+            disabled={loading}
+            onClick={onCancel}
+            className="h-11 rounded-full px-5 text-slate-600"
+          >
+            Cancel
+          </Button>
+        </div>
       </form>
     </div>
   );

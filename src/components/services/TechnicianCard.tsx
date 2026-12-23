@@ -1,0 +1,63 @@
+import Image from "next/image";
+import { MapPin, UserRound } from "lucide-react";
+import type { TechnicianSummary } from "@/types/service";
+
+/**
+ * Public technician profile shown on the service details page.
+ * The data is embedded in the service API response (never invented here);
+ * renders nothing when the technician could not be found.
+ */
+export default function TechnicianCard({
+  technician,
+}: {
+  technician?: TechnicianSummary | null;
+}) {
+  if (!technician) return null;
+
+  return (
+    <section
+      aria-labelledby="technician-heading"
+      className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+    >
+      <h2
+        id="technician-heading"
+        className="text-sm font-semibold tracking-wide text-slate-400 uppercase"
+      >
+        About the technician
+      </h2>
+
+      <div className="mt-4 flex items-center gap-3">
+        {technician.image ? (
+          <Image
+            src={technician.image}
+            alt={technician.name || "Technician"}
+            width={48}
+            height={48}
+            className="size-12 rounded-full object-cover"
+          />
+        ) : (
+          <span className="flex size-12 items-center justify-center rounded-full bg-indigo-50 text-[#4F46E5]">
+            <UserRound className="size-6" aria-hidden="true" />
+          </span>
+        )}
+        <div className="min-w-0">
+          <p className="truncate font-semibold text-slate-900">
+            {technician.name || "Verified Technician"}
+          </p>
+          {technician.area && (
+            <p className="flex items-center gap-1 text-sm text-slate-500">
+              <MapPin className="size-3.5 shrink-0" aria-hidden="true" />
+              {technician.area}
+            </p>
+          )}
+        </div>
+      </div>
+
+      {technician.bio && (
+        <p className="mt-4 text-sm leading-relaxed text-slate-600">
+          {technician.bio}
+        </p>
+      )}
+    </section>
+  );
+}

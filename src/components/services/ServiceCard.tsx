@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { MapPin, Store, UserRound, Wrench } from "lucide-react";
+import { House, MapPin, Store, UserRound, Wrench } from "lucide-react";
 import type { Service } from "@/types/service";
 
 /**
@@ -47,9 +47,16 @@ export default function ServiceCard({ service }: { service: Service }) {
             {isShopDropOff ? (
               <Store className="size-4 shrink-0" aria-hidden="true" />
             ) : (
-              <MapPin className="size-4 shrink-0" aria-hidden="true" />
+              <House className="size-4 shrink-0" aria-hidden="true" />
             )}
             {service.serviceMode}
+          </p>
+        )}
+
+        {service.serviceArea && (
+          <p className="mt-1.5 flex items-center gap-1.5 text-sm text-slate-500">
+            <MapPin className="size-4 shrink-0" aria-hidden="true" />
+            {service.serviceArea}
           </p>
         )}
 

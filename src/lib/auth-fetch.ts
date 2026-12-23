@@ -1,13 +1,10 @@
 // Helpers for talking to the FixMate backend API from Client Components.
 //
 // The public services API (src/lib/api.ts) is called from Server
-// Components. This helper is for the future authenticated endpoints
-// (bookings, payments, technician services, admin): it includes the
-// Better Auth session cookies via `credentials: "include"` and unwraps the
-// standard { statusCode, success, message, data } envelope.
-//
-// No dashboard endpoint exists on the server yet, so nothing calls this
-// helper at the moment. It is intentionally small and dependency-free.
+// Components. This helper is for the authenticated endpoints (bookings,
+// payments, technician services, admin): it includes the Better Auth
+// session cookies via `credentials: "include"` and unwraps the standard
+// { statusCode, success, message, data } envelope.
 
 const API_BASE_URL = (
   process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000"

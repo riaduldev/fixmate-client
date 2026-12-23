@@ -2,7 +2,6 @@ import { Suspense } from "react";
 import { connection } from "next/server";
 import { CircleAlert, SearchX } from "lucide-react";
 import { getServices } from "@/lib/api";
-import { filterServices } from "@/lib/filter-services";
 import ServiceCard, {
   ServiceCardSkeleton,
 } from "@/components/services/ServiceCard";
@@ -18,10 +17,8 @@ interface ServicesSearchParams {
 
 /**
  * /services — lists approved, available services. The URL query string is
- * the single source of truth for every filter:
- *   q / category  -> sent to the backend API
- *   mode / area / sort -> applied to the fetched list (not supported by
- *                         the backend yet, see lib/filter-services.ts)
+ * the single source of truth: every filter is forwarded to the backend API,
+ * which searches, filters and sorts with MongoDB (see fix-mate-server).
  */
 export default async function ServicesPage({
   searchParams,
@@ -57,7 +54,7 @@ export default async function ServicesPage({
   );
 }
 
-/** Fetches the services, then applies the client-side filters/sorting. */
+/** Fetches the filtered services from the backend API. */
 async function ServicesResults({
   category,
   q,
@@ -71,7 +68,7 @@ async function ServicesResults({
 
   let services;
   try {
-    services = await getServices({ category, q, limit: 20 });
+    services = await getServices({ category, q, mode, area, sort, limit: 20 });
   } catch (error) {
     console.error("Failed to load services:", error);
     return (
@@ -88,17 +85,17 @@ async function ServicesResults({
     );
   }
 
-  const filtered = filterServices(services, { mode, area, sort });
-
-  if (filtered.length === 0) {
+  if (services.length === 0) {
     const filtering = Boolean(q || category || mode || area);
     return (
       <div className="flex flex-col items-center rounded-2xl border border-dashed border-slate-300 bg-slate-50 px-6 py-10 text-center">
         <SearchX className="size-10 text-slate-400" aria-hidden="true" />
-        <h2 className="mt-3 font-semibold text-slate-800">No services found</h2>
+        <h2 className="mt-3 font-semibold text-slate-800">
+          No repair services found
+        </h2>
         <p className="mt-1 text-sm text-slate-500">
           {filtering
-            ? "Nothing matches these filters. Try a different search, category or area."
+            ? "Try adjusting your search or filters."
             : "Approved repair services will appear here soon. Please check back later."}
         </p>
       </div>
@@ -106,8 +103,8 @@ async function ServicesResults({
   }
 
   return (
-    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {filtered.map((service) => (
+    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      {services.map((service) => (
         <ServiceCard key={service.id} service={service} />
       ))}
     </div>
@@ -117,7 +114,10 @@ async function ServicesResults({
 /** Skeleton grid shown while the services are loading. */
 function ServicesGridSkeleton() {
   return (
-    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" aria-hidden="true">
+    <div
+      className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+      aria-hidden="true"
+    >
       {Array.from({ length: 6 }).map((_, index) => (
         <ServiceCardSkeleton key={index} />
       ))}

@@ -5,20 +5,19 @@ import { useRouter } from "next/navigation";
 import { RotateCcw, Search } from "lucide-react";
 
 import { CATEGORIES } from "@/constants/categories";
-import {
-  SERVICE_MODES,
-  SERVICE_SORT_OPTIONS,
-  type ServiceFilters,
-} from "@/lib/filter-services";
+import { SERVICE_MODES, SERVICE_SORT_OPTIONS } from "@/constants/service-filters";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
 /** Current filter values, read from the URL by the services page. */
-export interface ServicesFilterValues extends ServiceFilters {
+export interface ServicesFilterValues {
   q?: string;
   category?: string;
+  mode?: string;
+  area?: string;
+  sort?: string;
 }
 
 /** All URL params this toolbar can set, in a stable order. */

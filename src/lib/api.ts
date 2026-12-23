@@ -8,22 +8,32 @@ const API_BASE_URL = (
 interface GetServicesParams {
   category?: string;
   q?: string;
+  mode?: string;
+  area?: string;
+  sort?: string;
   limit?: number;
 }
 
 /**
  * Fetch approved, available services from GET /api/services.
+ * Search, filters and sorting are all handled by the backend.
  * Throws an Error when the API is unreachable or returns an error,
  * so callers can show their own error state.
  */
 export async function getServices({
   category,
   q,
+  mode,
+  area,
+  sort,
   limit,
 }: GetServicesParams = {}): Promise<Service[]> {
   const params = new URLSearchParams();
   if (category) params.set("category", category);
   if (q) params.set("q", q);
+  if (mode) params.set("mode", mode);
+  if (area) params.set("area", area);
+  if (sort) params.set("sort", sort);
   if (limit) params.set("limit", String(limit));
 
   const query = params.toString();

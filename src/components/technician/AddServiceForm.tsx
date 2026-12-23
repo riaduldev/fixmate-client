@@ -6,7 +6,7 @@ import { CircleAlert, Info, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 
 import { CATEGORIES } from "@/constants/categories";
-import { SERVICE_MODES } from "@/lib/filter-services";
+import { SERVICE_MODES } from "@/constants/service-filters";
 import { ApiError, authFetch } from "@/lib/auth-fetch";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";

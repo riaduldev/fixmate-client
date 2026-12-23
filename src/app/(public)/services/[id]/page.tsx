@@ -18,6 +18,7 @@ import {
 
 import { getServiceById } from "@/lib/api";
 import BookingRequestForm from "@/components/services/BookingRequestForm";
+import TechnicianCard from "@/components/services/TechnicianCard";
 
 /**
  * /services/[id] — public service details page.
@@ -154,6 +155,8 @@ export default async function ServiceDetailsPage({
         {/* Booking column */}
         <aside className="space-y-4">
           <BookingRequestForm serviceId={service.id} serviceTitle={service.title} />
+
+          <TechnicianCard technician={service.technician} />
 
           <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5 text-sm text-slate-600">
             <p className="flex items-center gap-2 font-medium text-slate-800">
