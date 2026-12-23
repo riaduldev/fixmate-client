@@ -2,6 +2,7 @@
 
 export interface AdminStats {
   users: number;
+  technicians: number;
   services: {
     total: number;
     pending: number;
@@ -10,9 +11,11 @@ export interface AdminStats {
   };
   bookings: {
     total: number;
-    pending: number;
+    requested: number;
     accepted: number;
+    inProgress: number;
     completed: number;
+    rejected: number;
     cancelled: number;
   };
   revenue: number;
@@ -34,9 +37,13 @@ export interface Payment {
   id: string;
   bookingId?: string;
   customerId?: string;
+  customerName?: string;
+  technicianId?: string;
+  technicianName?: string;
+  serviceTitle?: string;
   amount?: number;
   currency?: string;
   status?: string;
-  provider?: string;
+  transactionId?: string;
   createdAt?: string;
 }

@@ -2,7 +2,14 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { CalendarCheck, Loader2, MapPin, Wrench } from "lucide-react";
+import Image from "next/image";
+import {
+  CalendarCheck,
+  CreditCard,
+  Loader2,
+  MapPin,
+  Wrench,
+} from "lucide-react";
 import { toast } from "sonner";
 
 import { ApiError, authFetch } from "@/lib/auth-fetch";
@@ -11,6 +18,7 @@ import { useApi } from "@/hooks/use-api";
 import type { Booking } from "@/types/booking";
 import PageHeader from "@/components/dashboard/PageHeader";
 import StatusBadge from "@/components/dashboard/StatusBadge";
+import ConfirmDialog from "@/components/dashboard/ConfirmDialog";
 import EmptyState from "@/components/dashboard/EmptyState";
 import ErrorState from "@/components/dashboard/ErrorState";
 import LoadingRows from "@/components/dashboard/LoadingRows";
@@ -18,16 +26,22 @@ import { Button } from "@/components/ui/button";
 
 export default function CustomerBookingsPage() {
   const { data, error, loading, refetch } = useApi<Booking[]>("/api/bookings/mine");
-  const [cancellingId, setCancellingId] = useState<string | null>(null);
 
-  async function cancelBooking(id: string) {
-    setCancellingId(id);
+  const [bookingToCancel, setBookingToCancel] = useState<Booking | null>(null);
+  const [cancelling, setCancelling] = useState(false);
+  const [payingId, setPayingId] = useState<string | null>(null);
+
+  async function confirmCancel() {
+    if (!bookingToCancel) return;
+
+    setCancelling(true);
     try {
-      await authFetch(`/api/bookings/${id}/status`, {
+      await authFetch(`/api/bookings/${bookingToCancel.id}/status`, {
         method: "PATCH",
         body: JSON.stringify({ status: "cancelled" }),
       });
       toast.success("Booking cancelled.");
+      setBookingToCancel(null);
       refetch();
     } catch (requestError) {
       toast.error(
@@ -36,7 +50,27 @@ export default function CustomerBookingsPage() {
           : "Could not cancel the booking. Please try again."
       );
     } finally {
-      setCancellingId(null);
+      setCancelling(false);
+    }
+  }
+
+  async function payNow(booking: Booking) {
+    setPayingId(booking.id);
+    try {
+      // The backend creates the Stripe Checkout session; we only follow
+      // the URL it returns. Payment status is updated by its webhook.
+      const { url } = await authFetch<{ url: string }>(
+        `/api/payments/checkout/${booking.id}`,
+        { method: "POST" }
+      );
+      window.location.assign(url);
+    } catch (requestError) {
+      toast.error(
+        requestError instanceof ApiError
+          ? requestError.message
+          : "Could not start the payment. Please try again."
+      );
+      setPayingId(null);
     }
   }
 
@@ -68,9 +102,10 @@ export default function CustomerBookingsPage() {
       ) : (
         <ul className="space-y-3">
           {data.map((booking) => {
-            const canCancel =
-              booking.status === "pending" || booking.status === "accepted";
-            const busy = cancellingId === booking.id;
+            const canCancel = booking.status === "requested";
+            const canPay =
+              booking.status === "completed" && booking.paymentStatus === "unpaid";
+            const paying = payingId === booking.id;
 
             return (
               <li
@@ -78,20 +113,35 @@ export default function CustomerBookingsPage() {
                 className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div className="min-w-0">
-                    <h2 className="truncate font-semibold text-slate-900">
-                      {booking.serviceTitle}
-                    </h2>
-                    <p className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-500">
-                      <span className="inline-flex items-center gap-1.5">
-                        <Wrench className="size-4" aria-hidden="true" />
-                        {booking.technicianName ?? "Verified Technician"}
+                  <div className="flex min-w-0 items-start gap-3">
+                    {booking.serviceImage ? (
+                      <Image
+                        src={booking.serviceImage}
+                        alt={booking.serviceTitle}
+                        width={48}
+                        height={48}
+                        className="size-12 shrink-0 rounded-xl object-cover"
+                      />
+                    ) : (
+                      <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-[#4F46E5]">
+                        <Wrench className="size-5" aria-hidden="true" />
                       </span>
-                      <span className="inline-flex items-center gap-1.5">
-                        <CalendarCheck className="size-4" aria-hidden="true" />
-                        Preferred: {formatDate(booking.preferredDate)}
-                      </span>
-                    </p>
+                    )}
+                    <div className="min-w-0">
+                      <h2 className="truncate font-semibold text-slate-900">
+                        {booking.serviceTitle}
+                      </h2>
+                      <p className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-500">
+                        <span className="inline-flex items-center gap-1.5">
+                          <Wrench className="size-4" aria-hidden="true" />
+                          {booking.technicianName ?? "Verified Technician"}
+                        </span>
+                        <span className="inline-flex items-center gap-1.5">
+                          <CalendarCheck className="size-4" aria-hidden="true" />
+                          Preferred: {formatDate(booking.preferredDate)}
+                        </span>
+                      </p>
+                    </div>
                   </div>
                   <div className="flex items-center gap-2">
                     <StatusBadge status={booking.status} />
@@ -111,30 +161,68 @@ export default function CustomerBookingsPage() {
 
                 <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
                   <p className="text-sm text-slate-500">
-                    Starting price:{" "}
+                    Base price:{" "}
                     <span className="font-semibold text-slate-800">
                       {formatCurrency(booking.startingPrice)}
                     </span>
+                    {typeof booking.finalAmount === "number" && (
+                      <>
+                        <span className="mx-2 text-slate-300">·</span>
+                        Final amount:{" "}
+                        <span className="font-semibold text-slate-800">
+                          {formatCurrency(booking.finalAmount)}
+                        </span>
+                      </>
+                    )}
                     <span className="mx-2 text-slate-300">·</span>
                     Requested {formatDate(booking.createdAt)}
                   </p>
-                  {canCancel && (
-                    <Button
-                      type="button"
-                      variant="outline"
-                      onClick={() => void cancelBooking(booking.id)}
-                      disabled={busy}
-                      className="h-9 rounded-full text-red-600 hover:bg-red-50 hover:text-red-700"
-                    >
-                      {busy && <Loader2 className="size-4 animate-spin" aria-hidden="true" />}
-                      Cancel Booking
-                    </Button>
-                  )}
+
+                  <div className="flex gap-2">
+                    {canCancel && (
+                      <Button
+                        type="button"
+                        variant="outline"
+                        onClick={() => setBookingToCancel(booking)}
+                        className="h-9 rounded-full text-red-600 hover:bg-red-50 hover:text-red-700"
+                      >
+                        Cancel Booking
+                      </Button>
+                    )}
+                    {canPay && (
+                      <Button
+                        type="button"
+                        onClick={() => void payNow(booking)}
+                        disabled={paying}
+                        className="h-9 rounded-full bg-emerald-600 text-white hover:bg-emerald-700"
+                      >
+                        {paying ? (
+                          <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+                        ) : (
+                          <CreditCard className="size-4" aria-hidden="true" />
+                        )}
+                        Pay Now
+                      </Button>
+                    )}
+                  </div>
                 </div>
               </li>
             );
           })}
         </ul>
+      )}
+
+      {bookingToCancel && (
+        <ConfirmDialog
+          title="Cancel this booking?"
+          description={`The request for "${bookingToCancel.serviceTitle}" will be cancelled. The technician will no longer see it.`}
+          confirmLabel="Cancel Booking"
+          cancelLabel="Keep Booking"
+          loading={cancelling}
+          destructive
+          onConfirm={() => void confirmCancel()}
+          onCancel={() => setBookingToCancel(null)}
+        />
       )}
     </div>
   );

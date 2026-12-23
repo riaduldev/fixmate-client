@@ -1,11 +1,13 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { CircleAlert, Loader2 } from "lucide-react";
+import { CircleAlert, ImageUp, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 
 import { authClient } from "@/lib/auth-client";
+import { ApiError } from "@/lib/auth-fetch";
+import { uploadImage } from "@/lib/image-upload";
 import { normalizeRole, ROLE_LABELS } from "@/lib/roles";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -65,6 +67,7 @@ function ProfileForm({ user }: { user: ProfileUser }) {
   const [bio, setBio] = useState(user.bio ?? "");
   const [nameError, setNameError] = useState<string | undefined>(undefined);
   const [loading, setLoading] = useState(false);
+  const [uploading, setUploading] = useState(false);
 
   const trimmedImage = image.trim();
   const initials = (name.trim() || user.email)
@@ -73,6 +76,34 @@ function ProfileForm({ user }: { user: ProfileUser }) {
     .slice(0, 2)
     .join("")
     .toUpperCase();
+
+  const busy = loading || uploading;
+
+  async function handleImageChange(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+      toast.error("Please choose an image file.");
+      return;
+    }
+
+    setUploading(true);
+    try {
+      // The backend uploads it to ImgBB and returns the hosted URL.
+      const url = await uploadImage(file);
+      setImage(url);
+      toast.success("Photo uploaded. Save to apply it to your profile.");
+    } catch (error) {
+      toast.error(
+        error instanceof ApiError
+          ? error.message
+          : "Could not upload the image. Please try again."
+      );
+    } finally {
+      setUploading(false);
+    }
+  }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -158,18 +189,27 @@ function ProfileForm({ user }: { user: ProfileUser }) {
               <FieldError id="profile-name-error" message={nameError} />
             </div>
 
-            {/* Profile image URL */}
+            {/* Profile photo upload (ImgBB through the backend) */}
             <div className="space-y-2">
-              <Label htmlFor="profile-image">Profile Image URL</Label>
-              <Input
+              <Label htmlFor="profile-image">Profile Photo</Label>
+              <label
+                htmlFor="profile-image"
+                className="flex h-10 w-full cursor-pointer items-center gap-2 rounded-lg border border-dashed border-slate-300 bg-slate-50 px-3 text-sm text-slate-500 transition-colors hover:border-indigo-300 hover:text-[#4F46E5]"
+              >
+                {uploading ? (
+                  <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+                ) : (
+                  <ImageUp className="size-4" aria-hidden="true" />
+                )}
+                {uploading ? "Uploading…" : "Choose an image (max 5 MB)"}
+              </label>
+              <input
                 id="profile-image"
-                type="url"
-                value={image}
-                onChange={(event) => setImage(event.target.value)}
-                autoComplete="off"
-                placeholder="https://…"
-                disabled={loading}
-                className="h-10"
+                type="file"
+                accept="image/*"
+                onChange={handleImageChange}
+                disabled={busy}
+                className="sr-only"
               />
             </div>
 
@@ -233,7 +273,7 @@ function ProfileForm({ user }: { user: ProfileUser }) {
 
             <Button
               type="submit"
-              disabled={loading}
+              disabled={busy}
               className="h-11 w-full rounded-full bg-[#4F46E5] text-white hover:bg-[#4338CA] sm:w-auto sm:px-8"
             >
               {loading ? (

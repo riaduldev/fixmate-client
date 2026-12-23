@@ -1,8 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { Search, Users } from "lucide-react";
+import { Loader2, Search, Users } from "lucide-react";
+import { toast } from "sonner";
 
+import { authClient } from "@/lib/auth-client";
+import { ApiError, authFetch } from "@/lib/auth-fetch";
 import { useApi } from "@/hooks/use-api";
 import { formatDate } from "@/lib/format";
 import type { AdminUser } from "@/types/admin";
@@ -13,9 +16,33 @@ import ErrorState from "@/components/dashboard/ErrorState";
 import LoadingRows from "@/components/dashboard/LoadingRows";
 import { Input } from "@/components/ui/input";
 
+const ASSIGNABLE_ROLES = ["customer", "technician", "admin"] as const;
+
 export default function AdminUsersPage() {
   const { data, error, loading, refetch } = useApi<AdminUser[]>("/api/admin/users");
+  const { data: session } = authClient.useSession();
   const [search, setSearch] = useState("");
+  const [busyId, setBusyId] = useState<string | null>(null);
+
+  async function changeRole(user: AdminUser, role: string) {
+    setBusyId(user.id);
+    try {
+      await authFetch(`/api/admin/users/${user.id}/role`, {
+        method: "PATCH",
+        body: JSON.stringify({ role }),
+      });
+      toast.success(`${user.name || user.email} is now a ${role}.`);
+      refetch();
+    } catch (requestError) {
+      toast.error(
+        requestError instanceof ApiError
+          ? requestError.message
+          : "Could not change the role. Please try again."
+      );
+    } finally {
+      setBusyId(null);
+    }
+  }
 
   const needle = search.trim().toLowerCase();
   const users = (data ?? []).filter(
@@ -76,25 +103,55 @@ export default function AdminUsersPage() {
                   <th scope="col" className="px-5 py-3 font-semibold">Phone</th>
                   <th scope="col" className="px-5 py-3 font-semibold">Area</th>
                   <th scope="col" className="px-5 py-3 text-right font-semibold">Joined</th>
+                  <th scope="col" className="px-5 py-3 text-right font-semibold">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
-                {users.map((user) => (
-                  <tr key={user.id} className="transition-colors hover:bg-slate-50/70">
-                    <td className="px-5 py-3.5">
-                      <p className="font-medium text-slate-800">{user.name || "—"}</p>
-                      <p className="text-xs text-slate-500">{user.email}</p>
-                    </td>
-                    <td className="px-5 py-3.5">
-                      <StatusBadge status={user.role || "customer"} />
-                    </td>
-                    <td className="px-5 py-3.5 text-slate-600">{user.phone || "—"}</td>
-                    <td className="px-5 py-3.5 text-slate-600">{user.area || "—"}</td>
-                    <td className="px-5 py-3.5 text-right text-slate-500">
-                      {formatDate(user.createdAt)}
-                    </td>
-                  </tr>
-                ))}
+                {users.map((user) => {
+                  const isSelf = user.id === session?.user?.id;
+                  const busy = busyId === user.id;
+
+                  return (
+                    <tr key={user.id} className="transition-colors hover:bg-slate-50/70">
+                      <td className="px-5 py-3.5">
+                        <p className="font-medium text-slate-800">{user.name || "—"}</p>
+                        <p className="text-xs text-slate-500">{user.email}</p>
+                      </td>
+                      <td className="px-5 py-3.5">
+                        <StatusBadge status={user.role || "customer"} />
+                      </td>
+                      <td className="px-5 py-3.5 text-slate-600">{user.phone || "—"}</td>
+                      <td className="px-5 py-3.5 text-slate-600">{user.area || "—"}</td>
+                      <td className="px-5 py-3.5 text-right text-slate-500">
+                        {formatDate(user.createdAt)}
+                      </td>
+                      <td className="px-5 py-3.5">
+                        <div className="flex items-center justify-end gap-2">
+                          <label htmlFor={`role-${user.id}`} className="sr-only">
+                            Role for {user.name || user.email}
+                          </label>
+                          <select
+                            id={`role-${user.id}`}
+                            value={user.role || "customer"}
+                            onChange={(event) => void changeRole(user, event.target.value)}
+                            disabled={busy || isSelf}
+                            title={isSelf ? "You cannot change your own role" : undefined}
+                            className="h-9 rounded-lg border border-input bg-transparent px-2 text-sm text-slate-700 outline-none transition-colors focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50"
+                          >
+                            {ASSIGNABLE_ROLES.map((role) => (
+                              <option key={role} value={role}>
+                                {role}
+                              </option>
+                            ))}
+                          </select>
+                          {busy && (
+                            <Loader2 className="size-4 animate-spin text-slate-400" aria-hidden="true" />
+                          )}
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>

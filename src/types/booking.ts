@@ -1,11 +1,18 @@
 /** A repair request sent by a customer (backend: bookings collection). */
-export type BookingStatus = "pending" | "accepted" | "completed" | "cancelled";
+export type BookingStatus =
+  | "requested"
+  | "accepted"
+  | "in-progress"
+  | "completed"
+  | "rejected"
+  | "cancelled";
 
 export interface Booking {
   id: string;
   serviceId: string;
   serviceTitle: string;
   serviceCategory: string;
+  serviceImage?: string | null;
   startingPrice: number | null;
   technicianId: string | null;
   technicianName: string | null;
@@ -18,6 +25,8 @@ export interface Booking {
   issueDescription: string;
   status: BookingStatus;
   paymentStatus: "unpaid" | "paid";
+  /** Set by the technician when the job is completed. */
+  finalAmount?: number | null;
   createdAt: string;
   updatedAt: string;
 }

@@ -15,50 +15,98 @@ import { toast } from "sonner";
 import { useApi } from "@/hooks/use-api";
 import { ApiError, authFetch } from "@/lib/auth-fetch";
 import { formatCurrency, formatDate } from "@/lib/format";
-import type { Booking } from "@/types/booking";
+import { bookingStatusLabel } from "@/lib/booking-status";
+import type { Booking, BookingStatus } from "@/types/booking";
 import PageHeader from "@/components/dashboard/PageHeader";
 import StatusBadge from "@/components/dashboard/StatusBadge";
+import FinalAmountModal from "@/components/dashboard/FinalAmountModal";
 import EmptyState from "@/components/dashboard/EmptyState";
 import ErrorState from "@/components/dashboard/ErrorState";
 import LoadingRows from "@/components/dashboard/LoadingRows";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+
+/** Statuses shown in the toolbar. Rejected/cancelled stay under "All". */
+const FILTERS: { value: "all" | BookingStatus; label: string }[] = [
+  { value: "all", label: "All" },
+  { value: "requested", label: "Requested" },
+  { value: "accepted", label: "Accepted" },
+  { value: "in-progress", label: "In Progress" },
+  { value: "completed", label: "Completed" },
+];
+
+const SUCCESS_MESSAGES: Record<string, string> = {
+  accepted: "Request accepted.",
+  rejected: "Request rejected.",
+  "in-progress": "Work started.",
+  completed: "Job marked as completed.",
+};
 
 export default function TechnicianRequestsPage() {
   const { data, error, loading, refetch } = useApi<Booking[]>(
-    "/api/bookings/technician",
+    "/api/bookings/technician"
   );
-  const [busyId, setBusyId] = useState<string | null>(null);
 
-  async function updateStatus(id: string, status: "accepted" | "completed") {
+  const [filter, setFilter] = useState<"all" | BookingStatus>("all");
+  const [busyId, setBusyId] = useState<string | null>(null);
+  const [completing, setCompleting] = useState<Booking | null>(null);
+
+  async function updateStatus(
+    id: string,
+    status: BookingStatus,
+    finalAmount?: number
+  ) {
     setBusyId(id);
     try {
       await authFetch(`/api/bookings/${id}/status`, {
         method: "PATCH",
-        body: JSON.stringify({ status }),
+        body: JSON.stringify(
+          finalAmount !== undefined ? { status, finalAmount } : { status }
+        ),
       });
-      toast.success(
-        status === "accepted"
-          ? "Request accepted."
-          : "Job marked as completed.",
-      );
+      toast.success(SUCCESS_MESSAGES[status] ?? "Booking updated.");
+      setCompleting(null);
       refetch();
     } catch (requestError) {
       toast.error(
         requestError instanceof ApiError
           ? requestError.message
-          : "Could not update the request. Please try again.",
+          : "Could not update the request. Please try again."
       );
     } finally {
       setBusyId(null);
     }
   }
 
+  const visible =
+    data?.filter((booking) => filter === "all" || booking.status === filter) ?? [];
+
   return (
     <div className="mx-auto w-full max-w-6xl space-y-6">
       <PageHeader
-        title="Booking Requests"
-        description="Customer requests waiting for your response."
+        title="Manage Requests"
+        description="Accept, reject and track the repair requests sent to you."
       />
+
+      {/* Status filter */}
+      <div className="flex flex-wrap gap-2" role="group" aria-label="Filter requests by status">
+        {FILTERS.map((option) => (
+          <button
+            key={option.value}
+            type="button"
+            onClick={() => setFilter(option.value)}
+            aria-pressed={filter === option.value}
+            className={cn(
+              "rounded-full border px-4 py-1.5 text-sm font-medium transition-colors",
+              filter === option.value
+                ? "border-[#4F46E5] bg-[#4F46E5] text-white"
+                : "border-slate-200 bg-white text-slate-600 hover:border-indigo-200 hover:text-[#4F46E5]"
+            )}
+          >
+            {option.label}
+          </button>
+        ))}
+      </div>
 
       {loading ? (
         <LoadingRows rows={3} className="h-32" />
@@ -78,9 +126,15 @@ export default function TechnicianRequestsPage() {
             </Link>
           }
         />
+      ) : visible.length === 0 ? (
+        <EmptyState
+          icon={Inbox}
+          title={`No ${bookingStatusLabel(filter).toLowerCase()} requests`}
+          description="Try another filter - every request is visible under All."
+        />
       ) : (
         <ul className="space-y-3">
-          {data.map((booking) => {
+          {visible.map((booking) => {
             const busy = busyId === booking.id;
 
             return (
@@ -98,85 +152,84 @@ export default function TechnicianRequestsPage() {
                       {formatDate(booking.createdAt)}
                     </p>
                   </div>
-                  <StatusBadge status={booking.status} />
+                  <div className="flex items-center gap-2">
+                    <StatusBadge status={booking.status} />
+                    <StatusBadge status={booking.paymentStatus} />
+                  </div>
                 </div>
 
                 <div className="mt-3 grid gap-2 rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-600 sm:grid-cols-2">
                   <p className="flex items-center gap-1.5">
-                    <Phone
-                      className="size-4 shrink-0 text-slate-400"
-                      aria-hidden="true"
-                    />
+                    <Phone className="size-4 shrink-0 text-slate-400" aria-hidden="true" />
                     {booking.phone}
                   </p>
                   <p className="flex items-center gap-1.5">
-                    <Mail
-                      className="size-4 shrink-0 text-slate-400"
-                      aria-hidden="true"
-                    />
+                    <Mail className="size-4 shrink-0 text-slate-400" aria-hidden="true" />
                     <span className="truncate">{booking.customerEmail}</span>
                   </p>
                   <p className="flex items-start gap-1.5 sm:col-span-2">
-                    <MapPin
-                      className="mt-0.5 size-4 shrink-0 text-slate-400"
-                      aria-hidden="true"
-                    />
+                    <MapPin className="mt-0.5 size-4 shrink-0 text-slate-400" aria-hidden="true" />
                     {booking.address}
                   </p>
                   <p className="flex items-center gap-1.5 sm:col-span-2">
-                    <CalendarCheck
-                      className="size-4 shrink-0 text-slate-400"
-                      aria-hidden="true"
-                    />
+                    <CalendarCheck className="size-4 shrink-0 text-slate-400" aria-hidden="true" />
                     Preferred date: {formatDate(booking.preferredDate)}
                   </p>
                 </div>
 
-                <p className="mt-3 text-sm text-slate-600">
-                  {booking.issueDescription}
-                </p>
+                <p className="mt-3 text-sm text-slate-600">{booking.issueDescription}</p>
 
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
                   <p className="text-sm text-slate-500">
-                    Starting price:{" "}
+                    Base price:{" "}
                     <span className="font-semibold text-slate-800">
                       {formatCurrency(booking.startingPrice)}
                     </span>
                   </p>
-                  <div className="flex gap-2">
-                    {booking.status === "pending" && (
-                      <Button
-                        type="button"
-                        onClick={() =>
-                          void updateStatus(booking.id, "accepted")
-                        }
-                        disabled={busy}
-                        className="h-9 rounded-full bg-[#4F46E5] text-white hover:bg-[#4338CA]"
-                      >
-                        {busy && (
-                          <Loader2
-                            className="size-4 animate-spin"
-                            aria-hidden="true"
-                          />
-                        )}
-                        Accept Request
-                      </Button>
+
+                  <div className="flex flex-wrap gap-2">
+                    {booking.status === "requested" && (
+                      <>
+                        <Button
+                          type="button"
+                          variant="outline"
+                          onClick={() => void updateStatus(booking.id, "rejected")}
+                          disabled={busy}
+                          className="h-9 rounded-full text-red-600 hover:bg-red-50 hover:text-red-700"
+                        >
+                          Reject
+                        </Button>
+                        <Button
+                          type="button"
+                          onClick={() => void updateStatus(booking.id, "accepted")}
+                          disabled={busy}
+                          className="h-9 rounded-full bg-[#4F46E5] text-white hover:bg-[#4338CA]"
+                        >
+                          {busy && <Loader2 className="size-4 animate-spin" aria-hidden="true" />}
+                          Accept Request
+                        </Button>
+                      </>
                     )}
+
                     {booking.status === "accepted" && (
                       <Button
                         type="button"
-                        onClick={() =>
-                          void updateStatus(booking.id, "completed")
-                        }
+                        onClick={() => void updateStatus(booking.id, "in-progress")}
+                        disabled={busy}
+                        className="h-9 rounded-full bg-sky-600 text-white hover:bg-sky-700"
+                      >
+                        {busy && <Loader2 className="size-4 animate-spin" aria-hidden="true" />}
+                        Start Work
+                      </Button>
+                    )}
+
+                    {booking.status === "in-progress" && (
+                      <Button
+                        type="button"
+                        onClick={() => setCompleting(booking)}
                         disabled={busy}
                         className="h-9 rounded-full bg-emerald-600 text-white hover:bg-emerald-700"
                       >
-                        {busy && (
-                          <Loader2
-                            className="size-4 animate-spin"
-                            aria-hidden="true"
-                          />
-                        )}
                         Mark Completed
                       </Button>
                     )}
@@ -186,6 +239,18 @@ export default function TechnicianRequestsPage() {
             );
           })}
         </ul>
+      )}
+
+      {completing && (
+        <FinalAmountModal
+          serviceTitle={completing.serviceTitle}
+          initialAmount={completing.startingPrice}
+          loading={busyId === completing.id}
+          onCancel={() => setCompleting(null)}
+          onConfirm={(amount) =>
+            void updateStatus(completing.id, "completed", amount)
+          }
+        />
       )}
     </div>
   );

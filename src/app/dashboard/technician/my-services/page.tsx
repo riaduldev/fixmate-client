@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Eye, EyeOff, Loader2, MapPin, Store, Wrench } from "lucide-react";
+import Image from "next/image";
+import { Eye, EyeOff, Loader2, MapPin, Pencil, Store, Trash2, Wrench } from "lucide-react";
 import { toast } from "sonner";
 
 import { useApi } from "@/hooks/use-api";
@@ -11,6 +12,8 @@ import { formatCurrency, formatDate } from "@/lib/format";
 import type { Service } from "@/types/service";
 import PageHeader from "@/components/dashboard/PageHeader";
 import StatusBadge from "@/components/dashboard/StatusBadge";
+import ConfirmDialog from "@/components/dashboard/ConfirmDialog";
+import ServiceForm from "@/components/technician/ServiceForm";
 import EmptyState from "@/components/dashboard/EmptyState";
 import ErrorState from "@/components/dashboard/ErrorState";
 import LoadingRows from "@/components/dashboard/LoadingRows";
@@ -19,7 +22,11 @@ import { Button } from "@/components/ui/button";
 export default function MyServicesPage() {
   const { data, error, loading, refetch } =
     useApi<Service[]>("/api/services/mine");
+
   const [busyId, setBusyId] = useState<string | null>(null);
+  const [editing, setEditing] = useState<Service | null>(null);
+  const [serviceToDelete, setServiceToDelete] = useState<Service | null>(null);
+  const [deleting, setDeleting] = useState(false);
 
   async function toggleAvailability(service: Service) {
     setBusyId(service.id);
@@ -31,17 +38,37 @@ export default function MyServicesPage() {
       toast.success(
         service.isAvailable
           ? "Service hidden from customers."
-          : "Service is available again.",
+          : "Service is available again."
       );
       refetch();
     } catch (requestError) {
       toast.error(
         requestError instanceof ApiError
           ? requestError.message
-          : "Could not update the service. Please try again.",
+          : "Could not update the service. Please try again."
       );
     } finally {
       setBusyId(null);
+    }
+  }
+
+  async function confirmDelete() {
+    if (!serviceToDelete) return;
+
+    setDeleting(true);
+    try {
+      await authFetch(`/api/services/${serviceToDelete.id}`, { method: "DELETE" });
+      toast.success("Service deleted.");
+      setServiceToDelete(null);
+      refetch();
+    } catch (requestError) {
+      toast.error(
+        requestError instanceof ApiError
+          ? requestError.message
+          : "Could not delete the service. Please try again."
+      );
+    } finally {
+      setDeleting(false);
     }
   }
 
@@ -90,30 +117,49 @@ export default function MyServicesPage() {
                 className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div className="min-w-0">
-                    <h2 className="truncate font-semibold text-slate-900">
-                      {service.title}
-                    </h2>
-                    <p className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-500">
-                      <span>{service.category}</span>
-                      <span className="inline-flex items-center gap-1.5">
-                        {isStore ? (
-                          <Store className="size-4" aria-hidden="true" />
-                        ) : (
-                          <MapPin className="size-4" aria-hidden="true" />
-                        )}
-                        {service.serviceMode ?? "—"}
+                  <div className="flex min-w-0 items-start gap-3">
+                    {service.image ? (
+                      <Image
+                        src={service.image}
+                        alt={service.title}
+                        width={48}
+                        height={48}
+                        className="size-12 shrink-0 rounded-xl object-cover"
+                      />
+                    ) : (
+                      <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-[#4F46E5]">
+                        <Wrench className="size-5" aria-hidden="true" />
                       </span>
-                      <span>Added {formatDate(service.createdAt)}</span>
-                    </p>
+                    )}
+                    <div className="min-w-0">
+                      <h2 className="truncate font-semibold text-slate-900">
+                        {service.title}
+                      </h2>
+                      <p className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-500">
+                        <span>{service.category}</span>
+                        <span className="inline-flex items-center gap-1.5">
+                          {isStore ? (
+                            <Store className="size-4" aria-hidden="true" />
+                          ) : (
+                            <MapPin className="size-4" aria-hidden="true" />
+                          )}
+                          {service.serviceMode ?? "—"}
+                        </span>
+                        <span>Added {formatDate(service.createdAt)}</span>
+                      </p>
+                    </div>
                   </div>
                   <div className="flex flex-wrap items-center gap-2">
                     <StatusBadge status={service.approvalStatus ?? "pending"} />
-                    <StatusBadge
-                      status={
-                        service.isAvailable === false ? "cancelled" : "accepted"
+                    <span
+                      className={
+                        service.isAvailable === false
+                          ? "inline-flex rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600 ring-1 ring-slate-200"
+                          : "inline-flex rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700 ring-1 ring-emerald-200"
                       }
-                    />
+                    >
+                      {service.isAvailable === false ? "Hidden" : "Available"}
+                    </span>
                   </div>
                 </div>
 
@@ -124,32 +170,88 @@ export default function MyServicesPage() {
                       {formatCurrency(service.startingPrice)}
                     </span>
                   </p>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    onClick={() => void toggleAvailability(service)}
-                    disabled={busy}
-                    className="h-9 rounded-full"
-                  >
-                    {busy ? (
-                      <Loader2
-                        className="size-4 animate-spin"
-                        aria-hidden="true"
-                      />
-                    ) : service.isAvailable === false ? (
-                      <Eye className="size-4" aria-hidden="true" />
-                    ) : (
-                      <EyeOff className="size-4" aria-hidden="true" />
-                    )}
-                    {service.isAvailable === false
-                      ? "Make Available"
-                      : "Hide Service"}
-                  </Button>
+
+                  <div className="flex flex-wrap gap-2">
+                    <Button
+                      type="button"
+                      variant="outline"
+                      onClick={() => setEditing(service)}
+                      className="h-9 rounded-full"
+                    >
+                      <Pencil className="size-4" aria-hidden="true" />
+                      Edit
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      onClick={() => void toggleAvailability(service)}
+                      disabled={busy}
+                      className="h-9 rounded-full"
+                    >
+                      {busy ? (
+                        <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+                      ) : service.isAvailable === false ? (
+                        <Eye className="size-4" aria-hidden="true" />
+                      ) : (
+                        <EyeOff className="size-4" aria-hidden="true" />
+                      )}
+                      {service.isAvailable === false ? "Make Available" : "Hide Service"}
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      onClick={() => setServiceToDelete(service)}
+                      className="h-9 rounded-full text-red-600 hover:bg-red-50 hover:text-red-700"
+                    >
+                      <Trash2 className="size-4" aria-hidden="true" />
+                      Delete
+                    </Button>
+                  </div>
                 </div>
               </li>
             );
           })}
         </ul>
+      )}
+
+      {/* Edit modal: the same ServiceForm, pre-filled */}
+      {editing && (
+        <div className="fixed inset-0 z-50 overflow-y-auto">
+          <button
+            type="button"
+            aria-label="Close dialog"
+            onClick={() => setEditing(null)}
+            className="fixed inset-0 bg-slate-900/50 backdrop-blur-[1px]"
+          />
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Edit service"
+            className="relative mx-auto my-6 w-[calc(100%-2rem)] max-w-3xl"
+          >
+            <ServiceForm
+              service={editing}
+              onSuccess={() => {
+                setEditing(null);
+                refetch();
+              }}
+              onCancel={() => setEditing(null)}
+            />
+          </div>
+        </div>
+      )}
+
+      {serviceToDelete && (
+        <ConfirmDialog
+          title="Delete this service?"
+          description={`"${serviceToDelete.title}" will be permanently removed. Existing bookings keep their copied service information.`}
+          confirmLabel="Delete Service"
+          cancelLabel="Keep Service"
+          loading={deleting}
+          destructive
+          onConfirm={() => void confirmDelete()}
+          onCancel={() => setServiceToDelete(null)}
+        />
       )}
     </div>
   );

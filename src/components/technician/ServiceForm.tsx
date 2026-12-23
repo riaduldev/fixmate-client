@@ -1,13 +1,17 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, type ChangeEvent, type FormEvent } from "react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { CircleAlert, Info, Loader2 } from "lucide-react";
+import { CircleAlert, ImageUp, Info, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 
+import { authClient } from "@/lib/auth-client";
+import { ApiError, authFetch } from "@/lib/auth-fetch";
+import { uploadImage } from "@/lib/image-upload";
 import { CATEGORIES } from "@/constants/categories";
 import { SERVICE_MODES } from "@/constants/service-filters";
-import { ApiError, authFetch } from "@/lib/auth-fetch";
+import type { Service } from "@/types/service";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -19,7 +23,7 @@ interface FormErrors {
   serviceArea?: string;
 }
 
-const IMAGE_URL_PATTERN = /^https?:\/\/\S+$/;
+const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 
 function validate(values: {
   title: string;
@@ -56,22 +60,73 @@ function validate(values: {
 }
 
 /**
- * "Add Service" form. Validates locally, then POSTs the service to the
- * backend where it is stored as "pending" until an admin approves it.
+ * Reusable service form used both to add a new service and to edit an
+ * existing one. The image is uploaded to ImgBB through the backend first,
+ * and only the returned URL is saved with the service.
  */
-export default function AddServiceForm() {
+export default function ServiceForm({
+  service,
+  onSuccess,
+  onCancel,
+}: {
+  /** Pass the service to edit it; leave it out to create a new one. */
+  service?: Service;
+  onSuccess?: () => void;
+  onCancel?: () => void;
+}) {
   const router = useRouter();
+  const isEdit = Boolean(service);
+  const { data: session } = authClient.useSession();
 
-  const [title, setTitle] = useState("");
-  const [category, setCategory] = useState(CATEGORIES[0]?.label ?? "");
-  const [description, setDescription] = useState("");
-  const [image, setImage] = useState("");
-  const [startingPrice, setStartingPrice] = useState("");
-  const [serviceMode, setServiceMode] = useState<string>(SERVICE_MODES[0]);
-  const [serviceArea, setServiceArea] = useState("");
+  const [title, setTitle] = useState(service?.title ?? "");
+  const [category, setCategory] = useState(
+    service?.category ?? CATEGORIES[0]?.label ?? ""
+  );
+  const [description, setDescription] = useState(service?.description ?? "");
+  const [image, setImage] = useState(service?.image ?? "");
+  const [startingPrice, setStartingPrice] = useState(
+    service?.startingPrice !== undefined ? String(service.startingPrice) : ""
+  );
+  const [serviceMode, setServiceMode] = useState<string>(
+    service?.serviceMode ?? SERVICE_MODES[0]
+  );
+  const [serviceArea, setServiceArea] = useState(service?.serviceArea ?? "");
+  const [estimatedDuration, setEstimatedDuration] = useState(
+    service?.estimatedDuration ?? ""
+  );
 
   const [errors, setErrors] = useState<FormErrors>({});
   const [loading, setLoading] = useState(false);
+  const [uploading, setUploading] = useState(false);
+
+  async function handleImageChange(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+      toast.error("Please choose an image file.");
+      return;
+    }
+    if (file.size > MAX_IMAGE_BYTES) {
+      toast.error("Image must be 5 MB or smaller.");
+      return;
+    }
+
+    setUploading(true);
+    try {
+      const url = await uploadImage(file);
+      setImage(url);
+      toast.success("Image uploaded.");
+    } catch (error) {
+      toast.error(
+        error instanceof ApiError
+          ? error.message
+          : "Could not upload the image. Please try again."
+      );
+    } finally {
+      setUploading(false);
+    }
+  }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -87,32 +142,35 @@ export default function AddServiceForm() {
       return;
     }
 
-    if (image.trim() && !IMAGE_URL_PATTERN.test(image.trim())) {
-      toast.error("The image URL must start with http:// or https://.");
-      return;
-    }
-
     setLoading(true);
     try {
-      await authFetch("/api/services", {
-        method: "POST",
-        body: JSON.stringify({
-          title: title.trim(),
-          category,
-          description: description.trim(),
-          image: image.trim(),
-          startingPrice: Number(startingPrice),
-          serviceMode,
-          serviceArea: serviceArea.trim(),
-        }),
+      const body = JSON.stringify({
+        title: title.trim(),
+        category,
+        description: description.trim(),
+        image: image.trim(),
+        startingPrice: Number(startingPrice),
+        serviceMode,
+        serviceArea: serviceArea.trim(),
+        estimatedDuration: estimatedDuration.trim(),
       });
-      toast.success("Service submitted for approval.");
-      router.push("/dashboard/technician/my-services");
+
+      if (service) {
+        await authFetch(`/api/services/${service.id}`, { method: "PATCH", body });
+        toast.success("Service updated. It needs admin approval again.");
+        onSuccess?.();
+      } else {
+        await authFetch("/api/services", { method: "POST", body });
+        toast.success(
+          "Your service has been submitted and is waiting for admin approval."
+        );
+        router.push("/dashboard/technician/my-services");
+      }
     } catch (error) {
       toast.error(
         error instanceof ApiError
           ? error.message
-          : "Could not submit the service. Please try again."
+          : "Could not save the service. Please try again."
       );
     } finally {
       setLoading(false);
@@ -121,6 +179,7 @@ export default function AddServiceForm() {
 
   const selectClassName =
     "h-10 w-full rounded-lg border border-input bg-transparent px-3 text-sm text-slate-800 outline-none transition-colors focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50";
+  const busy = loading || uploading;
 
   return (
     <form
@@ -129,6 +188,32 @@ export default function AddServiceForm() {
       className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8"
     >
       <div className="grid gap-5 sm:grid-cols-2">
+        {/* Identity of the signed-in technician (session values, read-only). */}
+        {!isEdit && session?.user && (
+          <>
+            <div className="space-y-1.5">
+              <Label htmlFor="service-technician-name">Technician name</Label>
+              <Input
+                id="service-technician-name"
+                value={session.user.name ?? ""}
+                readOnly
+                aria-readonly="true"
+                className="h-10 bg-slate-50 text-slate-500"
+              />
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="service-technician-email">Technician email</Label>
+              <Input
+                id="service-technician-email"
+                value={session.user.email}
+                readOnly
+                aria-readonly="true"
+                className="h-10 bg-slate-50 text-slate-500"
+              />
+            </div>
+          </>
+        )}
+
         {/* Title */}
         <div className="space-y-1.5 sm:col-span-2">
           <Label htmlFor="service-title">Service title</Label>
@@ -141,7 +226,7 @@ export default function AddServiceForm() {
               setErrors((prev) => ({ ...prev, title: undefined }));
             }}
             placeholder="e.g. iPhone screen replacement"
-            disabled={loading}
+            disabled={busy}
             aria-invalid={Boolean(errors.title)}
             className="h-10"
           />
@@ -155,7 +240,7 @@ export default function AddServiceForm() {
             id="service-category"
             value={category}
             onChange={(event) => setCategory(event.target.value)}
-            disabled={loading}
+            disabled={busy}
             className={selectClassName}
           >
             {CATEGORIES.map((item) => (
@@ -172,7 +257,7 @@ export default function AddServiceForm() {
             id="service-mode"
             value={serviceMode}
             onChange={(event) => setServiceMode(event.target.value)}
-            disabled={loading}
+            disabled={busy}
             className={selectClassName}
           >
             {SERVICE_MODES.map((mode) => (
@@ -198,7 +283,7 @@ export default function AddServiceForm() {
               setErrors((prev) => ({ ...prev, startingPrice: undefined }));
             }}
             placeholder="e.g. 4500"
-            disabled={loading}
+            disabled={busy}
             aria-invalid={Boolean(errors.startingPrice)}
             className="h-10"
           />
@@ -216,25 +301,60 @@ export default function AddServiceForm() {
               setErrors((prev) => ({ ...prev, serviceArea: undefined }));
             }}
             placeholder="e.g. Mirpur, Dhaka"
-            disabled={loading}
+            disabled={busy}
             aria-invalid={Boolean(errors.serviceArea)}
             className="h-10"
           />
           <FieldError id="service-area-error" message={errors.serviceArea} />
         </div>
 
-        {/* Image */}
-        <div className="space-y-1.5 sm:col-span-2">
-          <Label htmlFor="service-image">Image URL (optional)</Label>
+        {/* Duration */}
+        <div className="space-y-1.5">
+          <Label htmlFor="service-duration">Estimated duration (optional)</Label>
           <Input
-            id="service-image"
-            type="url"
-            value={image}
-            onChange={(event) => setImage(event.target.value)}
-            placeholder="https://…"
-            disabled={loading}
+            id="service-duration"
+            type="text"
+            value={estimatedDuration}
+            onChange={(event) => setEstimatedDuration(event.target.value)}
+            placeholder="e.g. 1-2 hours"
+            disabled={busy}
             className="h-10"
           />
+        </div>
+
+        {/* Image upload + preview */}
+        <div className="space-y-1.5 sm:col-span-2">
+          <Label htmlFor="service-image">Service image (optional)</Label>
+          <label
+            htmlFor="service-image"
+            className="flex h-10 cursor-pointer items-center gap-2 rounded-lg border border-dashed border-slate-300 bg-slate-50 px-3 text-sm text-slate-500 transition-colors hover:border-indigo-300 hover:text-[#4F46E5]"
+          >
+            {uploading ? (
+              <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+            ) : (
+              <ImageUp className="size-4" aria-hidden="true" />
+            )}
+            {uploading ? "Uploading…" : "Choose an image (max 5 MB)"}
+          </label>
+          <input
+            id="service-image"
+            type="file"
+            accept="image/*"
+            onChange={handleImageChange}
+            disabled={busy}
+            className="sr-only"
+          />
+          {image && (
+            <div className="relative mt-2 aspect-video w-full max-w-sm overflow-hidden rounded-xl border border-slate-200 bg-slate-100">
+              <Image
+                src={image}
+                alt="Service image preview"
+                fill
+                sizes="384px"
+                className="object-cover"
+              />
+            </div>
+          )}
         </div>
 
         {/* Description */}
@@ -249,7 +369,7 @@ export default function AddServiceForm() {
             }}
             placeholder="What does this service include? What devices do you repair?"
             rows={5}
-            disabled={loading}
+            disabled={busy}
             aria-invalid={Boolean(errors.description)}
             className="flex w-full rounded-lg border border-input bg-transparent px-3 py-2 text-sm transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50"
           />
@@ -259,24 +379,40 @@ export default function AddServiceForm() {
 
       <p className="mt-5 flex items-start gap-1.5 text-xs text-slate-400">
         <Info className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
-        New services are reviewed by an admin before they appear in the public
-        services list.
+        {isEdit
+          ? "Saving changes sends the service back to review, so an admin approves it again."
+          : "New services are reviewed by an admin before they appear in the public services list."}
       </p>
 
-      <Button
-        type="submit"
-        disabled={loading}
-        className="mt-5 h-11 w-full rounded-full bg-[#4F46E5] text-white hover:bg-[#4338CA] sm:w-auto sm:px-8"
-      >
-        {loading ? (
-          <>
-            <Loader2 className="size-4 animate-spin" aria-hidden="true" />
-            Submitting…
-          </>
-        ) : (
-          "Submit Service"
+      <div className="mt-5 flex flex-wrap gap-2">
+        <Button
+          type="submit"
+          disabled={busy}
+          className="h-11 rounded-full bg-[#4F46E5] px-8 text-white hover:bg-[#4338CA]"
+        >
+          {loading ? (
+            <>
+              <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+              Saving…
+            </>
+          ) : isEdit ? (
+            "Save Changes"
+          ) : (
+            "Submit Service"
+          )}
+        </Button>
+        {onCancel && (
+          <Button
+            type="button"
+            variant="outline"
+            onClick={onCancel}
+            disabled={busy}
+            className="h-11 rounded-full px-6 text-slate-600"
+          >
+            Cancel
+          </Button>
         )}
-      </Button>
+      </div>
     </form>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { CalendarCheck, Layers, Receipt, Users } from "lucide-react";
+import { Layers, Receipt, Users, Wrench } from "lucide-react";
 
 import { useApi } from "@/hooks/use-api";
 import { formatCurrency } from "@/lib/format";
@@ -26,16 +26,15 @@ export default function AdminOverview() {
       <section aria-label="Overview statistics" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label="Total users" value={String(stats?.users ?? 0)} icon={Users} />
         <StatCard
-          label="Total services"
-          value={String(stats?.services.total ?? 0)}
-          hint={`${stats?.services.pending ?? 0} pending approval`}
-          icon={Layers}
+          label="Total technicians"
+          value={String(stats?.technicians ?? 0)}
+          icon={Wrench}
         />
         <StatCard
-          label="Total bookings"
-          value={String(stats?.bookings.total ?? 0)}
-          hint={`${stats?.bookings.pending ?? 0} pending`}
-          icon={CalendarCheck}
+          label="Pending services"
+          value={String(stats?.services.pending ?? 0)}
+          hint="Waiting for approval"
+          icon={Layers}
         />
         <StatCard
           label="Revenue"
@@ -75,16 +74,24 @@ export default function AdminOverview() {
             </h2>
             <dl className="mt-2 grid grid-cols-2 gap-2 text-slate-600">
               <div className="flex justify-between rounded-lg bg-slate-50 px-3 py-1.5">
-                <dt>Pending</dt>
-                <dd className="font-semibold text-slate-800">{stats.bookings.pending}</dd>
+                <dt>Requested</dt>
+                <dd className="font-semibold text-slate-800">{stats.bookings.requested}</dd>
               </div>
               <div className="flex justify-between rounded-lg bg-slate-50 px-3 py-1.5">
                 <dt>Accepted</dt>
                 <dd className="font-semibold text-slate-800">{stats.bookings.accepted}</dd>
               </div>
               <div className="flex justify-between rounded-lg bg-slate-50 px-3 py-1.5">
+                <dt>In progress</dt>
+                <dd className="font-semibold text-slate-800">{stats.bookings.inProgress}</dd>
+              </div>
+              <div className="flex justify-between rounded-lg bg-slate-50 px-3 py-1.5">
                 <dt>Completed</dt>
                 <dd className="font-semibold text-slate-800">{stats.bookings.completed}</dd>
+              </div>
+              <div className="flex justify-between rounded-lg bg-slate-50 px-3 py-1.5">
+                <dt>Rejected</dt>
+                <dd className="font-semibold text-slate-800">{stats.bookings.rejected}</dd>
               </div>
               <div className="flex justify-between rounded-lg bg-slate-50 px-3 py-1.5">
                 <dt>Cancelled</dt>

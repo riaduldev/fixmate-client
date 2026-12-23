@@ -18,8 +18,8 @@ export default function CustomerPaymentsPage() {
   return (
     <div className="mx-auto w-full max-w-6xl space-y-6">
       <PageHeader
-        title="My Payments"
-        description="Payment history for your completed repairs."
+        title="Payment History"
+        description="Payments you made for completed repairs."
       />
 
       {loading ? (
@@ -43,11 +43,12 @@ export default function CustomerPaymentsPage() {
       ) : (
         <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[560px] text-left text-sm">
+            <table className="w-full min-w-[680px] text-left text-sm">
               <thead className="bg-slate-50 text-xs tracking-wide text-slate-500 uppercase">
                 <tr>
-                  <th scope="col" className="px-5 py-3 font-semibold">Payment</th>
-                  <th scope="col" className="px-5 py-3 font-semibold">Provider</th>
+                  <th scope="col" className="px-5 py-3 font-semibold">Service</th>
+                  <th scope="col" className="px-5 py-3 font-semibold">Technician</th>
+                  <th scope="col" className="px-5 py-3 font-semibold">Transaction</th>
                   <th scope="col" className="px-5 py-3 font-semibold">Date</th>
                   <th scope="col" className="px-5 py-3 text-right font-semibold">Amount</th>
                   <th scope="col" className="px-5 py-3 text-right font-semibold">Status</th>
@@ -56,11 +57,18 @@ export default function CustomerPaymentsPage() {
               <tbody className="divide-y divide-slate-100">
                 {data.map((payment) => (
                   <tr key={payment.id}>
-                    <td className="px-5 py-3.5 font-mono text-xs text-slate-500">
-                      {payment.id.slice(-8)}
+                    <td className="px-5 py-3.5 font-medium text-slate-800">
+                      {payment.serviceTitle ?? "—"}
                     </td>
-                    <td className="px-5 py-3.5 text-slate-600">{payment.provider ?? "—"}</td>
-                    <td className="px-5 py-3.5 text-slate-600">{formatDate(payment.createdAt)}</td>
+                    <td className="px-5 py-3.5 text-slate-600">
+                      {payment.technicianName ?? "—"}
+                    </td>
+                    <td className="px-5 py-3.5 font-mono text-xs text-slate-500">
+                      {payment.transactionId ?? payment.id.slice(-8)}
+                    </td>
+                    <td className="px-5 py-3.5 text-slate-600">
+                      {formatDate(payment.createdAt)}
+                    </td>
                     <td className="px-5 py-3.5 text-right font-medium text-slate-800">
                       {formatCurrency(payment.amount, "—")}
                     </td>

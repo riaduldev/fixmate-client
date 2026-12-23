@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { Check, Eye, EyeOff, Layers, Loader2, X } from "lucide-react";
 import { toast } from "sonner";
 
@@ -29,9 +30,13 @@ export default function AdminServicesPage() {
   const [filter, setFilter] = useState<ApprovalFilter>("all");
   const [busyId, setBusyId] = useState<string | null>(null);
 
-  const services = (data ?? []).filter(
-    (service) => filter === "all" || service.approvalStatus === filter
-  );
+  const services = (data ?? [])
+    .filter((service) => filter === "all" || service.approvalStatus === filter)
+    // Pending services need attention, so they come first.
+    .sort((a, b) => {
+      const weight = (status?: string) => (status === "pending" ? 0 : 1);
+      return weight(a.approvalStatus) - weight(b.approvalStatus);
+    });
 
   async function update(id: string, body: { approvalStatus?: string; isAvailable?: boolean }, successMessage: string) {
     setBusyId(id);
@@ -56,7 +61,7 @@ export default function AdminServicesPage() {
   return (
     <div className="mx-auto w-full max-w-6xl space-y-6">
       <PageHeader
-        title="Manage Services"
+        title="Service Approval"
         description="Approve, reject or hide services submitted by technicians."
       />
 
@@ -102,18 +107,39 @@ export default function AdminServicesPage() {
                 className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div className="min-w-0">
-                    <h2 className="truncate font-semibold text-slate-900">{service.title}</h2>
-                    <p className="mt-1 text-sm text-slate-500">
-                      {service.category} · {service.technicianName ?? "Unknown technician"} ·{" "}
-                      {formatCurrency(service.startingPrice)}
-                    </p>
+                  <div className="flex min-w-0 items-start gap-3">
+                    {service.image ? (
+                      <Image
+                        src={service.image}
+                        alt={service.title}
+                        width={48}
+                        height={48}
+                        className="size-12 shrink-0 rounded-xl object-cover"
+                      />
+                    ) : (
+                      <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-[#4F46E5]">
+                        <Layers className="size-5" aria-hidden="true" />
+                      </span>
+                    )}
+                    <div className="min-w-0">
+                      <h2 className="truncate font-semibold text-slate-900">{service.title}</h2>
+                      <p className="mt-1 text-sm text-slate-500">
+                        {service.category} · {service.technicianName ?? "Unknown technician"} ·{" "}
+                        {formatCurrency(service.startingPrice)}
+                      </p>
+                    </div>
                   </div>
                   <div className="flex flex-wrap items-center gap-2">
                     <StatusBadge status={service.approvalStatus ?? "pending"} />
-                    <StatusBadge
-                      status={service.isAvailable === false ? "cancelled" : "accepted"}
-                    />
+                    <span
+                      className={
+                        service.isAvailable === false
+                          ? "inline-flex rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600 ring-1 ring-slate-200"
+                          : "inline-flex rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700 ring-1 ring-emerald-200"
+                      }
+                    >
+                      {service.isAvailable === false ? "Hidden" : "Available"}
+                    </span>
                   </div>
                 </div>
 

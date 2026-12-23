@@ -4,6 +4,7 @@ import Link from "next/link";
 import { CalendarCheck, CheckCircle2, Clock, Wallet } from "lucide-react";
 
 import { useApi } from "@/hooks/use-api";
+import { ACTIVE_BOOKING_STATUSES } from "@/lib/booking-status";
 import { formatCurrency, formatDate } from "@/lib/format";
 import type { Booking } from "@/types/booking";
 import type { Payment } from "@/types/admin";
@@ -39,8 +40,8 @@ export default function CustomerOverview() {
   }
 
   const bookingList = bookings.data ?? [];
-  const active = bookingList.filter(
-    (booking) => booking.status === "pending" || booking.status === "accepted"
+  const active = bookingList.filter((booking) =>
+    ACTIVE_BOOKING_STATUSES.includes(booking.status)
   ).length;
   const completed = bookingList.filter(
     (booking) => booking.status === "completed"
@@ -55,7 +56,7 @@ export default function CustomerOverview() {
     <div className="space-y-8">
       <section aria-label="Overview statistics" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label="Total bookings" value={String(bookingList.length)} icon={CalendarCheck} />
-        <StatCard label="Active" value={String(active)} hint="Pending or accepted" icon={Clock} />
+        <StatCard label="Active" value={String(active)} hint="Requested, accepted or in progress" icon={Clock} />
         <StatCard label="Completed repairs" value={String(completed)} icon={CheckCircle2} />
         <StatCard label="Total paid" value={formatCurrency(paid, "$0")} icon={Wallet} />
       </section>

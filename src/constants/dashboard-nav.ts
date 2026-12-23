@@ -26,26 +26,26 @@ export const DASHBOARD_NAV: Record<UserRole, DashboardNavItem[]> = {
   customer: [
     { label: "Overview", href: "/dashboard/customer", icon: LayoutDashboard },
     { label: "My Bookings", href: "/dashboard/customer/bookings", icon: CalendarCheck },
-    { label: "My Payments", href: "/dashboard/customer/payments", icon: CreditCard },
+    { label: "Payment History", href: "/dashboard/customer/payments", icon: CreditCard },
   ],
   technician: [
     { label: "Overview", href: "/dashboard/technician", icon: LayoutDashboard },
-    { label: "Add Service", href: "/dashboard/technician/add-service", icon: PlusCircle },
+    { label: "Add a Service", href: "/dashboard/technician/add-service", icon: PlusCircle },
     { label: "My Services", href: "/dashboard/technician/my-services", icon: Wrench },
-    { label: "Booking Requests", href: "/dashboard/technician/requests", icon: Inbox },
+    { label: "Manage Requests", href: "/dashboard/technician/requests", icon: Inbox },
   ],
   admin: [
     { label: "Overview", href: "/dashboard/admin", icon: LayoutDashboard },
     { label: "Manage Users", href: "/dashboard/admin/users", icon: Users },
-    { label: "Manage Services", href: "/dashboard/admin/services", icon: Layers },
-    { label: "Manage Bookings", href: "/dashboard/admin/bookings", icon: ClipboardList },
+    { label: "Service Approval", href: "/dashboard/admin/services", icon: Layers },
+    { label: "All Bookings", href: "/dashboard/admin/bookings", icon: ClipboardList },
     { label: "Transactions", href: "/dashboard/admin/transactions", icon: Receipt },
   ],
 };
 
 /** Profile link is available to every signed-in role. */
 export const PROFILE_NAV_ITEM: DashboardNavItem = {
-  label: "Profile",
+  label: "Update Profile",
   href: "/dashboard/profile",
   icon: UserRound,
 };

@@ -1,5 +1,5 @@
 import PageHeader from "@/components/dashboard/PageHeader";
-import AddServiceForm from "@/components/technician/AddServiceForm";
+import ServiceForm from "@/components/technician/ServiceForm";
 
 export default function AddServicePage() {
   return (
@@ -8,7 +8,7 @@ export default function AddServicePage() {
         title="Add a Service"
         description="List a repair you can do. Approved services appear on the public services page."
       />
-      <AddServiceForm />
+      <ServiceForm />
     </div>
   );
 }

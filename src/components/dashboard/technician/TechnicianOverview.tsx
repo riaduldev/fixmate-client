@@ -38,7 +38,7 @@ export default function TechnicianOverview() {
   const serviceList = services.data ?? [];
   const requestList = requests.data ?? [];
   const approved = serviceList.filter((s) => s.approvalStatus === "approved").length;
-  const pendingRequests = requestList.filter((r) => r.status === "pending").length;
+  const pendingRequests = requestList.filter((r) => r.status === "requested").length;
   const completed = requestList.filter((r) => r.status === "completed").length;
   const recent = requestList.slice(0, 3);
 
