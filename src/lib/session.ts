@@ -1,7 +1,6 @@
 // Server-only session helpers used by layouts and Server Components.
 // Never import this file from a Client Component (it reads request headers
 // and imports the Better Auth server instance).
-import { cache } from "react";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 
@@ -12,16 +11,16 @@ import { normalizeRole, ROLE_DASHBOARD, type UserRole } from "@/lib/roles";
  * The signed-in user for the current request, or null.
  * Uses the existing Better Auth instance from src/lib/auth.ts.
  *
- * Wrapped in React's cache(): the dashboard layout, the role layout and
- * the page can all call it, but the session is only looked up once per
- * request.
+ * Fetches the session on every call to ensure the latest user state is always
+ * available. This avoids issues with React's cache() hook and session
+ * expiration that could cause dashboard data to disappear after initial render.
  */
-export const getSessionUser = cache(async () => {
+export const getSessionUser = async () => {
   const session = await auth.api.getSession({
     headers: await headers(),
   });
   return session?.user ?? null;
-});
+};
 
 /** Like getSessionUser(), but sends logged-out visitors to /sign-in. */
 export async function requireUser() {
