@@ -10,7 +10,7 @@ interface StatsCardProps {
    */
   value: string;
   hint?: string;
-  icon: LucideIcon;
+  icon?: LucideIcon;
   className?: string;
 }
 
@@ -34,9 +34,11 @@ export default function StatsCard({
     >
       <div className="flex items-start justify-between gap-3">
         <p className="text-sm font-medium text-muted-foreground">{label}</p>
-        <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-accent text-primary">
-          <Icon className="size-4.5" aria-hidden="true" />
-        </span>
+        {Icon && (
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-accent text-primary">
+            <Icon className="size-4.5" aria-hidden="true" />
+          </span>
+        )}
       </div>
       <p className="mt-2 truncate font-heading text-2xl font-bold tracking-tight text-foreground">
         {value}

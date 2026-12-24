@@ -11,6 +11,7 @@ import {
 import { requireUser } from "@/lib/session";
 import PageHeader from "@/components/dashboard/PageHeader";
 import AdminOverview from "@/components/dashboard/admin/AdminOverview";
+import AdminAnalytics from "@/components/dashboard/analytics/AdminAnalytics";
 
 /** Shortcut cards under the stats. */
 const QUICK_ACTIONS: { href: string; label: string; icon: LucideIcon }[] = [
@@ -40,7 +41,7 @@ export default async function AdminDashboardPage() {
         }
       />
 
-      <AdminOverview />
+      <AdminOverview /><AdminAnalytics />
 
       <section aria-labelledby="management-heading">
         <h2 id="management-heading" className="text-sm font-semibold tracking-wide text-slate-500 uppercase">

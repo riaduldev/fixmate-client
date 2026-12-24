@@ -1,8 +1,16 @@
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 import { requireRole } from "@/lib/session";
 
-/** Only technicians may open /dashboard/technician/** pages. */
-export default async function TechnicianLayout({ children }: { children: ReactNode }) {
+async function TechnicianGuard({ children }: { children: ReactNode }) {
   await requireRole("technician");
   return <>{children}</>;
+}
+
+/** Only technicians may open /dashboard/technician/** pages. */
+export default function TechnicianLayout({ children }: { children: ReactNode }) {
+  return (
+    <Suspense fallback={null}>
+      <TechnicianGuard>{children}</TechnicianGuard>
+    </Suspense>
+  );
 }

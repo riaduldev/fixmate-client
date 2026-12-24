@@ -1,9 +1,11 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { Inbox, PlusCircle, Wrench, type LucideIcon } from "lucide-react";
 
 import { requireUser } from "@/lib/session";
 import PageHeader from "@/components/dashboard/PageHeader";
 import TechnicianOverview from "@/components/dashboard/technician/TechnicianOverview";
+import TechnicianAnalytics from "@/components/dashboard/analytics/TechnicianAnalytics";
 
 /** Shortcut cards under the overview. */
 const QUICK_ACTIONS: {
@@ -32,26 +34,46 @@ const QUICK_ACTIONS: {
   },
 ];
 
-export default async function TechnicianDashboardPage() {
+function AddServiceAction() {
+  return (
+    <Link
+      href="/dashboard/technician/add-service"
+      className="inline-flex h-10 items-center rounded-full bg-primary px-5 text-sm font-medium text-white transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
+    >
+      Add a Service
+    </Link>
+  );
+}
+
+async function TechnicianWelcomeHeader() {
   const user = await requireUser();
   const firstName = user.name?.trim().split(/\s+/)[0] || "there";
 
   return (
-    <div className="w-full space-y-8">
-      <PageHeader
-        title={`Welcome back, ${firstName}`}
-        description="Here is an overview of your repair work."
-        action={
-          <Link
-            href="/dashboard/technician/add-service"
-            className="inline-flex h-10 items-center rounded-full bg-primary px-5 text-sm font-medium text-white transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
-          >
-            Add a Service
-          </Link>
-        }
-      />
+    <PageHeader
+      title={`Welcome back, ${firstName}`}
+      description="Here is an overview of your repair work."
+      action={<AddServiceAction />}
+    />
+  );
+}
 
-      <TechnicianOverview />
+export default function TechnicianDashboardPage() {
+  return (
+    <div className="w-full space-y-8">
+      <Suspense
+        fallback={
+          <PageHeader
+            title="Welcome back"
+            description="Here is an overview of your repair work."
+            action={<AddServiceAction />}
+          />
+        }
+      >
+        <TechnicianWelcomeHeader />
+      </Suspense>
+
+      <TechnicianOverview /><TechnicianAnalytics />
 
       <section aria-labelledby="quick-actions-heading">
         <h2 id="quick-actions-heading" className="text-sm font-semibold tracking-wide text-slate-500 uppercase">

@@ -4,6 +4,7 @@ import { Search, UserRound, type LucideIcon } from "lucide-react";
 import { requireUser } from "@/lib/session";
 import PageHeader from "@/components/dashboard/PageHeader";
 import CustomerOverview from "@/components/dashboard/customer/CustomerOverview";
+import CustomerAnalytics from "@/components/dashboard/analytics/CustomerAnalytics";
 
 /** Shortcut cards under the overview. */
 const QUICK_ACTIONS: {
@@ -45,7 +46,7 @@ export default async function CustomerDashboardPage() {
         }
       />
 
-      <CustomerOverview />
+      <CustomerOverview /><CustomerAnalytics />
 
       <section aria-labelledby="quick-actions-heading">
         <h2 id="quick-actions-heading" className="text-sm font-semibold tracking-wide text-slate-500 uppercase">
