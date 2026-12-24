@@ -125,13 +125,13 @@ function PaymentResult({ state }: { state: ConfirmState }) {
     },
     confirmed: {
       icon: <CheckCircle2 className="size-8" aria-hidden="true" />,
-      iconClass: "bg-emerald-50 text-emerald-600",
+      iconClass: "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-300",
       title: "Payment successful",
       text: "Your payment is confirmed and your booking is marked as paid. Thank you!",
     },
     pending: {
       icon: <Clock className="size-8" aria-hidden="true" />,
-      iconClass: "bg-amber-50 text-amber-600",
+      iconClass: "bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-300",
       title: "Payment not confirmed yet",
       text:
         message ??
@@ -139,7 +139,7 @@ function PaymentResult({ state }: { state: ConfirmState }) {
     },
     error: {
       icon: <CircleAlert className="size-8" aria-hidden="true" />,
-      iconClass: "bg-red-50 text-red-600",
+      iconClass: "bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-300",
       title: "We could not verify the payment",
       text: message ?? "Please check your bookings page for the latest status.",
     },
@@ -147,26 +147,26 @@ function PaymentResult({ state }: { state: ConfirmState }) {
 
   return (
     <main className="flex min-h-[70vh] items-center justify-center px-4 py-16">
-      <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-lg shadow-slate-900/5">
+      <div className="w-full max-w-md rounded-2xl border border-border bg-card p-8 text-center shadow-lg shadow-slate-900/5">
         <span
           className={`mx-auto flex size-16 items-center justify-center rounded-full ${content.iconClass}`}
         >
           {content.icon}
         </span>
-        <h1 className="mt-5 text-2xl font-bold tracking-tight text-slate-900">
+        <h1 className="mt-5 text-2xl font-bold tracking-tight text-foreground">
           {content.title}
         </h1>
-        <p className="mt-2 text-sm leading-relaxed text-slate-500">{content.text}</p>
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{content.text}</p>
 
         {status === "confirmed" && payment && (
-          <dl className="mt-6 space-y-3 rounded-xl border border-slate-100 bg-slate-50 p-4 text-left text-sm">
+          <dl className="mt-6 space-y-3 rounded-xl border border-border bg-muted p-4 text-left text-sm">
             <div className="flex items-center justify-between gap-4">
-              <dt className="text-slate-500">Amount</dt>
-              <dd className="font-semibold text-slate-900">{formatAmount(payment)}</dd>
+              <dt className="text-muted-foreground">Amount</dt>
+              <dd className="font-semibold text-foreground">{formatAmount(payment)}</dd>
             </div>
             <div className="flex items-center justify-between gap-4">
-              <dt className="text-slate-500">Transaction ID</dt>
-              <dd className="min-w-0 truncate font-mono text-xs text-slate-700" title={payment.transactionId}>
+              <dt className="text-muted-foreground">Transaction ID</dt>
+              <dd className="min-w-0 truncate font-mono text-xs text-muted-foreground" title={payment.transactionId}>
                 {payment.transactionId}
               </dd>
             </div>
@@ -176,14 +176,14 @@ function PaymentResult({ state }: { state: ConfirmState }) {
         <div className="mt-7 flex flex-col gap-2">
           <Link
             href="/dashboard/customer/bookings"
-            className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-medium text-white transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
+            className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
           >
             My Bookings
             <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
           <Link
             href="/"
-            className="inline-flex h-11 items-center justify-center rounded-full border border-slate-200 px-6 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-950 focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
+            className="inline-flex h-11 items-center justify-center rounded-full border border-border px-6 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
           >
             Back to Home
           </Link>

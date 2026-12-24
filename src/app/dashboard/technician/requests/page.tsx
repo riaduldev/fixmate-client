@@ -103,8 +103,8 @@ export default function TechnicianRequestsPage() {
             className={cn(
               "rounded-full border px-4 py-1.5 text-sm font-medium transition-colors",
               filter === option.value
-                ? "border-primary bg-primary text-white"
-                : "border-slate-200 bg-white text-slate-600 hover:border-primary/20 hover:text-primary"
+                ? "border-primary bg-primary text-primary-foreground"
+                : "border-border bg-card text-muted-foreground hover:border-primary/20 hover:text-primary"
             )}
           >
             {option.label}
@@ -124,7 +124,7 @@ export default function TechnicianRequestsPage() {
           action={
             <Link
               href="/dashboard/technician/my-services"
-              className="inline-flex h-10 items-center rounded-full border border-slate-200 bg-white px-5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-950 focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
+              className="inline-flex h-10 items-center rounded-full border border-border bg-card px-5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
             >
               View My Services
             </Link>
@@ -144,14 +144,14 @@ export default function TechnicianRequestsPage() {
             return (
               <li
                 key={booking.id}
-                className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+                className="rounded-2xl border border-border bg-card p-5 shadow-sm"
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <h2 className="truncate font-semibold text-slate-900">
+                    <h2 className="truncate font-semibold text-foreground">
                       {booking.serviceTitle}
                     </h2>
-                    <p className="mt-1 text-sm text-slate-500">
+                    <p className="mt-1 text-sm text-muted-foreground">
                       Requested by {booking.customerName} on{" "}
                       {formatDate(booking.createdAt)}
                     </p>
@@ -162,31 +162,31 @@ export default function TechnicianRequestsPage() {
                   </div>
                 </div>
 
-                <div className="mt-3 grid gap-2 rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-600 sm:grid-cols-2">
+                <div className="mt-3 grid gap-2 rounded-xl bg-muted px-4 py-3 text-sm text-muted-foreground sm:grid-cols-2">
                   <p className="flex items-center gap-1.5">
-                    <Phone className="size-4 shrink-0 text-slate-400" aria-hidden="true" />
+                    <Phone className="size-4 shrink-0 text-muted-foreground/70" aria-hidden="true" />
                     {booking.phone}
                   </p>
                   <p className="flex items-center gap-1.5">
-                    <Mail className="size-4 shrink-0 text-slate-400" aria-hidden="true" />
+                    <Mail className="size-4 shrink-0 text-muted-foreground/70" aria-hidden="true" />
                     <span className="truncate">{booking.customerEmail}</span>
                   </p>
                   <p className="flex items-start gap-1.5 sm:col-span-2">
-                    <MapPin className="mt-0.5 size-4 shrink-0 text-slate-400" aria-hidden="true" />
+                    <MapPin className="mt-0.5 size-4 shrink-0 text-muted-foreground/70" aria-hidden="true" />
                     {booking.address}
                   </p>
                   <p className="flex items-center gap-1.5 sm:col-span-2">
-                    <CalendarCheck className="size-4 shrink-0 text-slate-400" aria-hidden="true" />
+                    <CalendarCheck className="size-4 shrink-0 text-muted-foreground/70" aria-hidden="true" />
                     Preferred date: {formatDate(booking.preferredDate)}
                   </p>
                 </div>
 
-                <p className="mt-3 text-sm text-slate-600">{booking.issueDescription}</p>
+                <p className="mt-3 text-sm text-muted-foreground">{booking.issueDescription}</p>
 
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-                  <p className="text-sm text-slate-500">
+                  <p className="text-sm text-muted-foreground">
                     Base price:{" "}
-                    <span className="font-semibold text-slate-800">
+                    <span className="font-semibold text-foreground">
                       {formatCurrency(booking.startingPrice)}
                     </span>
                   </p>
@@ -212,7 +212,7 @@ export default function TechnicianRequestsPage() {
                           variant="outline"
                           onClick={() => setRejecting(booking)}
                           disabled={busy}
-                          className="h-9 rounded-full text-red-600 hover:bg-red-50 hover:text-red-700"
+                          className="h-9 rounded-full text-red-600 dark:text-red-300 hover:bg-red-50 dark:hover:bg-red-950/40 hover:text-red-700 dark:hover:text-red-300"
                         >
                           Reject
                         </Button>
@@ -220,7 +220,7 @@ export default function TechnicianRequestsPage() {
                           type="button"
                           onClick={() => void updateStatus(booking.id, "accepted")}
                           disabled={busy}
-                          className="h-9 rounded-full bg-primary text-white hover:bg-primary/90"
+                          className="h-9 rounded-full bg-primary text-primary-foreground hover:bg-primary/90"
                         >
                           {busy && <Loader2 className="size-4 animate-spin" aria-hidden="true" />}
                           Accept Request
@@ -255,8 +255,8 @@ export default function TechnicianRequestsPage() {
                       <span
                         className={
                           booking.paymentStatus === "paid"
-                            ? "inline-flex items-center rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-medium text-emerald-700 ring-1 ring-emerald-200"
-                            : "inline-flex items-center rounded-full bg-amber-50 px-3 py-1.5 text-xs font-medium text-amber-700 ring-1 ring-amber-200"
+                            ? "inline-flex items-center rounded-full bg-emerald-50 dark:bg-emerald-950/40 px-3 py-1.5 text-xs font-medium text-emerald-700 dark:text-emerald-300 ring-1 ring-emerald-200 dark:ring-emerald-800"
+                            : "inline-flex items-center rounded-full bg-amber-50 dark:bg-amber-950/40 px-3 py-1.5 text-xs font-medium text-amber-700 dark:text-amber-300 ring-1 ring-amber-200 dark:ring-amber-800"
                         }
                       >
                         {booking.paymentStatus === "paid"

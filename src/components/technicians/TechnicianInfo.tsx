@@ -23,11 +23,11 @@ function InfoBlock({
 }) {
   return (
     <div>
-      <h3 className="flex items-center gap-1.5 text-xs font-semibold tracking-wide text-slate-400 uppercase">
+      <h3 className="flex items-center gap-1.5 text-xs font-semibold tracking-wide text-muted-foreground/70 uppercase">
         <Icon className="size-3.5 shrink-0" aria-hidden="true" />
         {title}
       </h3>
-      <div className="mt-2 text-sm text-slate-600">{children}</div>
+      <div className="mt-2 text-sm text-muted-foreground">{children}</div>
     </div>
   );
 }

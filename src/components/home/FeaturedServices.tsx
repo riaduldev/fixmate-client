@@ -25,13 +25,13 @@ export default async function FeaturedServices() {
     return (
       <div
         role="alert"
-        className="mx-auto flex max-w-xl flex-col items-center rounded-2xl border border-red-200 bg-red-50 px-6 py-10 text-center"
+        className="mx-auto flex max-w-xl flex-col items-center rounded-2xl border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950/40 px-6 py-10 text-center"
       >
-        <CircleAlert className="size-10 text-red-500" aria-hidden="true" />
-        <h3 className="mt-3 font-semibold text-red-700">
+        <CircleAlert className="size-10 text-red-500 dark:text-red-400" aria-hidden="true" />
+        <h3 className="mt-3 font-semibold text-red-700 dark:text-red-300">
           Could not load services
         </h3>
-        <p className="mt-1 text-sm text-red-600">
+        <p className="mt-1 text-sm text-red-600 dark:text-red-300">
           Please check your connection and try again in a moment.
         </p>
       </div>
@@ -47,7 +47,7 @@ export default async function FeaturedServices() {
         action={
           <Link
             href="/services"
-            className="inline-flex h-10 items-center rounded-full border border-slate-200 bg-white px-5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-950 focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
+            className="inline-flex h-10 items-center rounded-full border border-border bg-card px-5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
           >
             Browse Services
           </Link>
@@ -67,7 +67,7 @@ export default async function FeaturedServices() {
       <div className="mt-10 text-center">
         <Link
           href="/services"
-          className="inline-flex h-11 items-center rounded-full border border-slate-300 bg-white px-6 text-sm font-medium text-slate-700 transition-colors hover:border-primary hover:text-primary focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
+          className="inline-flex h-11 items-center rounded-full border border-border bg-card px-6 text-sm font-medium text-muted-foreground transition-colors hover:border-primary hover:text-primary focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
         >
           View All Services
         </Link>

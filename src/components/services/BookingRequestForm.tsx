@@ -104,11 +104,11 @@ export default function BookingRequestForm({
   // While the session loads, keep the space stable with a small skeleton.
   if (isPending) {
     return (
-      <div className="rounded-2xl border border-slate-200 bg-white p-6" aria-hidden="true">
-        <div className="h-6 w-40 animate-pulse rounded bg-slate-100" />
-        <div className="mt-4 h-10 animate-pulse rounded-lg bg-slate-100" />
-        <div className="mt-3 h-10 animate-pulse rounded-lg bg-slate-100" />
-        <div className="mt-3 h-24 animate-pulse rounded-lg bg-slate-100" />
+      <div className="rounded-2xl border border-border bg-card p-6" aria-hidden="true">
+        <div className="h-6 w-40 animate-pulse rounded bg-muted" />
+        <div className="mt-4 h-10 animate-pulse rounded-lg bg-muted" />
+        <div className="mt-3 h-10 animate-pulse rounded-lg bg-muted" />
+        <div className="mt-3 h-24 animate-pulse rounded-lg bg-muted" />
       </div>
     );
   }
@@ -116,20 +116,20 @@ export default function BookingRequestForm({
   // Logged-out visitors: the button sends them to sign-in, then back here.
   if (!user) {
     return (
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm">
+      <div className="rounded-2xl border border-border bg-card p-6 text-center shadow-sm">
         <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-accent text-primary">
           <Wrench className="size-6" aria-hidden="true" />
         </span>
-        <h2 className="mt-4 text-lg font-semibold text-slate-900">
+        <h2 className="mt-4 text-lg font-semibold text-foreground">
           Need this repair?
         </h2>
-        <p className="mx-auto mt-1.5 max-w-sm text-sm text-slate-500">
+        <p className="mx-auto mt-1.5 max-w-sm text-sm text-muted-foreground">
           Sign in as a customer to send a request. After signing in you will
           come back to this service.
         </p>
         <Link
           href={`/sign-in?callbackUrl=${callbackUrl}`}
-          className="mt-5 inline-flex h-10 items-center rounded-full bg-primary px-6 text-sm font-medium text-white transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
+          className="mt-5 inline-flex h-10 items-center rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
         >
           Request Repair
         </Link>
@@ -140,19 +140,19 @@ export default function BookingRequestForm({
   // Only customers may book; technicians and admins get a clear message.
   if (role !== "customer") {
     return (
-      <div className="rounded-2xl border border-amber-200 bg-amber-50 p-6 text-center">
-        <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-amber-100 text-amber-600">
+      <div className="rounded-2xl border border-amber-200 dark:border-amber-900 bg-amber-50 dark:bg-amber-950/40 p-6 text-center">
+        <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-600 dark:text-amber-300">
           <ShieldAlert className="size-6" aria-hidden="true" />
         </span>
-        <p className="mt-4 text-sm font-semibold text-amber-900">
+        <p className="mt-4 text-sm font-semibold text-amber-900 dark:text-amber-200">
           Only customers can request a repair.
         </p>
-        <p className="mx-auto mt-1.5 max-w-sm text-sm text-amber-700">
+        <p className="mx-auto mt-1.5 max-w-sm text-sm text-amber-700 dark:text-amber-300">
           You are signed in as a {ROLE_LABELS[role]}.
         </p>
         <Link
           href={ROLE_DASHBOARD[role]}
-          className="mt-5 inline-flex h-10 items-center rounded-full border border-amber-300 bg-white px-6 text-sm font-medium text-amber-800 transition-colors hover:bg-amber-100 focus-visible:ring-2 focus-visible:ring-amber-400/40 focus-visible:outline-none"
+          className="mt-5 inline-flex h-10 items-center rounded-full border border-amber-300 dark:border-amber-800 bg-card px-6 text-sm font-medium text-amber-800 dark:text-amber-200 transition-colors hover:bg-amber-100 dark:hover:bg-amber-950/60 focus-visible:ring-2 focus-visible:ring-amber-400/40 focus-visible:outline-none"
         >
           Go to My Dashboard
         </Link>
@@ -163,14 +163,14 @@ export default function BookingRequestForm({
   // Success panel after a real 201 from the API.
   if (submitted) {
     return (
-      <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-6 text-center">
-        <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
+      <div className="rounded-2xl border border-emerald-200 dark:border-emerald-900 bg-emerald-50 dark:bg-emerald-950/40 p-6 text-center">
+        <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-300">
           <CheckCircle2 className="size-6" aria-hidden="true" />
         </span>
-        <h2 className="mt-4 text-lg font-semibold text-emerald-900">
+        <h2 className="mt-4 text-lg font-semibold text-emerald-900 dark:text-emerald-200">
           Request sent
         </h2>
-        <p className="mx-auto mt-1.5 max-w-sm text-sm text-emerald-700">
+        <p className="mx-auto mt-1.5 max-w-sm text-sm text-emerald-700 dark:text-emerald-300">
           Your booking request for {serviceTitle} was sent to the technician.
           You can follow its status from your bookings page.
         </p>
@@ -183,7 +183,7 @@ export default function BookingRequestForm({
           </Link>
           <Link
             href="/services"
-            className="inline-flex h-10 items-center rounded-full border border-emerald-300 bg-white px-5 text-sm font-medium text-emerald-800 transition-colors hover:bg-emerald-100 focus-visible:ring-2 focus-visible:ring-emerald-500/40 focus-visible:outline-none"
+            className="inline-flex h-10 items-center rounded-full border border-emerald-300 dark:border-emerald-800 bg-card px-5 text-sm font-medium text-emerald-800 dark:text-emerald-200 transition-colors hover:bg-emerald-100 dark:hover:bg-emerald-950/60 focus-visible:ring-2 focus-visible:ring-emerald-500/40 focus-visible:outline-none"
           >
             Browse More Services
           </Link>
@@ -195,20 +195,20 @@ export default function BookingRequestForm({
   // Customer, before opening the form.
   if (!showForm) {
     return (
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm">
+      <div className="rounded-2xl border border-border bg-card p-6 text-center shadow-sm">
         <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-accent text-primary">
           <Wrench className="size-6" aria-hidden="true" />
         </span>
-        <h2 className="mt-4 text-lg font-semibold text-slate-900">
+        <h2 className="mt-4 text-lg font-semibold text-foreground">
           Request this repair
         </h2>
-        <p className="mx-auto mt-1.5 max-w-sm text-sm text-slate-500">
+        <p className="mx-auto mt-1.5 max-w-sm text-sm text-muted-foreground">
           Send a request for {serviceTitle} with your address and preferred date.
         </p>
         <Button
           type="button"
           onClick={() => setShowForm(true)}
-          className="mt-5 h-10 rounded-full bg-primary px-6 text-white hover:bg-primary/90"
+          className="mt-5 h-10 rounded-full bg-primary px-6 text-primary-foreground hover:bg-primary/90"
         >
           Request Repair
         </Button>
@@ -302,11 +302,11 @@ function RepairRequestForm({
   }
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-      <h2 className="text-lg font-semibold text-slate-900">Request this repair</h2>
-      <p className="mt-1 text-sm text-slate-500">
+    <div className="rounded-2xl border border-border bg-card p-6 shadow-sm">
+      <h2 className="text-lg font-semibold text-foreground">Request this repair</h2>
+      <p className="mt-1 text-sm text-muted-foreground">
         Sending as{" "}
-        <span className="font-medium text-slate-700">
+        <span className="font-medium text-muted-foreground">
           {customer.name || customer.email}
         </span>
         .
@@ -322,7 +322,7 @@ function RepairRequestForm({
               value={customer.name ?? ""}
               readOnly
               aria-readonly="true"
-              className="h-10 bg-slate-50 text-slate-500"
+              className="h-10 bg-muted text-muted-foreground"
             />
           </div>
           <div className="space-y-1.5">
@@ -333,7 +333,7 @@ function RepairRequestForm({
               value={customer.email}
               readOnly
               aria-readonly="true"
-              className="h-10 bg-slate-50 text-slate-500"
+              className="h-10 bg-muted text-muted-foreground"
             />
           </div>
         </div>
@@ -359,7 +359,7 @@ function RepairRequestForm({
             <Label htmlFor="booking-date">Preferred date</Label>
             <div className="relative">
               <CalendarDays
-                className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-slate-400"
+                className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground/70"
                 aria-hidden="true"
               />
               <Input
@@ -412,10 +412,10 @@ function RepairRequestForm({
             className="flex w-full rounded-lg border border-input bg-transparent px-3 py-2 text-sm transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50"
           />
           <div className="flex items-center justify-between gap-2">
-            <p id="booking-issue-hint" className="text-xs text-slate-400">
+            <p id="booking-issue-hint" className="text-xs text-muted-foreground/70">
               At least {MIN_DESCRIPTION_LENGTH} characters.
             </p>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-muted-foreground/70">
               {issueDescription.length}/{MAX_DESCRIPTION_LENGTH}
             </p>
           </div>
@@ -426,7 +426,7 @@ function RepairRequestForm({
           <Button
             type="submit"
             disabled={loading}
-            className="h-11 flex-1 rounded-full bg-primary text-white hover:bg-primary/90"
+            className="h-11 flex-1 rounded-full bg-primary text-primary-foreground hover:bg-primary/90"
           >
             {loading ? (
               <>
@@ -442,7 +442,7 @@ function RepairRequestForm({
             variant="outline"
             disabled={loading}
             onClick={onCancel}
-            className="h-11 rounded-full px-5 text-slate-600"
+            className="h-11 rounded-full px-5 text-muted-foreground"
           >
             Cancel
           </Button>
@@ -456,7 +456,7 @@ function RepairRequestForm({
 function FieldError({ id, message }: { id: string; message?: string }) {
   if (!message) return null;
   return (
-    <p id={id} className="flex items-center gap-1.5 text-xs font-medium text-red-600">
+    <p id={id} className="flex items-center gap-1.5 text-xs font-medium text-red-600 dark:text-red-300">
       <CircleAlert className="size-3.5 shrink-0" aria-hidden="true" />
       {message}
     </p>

@@ -77,15 +77,15 @@ export default function AboutPage() {
       <section className="relative overflow-hidden border-b border-border bg-background">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-2 lg:px-8">
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-medium text-primary ring-1 ring-primary/20">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-card px-3 py-1 text-xs font-medium text-primary ring-1 ring-primary/20">
               <Compass className="size-3.5" aria-hidden="true" />
               About FixMate
             </span>
-            <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
+            <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl">
               Repairing devices should not be{" "}
               <span className="text-primary">hard work.</span>
             </h1>
-            <p className="mt-5 max-w-xl text-lg text-slate-600">
+            <p className="mt-5 max-w-xl text-lg text-muted-foreground">
               FixMate is a smart device and home appliance repair platform. It
               brings customers, skilled technicians and platform admins
               together in one place, with clear service information and a
@@ -94,13 +94,13 @@ export default function AboutPage() {
             <div className="mt-7 flex flex-wrap gap-3">
               <Link
                 href="/services"
-                className="inline-flex h-11 items-center rounded-full bg-primary px-6 text-sm font-medium text-white shadow-sm transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
+                className="inline-flex h-11 items-center rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground shadow-sm transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
               >
                 Browse Services
               </Link>
               <Link
                 href="#how-it-works"
-                className="inline-flex h-11 items-center rounded-full border border-slate-200 bg-white px-6 text-sm font-medium text-slate-700 transition-colors hover:border-primary/20 hover:text-slate-950 focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
+                className="inline-flex h-11 items-center rounded-full border border-border bg-card px-6 text-sm font-medium text-muted-foreground transition-colors hover:border-primary/20 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
               >
                 How It Works
               </Link>
@@ -111,13 +111,13 @@ export default function AboutPage() {
             {VALUES.map((value) => (
               <div
                 key={value.title}
-                className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+                className="rounded-2xl border border-border bg-card p-6 shadow-sm"
               >
                 <span className="flex size-11 items-center justify-center rounded-xl bg-accent text-primary">
                   <value.icon className="size-5" />
                 </span>
-                <h2 className="mt-4 font-semibold text-slate-900">{value.title}</h2>
-                <p className="mt-1.5 text-sm leading-relaxed text-slate-500">
+                <h2 className="mt-4 font-semibold text-foreground">{value.title}</h2>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
                   {value.description}
                 </p>
               </div>
@@ -137,23 +137,23 @@ export default function AboutPage() {
       {/* Mission & vision */}
       <section className="py-16 sm:py-20">
         <div className="mx-auto grid max-w-7xl gap-6 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
-          <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
-            <span className="flex size-12 items-center justify-center rounded-xl bg-primary text-white shadow-sm">
+          <div className="rounded-2xl border border-border bg-card p-8 shadow-sm">
+            <span className="flex size-12 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm">
               <Target className="size-6" aria-hidden="true" />
             </span>
-            <h2 className="mt-5 text-2xl font-bold text-slate-900">Our mission</h2>
-            <p className="mt-3 leading-relaxed text-slate-600">
+            <h2 className="mt-5 text-2xl font-bold text-foreground">Our mission</h2>
+            <p className="mt-3 leading-relaxed text-muted-foreground">
               Make device repair trustworthy and effortless: connect people
               with verified technicians, show honest prices and let payment
               happen after the job is done.
             </p>
           </div>
-          <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
-            <span className="flex size-12 items-center justify-center rounded-xl bg-primary text-white shadow-sm">
+          <div className="rounded-2xl border border-border bg-card p-8 shadow-sm">
+            <span className="flex size-12 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm">
               <Eye className="size-6" aria-hidden="true" />
             </span>
-            <h2 className="mt-5 text-2xl font-bold text-slate-900">Our vision</h2>
-            <p className="mt-3 leading-relaxed text-slate-600">
+            <h2 className="mt-5 text-2xl font-bold text-foreground">Our vision</h2>
+            <p className="mt-3 leading-relaxed text-muted-foreground">
               A repair experience where anyone can find the right expert for
               any device or appliance, with the same clarity they expect from
               the best online services.
@@ -163,13 +163,13 @@ export default function AboutPage() {
       </section>
 
       {/* How the platform works */}
-      <section id="how-it-works" className="scroll-mt-20 bg-slate-50/80 py-16 sm:py-20">
+      <section id="how-it-works" className="scroll-mt-20 bg-muted/80 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
-            <h2 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+            <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
               How FixMate works
             </h2>
-            <p className="mt-3 text-slate-500">
+            <p className="mt-3 text-muted-foreground">
               Four simple steps from a broken device to a working one.
             </p>
           </div>
@@ -177,18 +177,18 @@ export default function AboutPage() {
             {STEPS.map((step, index) => (
               <li
                 key={step.title}
-                className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-md"
+                className="rounded-2xl border border-border bg-card p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-md"
               >
                 <div className="flex items-center gap-3">
                   <span className="flex size-10 items-center justify-center rounded-xl bg-accent text-primary">
                     <step.icon className="size-5" aria-hidden="true" />
                   </span>
-                  <span className="text-xs font-bold tracking-wide text-slate-400 uppercase">
+                  <span className="text-xs font-bold tracking-wide text-muted-foreground/70 uppercase">
                     Step {index + 1}
                   </span>
                 </div>
-                <h3 className="mt-4 font-semibold text-slate-900">{step.title}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-slate-500">
+                <h3 className="mt-4 font-semibold text-foreground">{step.title}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
                   {step.description}
                 </p>
               </li>
@@ -201,10 +201,10 @@ export default function AboutPage() {
       <section className="py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
-            <h2 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+            <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
               Why customers choose FixMate
             </h2>
-            <p className="mt-3 text-slate-500">
+            <p className="mt-3 text-muted-foreground">
               A repair platform built around trust, not guesswork.
             </p>
           </div>
@@ -214,11 +214,11 @@ export default function AboutPage() {
                 key={value.title}
                 className="rounded-2xl border border-primary/20 bg-accent/50 p-6"
               >
-                <span className="flex size-11 items-center justify-center rounded-xl bg-white text-primary shadow-sm">
+                <span className="flex size-11 items-center justify-center rounded-xl bg-card text-primary shadow-sm">
                   <value.icon className="size-5" aria-hidden="true" />
                 </span>
-                <h3 className="mt-4 font-semibold text-slate-900">{value.title}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-slate-500">
+                <h3 className="mt-4 font-semibold text-foreground">{value.title}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
                   {value.description}
                 </p>
               </div>
@@ -240,7 +240,7 @@ export default function AboutPage() {
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <Link
               href="/services"
-              className="inline-flex h-11 items-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-primary shadow-sm transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:outline-none"
+              className="inline-flex h-11 items-center gap-2 rounded-full bg-card px-6 text-sm font-semibold text-primary shadow-sm transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:outline-none"
             >
               Explore Services
               <ArrowRight className="size-4" aria-hidden="true" />

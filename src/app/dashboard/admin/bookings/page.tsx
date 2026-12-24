@@ -43,14 +43,14 @@ export default function AdminBookingsPage() {
       />
 
       <div className="flex flex-wrap items-center gap-3">
-        <label htmlFor="admin-booking-filter" className="text-sm text-slate-500">
+        <label htmlFor="admin-booking-filter" className="text-sm text-muted-foreground">
           Filter
         </label>
         <select
           id="admin-booking-filter"
           value={filter}
           onChange={(event) => setFilter(event.target.value as "all" | BookingStatus)}
-          className="h-10 rounded-lg border border-input bg-transparent px-3 text-sm text-slate-800 outline-none transition-colors focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+          className="h-10 rounded-lg border border-input bg-transparent px-3 text-sm text-foreground outline-none transition-colors focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
         >
           {STATUS_FILTERS.map((option) => (
             <option key={option.value} value={option.value}>
@@ -75,10 +75,10 @@ export default function AdminBookingsPage() {
           }
         />
       ) : (
-        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[900px] text-left text-sm">
-              <thead className="bg-slate-50 text-xs tracking-wide text-slate-500 uppercase">
+              <thead className="bg-muted text-xs tracking-wide text-muted-foreground uppercase">
                 <tr>
                   <th scope="col" className="px-5 py-3 font-semibold">Service</th>
                   <th scope="col" className="px-5 py-3 font-semibold">Customer</th>
@@ -90,21 +90,21 @@ export default function AdminBookingsPage() {
                   <th scope="col" className="px-5 py-3 text-right font-semibold">Final amount</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-border">
                 {bookings.map((booking) => (
-                  <tr key={booking.id} className="transition-colors hover:bg-slate-50/70">
+                  <tr key={booking.id} className="transition-colors hover:bg-muted/70">
                     <td className="max-w-48 px-5 py-3.5">
-                      <p className="truncate font-medium text-slate-800">{booking.serviceTitle}</p>
-                      <p className="text-xs text-slate-500">{booking.serviceCategory}</p>
+                      <p className="truncate font-medium text-foreground">{booking.serviceTitle}</p>
+                      <p className="text-xs text-muted-foreground">{booking.serviceCategory}</p>
                     </td>
                     <td className="px-5 py-3.5">
-                      <p className="text-slate-700">{booking.customerName}</p>
-                      <p className="text-xs text-slate-500">{booking.customerEmail}</p>
+                      <p className="text-muted-foreground">{booking.customerName}</p>
+                      <p className="text-xs text-muted-foreground">{booking.customerEmail}</p>
                     </td>
-                    <td className="px-5 py-3.5 text-slate-600">
+                    <td className="px-5 py-3.5 text-muted-foreground">
                       {booking.technicianName ?? "—"}
                     </td>
-                    <td className="px-5 py-3.5 text-slate-500">
+                    <td className="px-5 py-3.5 text-muted-foreground">
                       {formatDate(booking.preferredDate)}
                     </td>
                     <td className="px-5 py-3.5">
@@ -113,10 +113,10 @@ export default function AdminBookingsPage() {
                     <td className="px-5 py-3.5">
                       <StatusBadge status={booking.paymentStatus} />
                     </td>
-                    <td className="px-5 py-3.5 text-right text-slate-700">
+                    <td className="px-5 py-3.5 text-right text-muted-foreground">
                       {formatCurrency(booking.startingPrice, "—")}
                     </td>
-                    <td className="px-5 py-3.5 text-right text-slate-700">
+                    <td className="px-5 py-3.5 text-right text-muted-foreground">
                       {formatCurrency(booking.finalAmount ?? null, "—")}
                     </td>
                   </tr>

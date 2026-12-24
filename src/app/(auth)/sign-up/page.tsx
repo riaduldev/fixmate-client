@@ -239,10 +239,10 @@ export default function SignUpPage() {
                       disabled={loading}
                       className="peer sr-only"
                     />
-                    <span className="flex flex-col items-center gap-1.5 rounded-xl border-2 border-slate-200 p-4 text-center transition peer-checked:border-primary peer-checked:bg-accent peer-focus-visible:ring-2 peer-focus-visible:ring-ring/50 peer-focus-visible:outline-none hover:border-primary/40 peer-disabled:opacity-50">
+                    <span className="flex flex-col items-center gap-1.5 rounded-xl border-2 border-border p-4 text-center transition peer-checked:border-primary peer-checked:bg-accent peer-focus-visible:ring-2 peer-focus-visible:ring-ring/50 peer-focus-visible:outline-none hover:border-primary/40 peer-disabled:opacity-50">
                       <option.icon className="size-7 text-primary" aria-hidden="true" />
-                      <span className="font-semibold text-slate-900">{option.label}</span>
-                      <span className="text-xs text-slate-500">{option.description}</span>
+                      <span className="font-semibold text-foreground">{option.label}</span>
+                      <span className="text-xs text-muted-foreground">{option.description}</span>
                     </span>
                   </label>
                 ))}
@@ -252,7 +252,7 @@ export default function SignUpPage() {
             <Button
               type="submit"
               disabled={loading}
-              className="h-11 w-full rounded-full bg-primary text-white hover:bg-primary/90"
+              className="h-11 w-full rounded-full bg-primary text-primary-foreground hover:bg-primary/90"
             >
               {loading ? (
                 <>
@@ -266,11 +266,11 @@ export default function SignUpPage() {
           </form>
 
           <div className="my-6 flex items-center gap-3" aria-hidden="true">
-            <span className="h-px flex-1 bg-slate-200" />
-            <span className="text-xs font-medium tracking-wide text-slate-400 uppercase">
+            <span className="h-px flex-1 bg-muted" />
+            <span className="text-xs font-medium tracking-wide text-muted-foreground/70 uppercase">
               or continue with
             </span>
-            <span className="h-px flex-1 bg-slate-200" />
+            <span className="h-px flex-1 bg-muted" />
           </div>
 
           {/* Google always creates a customer account (server-side clamp). */}
@@ -278,7 +278,7 @@ export default function SignUpPage() {
         </CardContent>
 
         <CardFooter className="justify-center">
-          <p className="text-sm text-slate-600">
+          <p className="text-sm text-muted-foreground">
             Already have an account?{" "}
             <Link
               href="/sign-in"
@@ -297,7 +297,7 @@ export default function SignUpPage() {
 function FieldError({ id, message }: { id: string; message?: string }) {
   if (!message) return null;
   return (
-    <p id={id} className="flex items-center gap-1.5 text-xs font-medium text-red-600">
+    <p id={id} className="flex items-center gap-1.5 text-xs font-medium text-red-600 dark:text-red-300">
       <CircleAlert className="size-3.5 shrink-0" aria-hidden="true" />
       {message}
     </p>

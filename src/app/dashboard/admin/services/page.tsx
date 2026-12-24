@@ -66,14 +66,14 @@ export default function AdminServicesPage() {
       />
 
       <div className="flex flex-wrap items-center gap-3">
-        <label htmlFor="admin-service-filter" className="text-sm text-slate-500">
+        <label htmlFor="admin-service-filter" className="text-sm text-muted-foreground">
           Filter
         </label>
         <select
           id="admin-service-filter"
           value={filter}
           onChange={(event) => setFilter(event.target.value as ApprovalFilter)}
-          className="h-10 rounded-lg border border-input bg-transparent px-3 text-sm text-slate-800 outline-none transition-colors focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+          className="h-10 rounded-lg border border-input bg-transparent px-3 text-sm text-foreground outline-none transition-colors focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
         >
           {FILTER_OPTIONS.map((option) => (
             <option key={option.value} value={option.value}>
@@ -104,7 +104,7 @@ export default function AdminServicesPage() {
             return (
               <li
                 key={service.id}
-                className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+                className="rounded-2xl border border-border bg-card p-5 shadow-sm"
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="flex min-w-0 items-start gap-3">
@@ -122,8 +122,8 @@ export default function AdminServicesPage() {
                       </span>
                     )}
                     <div className="min-w-0">
-                      <h2 className="truncate font-semibold text-slate-900">{service.title}</h2>
-                      <p className="mt-1 text-sm text-slate-500">
+                      <h2 className="truncate font-semibold text-foreground">{service.title}</h2>
+                      <p className="mt-1 text-sm text-muted-foreground">
                         {service.category} · {service.technicianName ?? "Unknown technician"} ·{" "}
                         {formatCurrency(service.startingPrice)}
                       </p>
@@ -134,8 +134,8 @@ export default function AdminServicesPage() {
                     <span
                       className={
                         service.isAvailable === false
-                          ? "inline-flex rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600 ring-1 ring-slate-200"
-                          : "inline-flex rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700 ring-1 ring-emerald-200"
+                          ? "inline-flex rounded-full bg-muted px-2.5 py-1 text-xs font-medium text-muted-foreground ring-1 ring-border"
+                          : "inline-flex rounded-full bg-emerald-50 dark:bg-emerald-950/40 px-2.5 py-1 text-xs font-medium text-emerald-700 dark:text-emerald-300 ring-1 ring-emerald-200 dark:ring-emerald-800"
                       }
                     >
                       {service.isAvailable === false ? "Hidden" : "Available"}
@@ -161,7 +161,7 @@ export default function AdminServicesPage() {
                       variant="outline"
                       onClick={() => void update(service.id, { approvalStatus: "rejected" }, "Service rejected.")}
                       disabled={busy}
-                      className="h-9 rounded-full text-red-600 hover:bg-red-50 hover:text-red-700"
+                      className="h-9 rounded-full text-red-600 dark:text-red-300 hover:bg-red-50 dark:hover:bg-red-950/40 hover:text-red-700 dark:hover:text-red-300"
                     >
                       <X className="size-4" aria-hidden="true" />
                       Reject

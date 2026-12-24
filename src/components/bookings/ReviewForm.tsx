@@ -99,7 +99,7 @@ export default function ReviewForm({
                 "size-6 transition-colors",
                 star <= shownRating
                   ? "fill-amber-400 text-amber-400"
-                  : "text-slate-300"
+                  : "text-muted-foreground/50"
               )}
             />
           </button>
@@ -115,7 +115,7 @@ export default function ReviewForm({
         disabled={submitting}
         className="mt-3 w-full rounded-lg border border-input bg-transparent px-3 py-2 text-sm transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50"
       />
-      <p className="mt-1 text-right text-xs text-slate-500">
+      <p className="mt-1 text-right text-xs text-muted-foreground">
         {review.length}/{MAX_REVIEW_LENGTH}
       </p>
 

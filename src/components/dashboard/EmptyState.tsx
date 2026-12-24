@@ -22,12 +22,12 @@ export default function EmptyState({
   action,
 }: EmptyStateProps) {
   return (
-    <div className="flex flex-col items-center rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center">
-      <span className="flex size-12 items-center justify-center rounded-full bg-slate-100 text-slate-400">
+    <div className="flex flex-col items-center rounded-2xl border border-dashed border-border bg-card px-6 py-12 text-center">
+      <span className="flex size-12 items-center justify-center rounded-full bg-muted text-muted-foreground/70">
         <Icon className="size-6" aria-hidden="true" />
       </span>
-      <h2 className="mt-4 font-semibold text-slate-800">{title}</h2>
-      <p className="mx-auto mt-1 max-w-md text-sm text-slate-500">{message}</p>
+      <h2 className="mt-4 font-semibold text-foreground">{title}</h2>
+      <p className="mx-auto mt-1 max-w-md text-sm text-muted-foreground">{message}</p>
       {action && <div className="mt-5">{action}</div>}
     </div>
   );

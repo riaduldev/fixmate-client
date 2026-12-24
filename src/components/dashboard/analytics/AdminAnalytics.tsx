@@ -30,8 +30,8 @@ function RecentBookingRow({ id, serviceTitle, status, createdAt }: BookingActivi
       className="flex flex-wrap items-center justify-between gap-3 px-5 py-4"
     >
       <div className="min-w-0">
-        <p className="truncate font-medium text-slate-800">{serviceTitle}</p>
-        <p className="mt-0.5 text-xs text-slate-500">
+        <p className="truncate font-medium text-foreground">{serviceTitle}</p>
+        <p className="mt-0.5 text-xs text-muted-foreground">
           {formatDateTime(createdAt)}
         </p>
       </div>
@@ -49,7 +49,7 @@ export default function AdminAnalytics() {
   if (error) return <ErrorState message={error} onRetry={refetch} />;
 
   const a = data;
-  if (!a) return <p className="text-red-500">Failed to load analytics.</p>;
+  if (!a) return <p className="text-red-500 dark:text-red-400">Failed to load analytics.</p>;
 
   const statCards = [
     { label: "Total users", value: String(a.users), icon: Users },
@@ -80,7 +80,7 @@ export default function AdminAnalytics() {
       </section>
 
       <section>
-        <h2 className="font-heading text-lg font-semibold text-slate-900 mb-3">
+        <h2 className="font-heading text-lg font-semibold text-foreground mb-3">
           Monthly revenue
         </h2>
         <BarChartCard
@@ -92,7 +92,7 @@ export default function AdminAnalytics() {
       </section>
 
       <section>
-        <h2 className="font-heading text-lg font-semibold text-slate-900 mb-3">
+        <h2 className="font-heading text-lg font-semibold text-foreground mb-3">
           Booking status distribution
         </h2>
         <BarChartCard
@@ -103,13 +103,13 @@ export default function AdminAnalytics() {
       </section>
 
       <section aria-label="Recent bookings">
-        <h2 className="font-heading text-lg font-semibold text-slate-900 mb-3">
+        <h2 className="font-heading text-lg font-semibold text-foreground mb-3">
           Recent bookings
         </h2>
         {a.recentBookings.length === 0 ? (
-          <p className="text-sm text-slate-500">No bookings yet.</p>
+          <p className="text-sm text-muted-foreground">No bookings yet.</p>
         ) : (
-          <ul className="divide-y divide-slate-100 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
             {a.recentBookings.map((b) => RecentBookingRow(b))}
           </ul>
         )}

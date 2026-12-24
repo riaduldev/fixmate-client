@@ -69,15 +69,15 @@ export default function TechnicianProfileHeader({
           <span
             className={
               available
-                ? "inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700 ring-1 ring-emerald-200"
-                : "inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600 ring-1 ring-slate-200"
+                ? "inline-flex items-center gap-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 px-3 py-1 text-xs font-semibold text-emerald-700 dark:text-emerald-300 ring-1 ring-emerald-200 dark:ring-emerald-800"
+                : "inline-flex items-center gap-1.5 rounded-full bg-muted px-3 py-1 text-xs font-semibold text-muted-foreground ring-1 ring-border"
             }
           >
             <span
               className={
                 available
                   ? "size-1.5 rounded-full bg-emerald-500"
-                  : "size-1.5 rounded-full bg-slate-400"
+                  : "size-1.5 rounded-full bg-muted-foreground"
               }
               aria-hidden="true"
             />

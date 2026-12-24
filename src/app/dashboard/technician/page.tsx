@@ -38,7 +38,7 @@ function AddServiceAction() {
   return (
     <Link
       href="/dashboard/technician/add-service"
-      className="inline-flex h-10 items-center rounded-full bg-primary px-5 text-sm font-medium text-white transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
+      className="inline-flex h-10 items-center rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
     >
       Add a Service
     </Link>
@@ -76,7 +76,7 @@ export default function TechnicianDashboardPage() {
       <TechnicianOverview /><TechnicianAnalytics />
 
       <section aria-labelledby="quick-actions-heading">
-        <h2 id="quick-actions-heading" className="text-sm font-semibold tracking-wide text-slate-500 uppercase">
+        <h2 id="quick-actions-heading" className="text-sm font-semibold tracking-wide text-muted-foreground uppercase">
           Quick actions
         </h2>
         <div className="mt-3 grid gap-4 sm:grid-cols-3">
@@ -84,14 +84,14 @@ export default function TechnicianDashboardPage() {
             <Link
               key={action.href}
               href={action.href}
-              className="group flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-primary/20 hover:shadow-md focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
+              className="group flex items-center gap-3 rounded-2xl border border-border bg-card p-4 shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-primary/20 hover:shadow-md focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
             >
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent text-primary transition-colors group-hover:bg-primary group-hover:text-white">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
                 <action.icon className="size-5" aria-hidden="true" />
               </span>
               <span className="min-w-0">
-                <span className="block truncate font-semibold text-slate-800">{action.label}</span>
-                <span className="block truncate text-xs text-slate-500">{action.description}</span>
+                <span className="block truncate font-semibold text-foreground">{action.label}</span>
+                <span className="block truncate text-xs text-muted-foreground">{action.description}</span>
               </span>
             </Link>
           ))}

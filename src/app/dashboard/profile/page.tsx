@@ -192,10 +192,10 @@ function ProfileForm({ user }: { user: ProfileUser }) {
                 </AvatarFallback>
               </Avatar>
               <div className="min-w-0">
-                <p className="truncate font-semibold text-slate-900">
+                <p className="truncate font-semibold text-foreground">
                   {name.trim() || user.email}
                 </p>
-                <p className="truncate text-sm text-slate-500">{user.email}</p>
+                <p className="truncate text-sm text-muted-foreground">{user.email}</p>
               </div>
             </div>
 
@@ -225,7 +225,7 @@ function ProfileForm({ user }: { user: ProfileUser }) {
               <Label htmlFor="profile-image">Profile Photo</Label>
               <label
                 htmlFor="profile-image"
-                className="flex h-10 w-full cursor-pointer items-center gap-2 rounded-lg border border-dashed border-slate-300 bg-slate-50 px-3 text-sm text-slate-500 transition-colors hover:border-primary/40 hover:text-primary"
+                className="flex h-10 w-full cursor-pointer items-center gap-2 rounded-lg border border-dashed border-border bg-muted px-3 text-sm text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
               >
                 {uploading ? (
                   <Loader2 className="size-4 animate-spin" aria-hidden="true" />
@@ -291,11 +291,11 @@ function ProfileForm({ user }: { user: ProfileUser }) {
 
             {/* Technician-only public profile fields */}
             {role === "technician" && (
-              <fieldset className="space-y-4 rounded-xl border border-slate-200 p-4">
+              <fieldset className="space-y-4 rounded-xl border border-border p-4">
                 <legend className="px-1 text-sm font-medium">
                   Public technician profile
                 </legend>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-muted-foreground">
                   These details appear on your public profile page.
                 </p>
 
@@ -338,7 +338,7 @@ function ProfileForm({ user }: { user: ProfileUser }) {
                     disabled={loading}
                     className="h-10"
                   />
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-muted-foreground">
                     Separate each skill with a comma.
                   </p>
                 </div>
@@ -354,7 +354,7 @@ function ProfileForm({ user }: { user: ProfileUser }) {
                     disabled={loading}
                     className="h-10"
                   />
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-muted-foreground">
                     Separate each area with a comma.
                   </p>
                 </div>
@@ -364,11 +364,11 @@ function ProfileForm({ user }: { user: ProfileUser }) {
             {/* Role: read-only. Managed by FixMate admins, never editable. */}
             <div className="space-y-2">
               <span className="text-sm leading-none font-medium">Role</span>
-              <div className="flex flex-wrap items-center gap-3 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5">
+              <div className="flex flex-wrap items-center gap-3 rounded-lg border border-border bg-muted px-3 py-2.5">
                 <span className="inline-flex rounded-full bg-accent px-2.5 py-1 text-xs font-semibold text-primary ring-1 ring-primary/20">
                   {ROLE_LABELS[role]}
                 </span>
-                <span className="text-xs text-slate-500">
+                <span className="text-xs text-muted-foreground">
                   Managed by FixMate — cannot be changed from your profile.
                 </span>
               </div>
@@ -377,7 +377,7 @@ function ProfileForm({ user }: { user: ProfileUser }) {
             <Button
               type="submit"
               disabled={busy}
-              className="h-11 w-full rounded-full bg-primary text-white hover:bg-primary/90 sm:w-auto sm:px-8"
+              className="h-11 w-full rounded-full bg-primary text-primary-foreground hover:bg-primary/90 sm:w-auto sm:px-8"
             >
               {loading ? (
                 <>
@@ -399,7 +399,7 @@ function ProfileForm({ user }: { user: ProfileUser }) {
 function FieldError({ id, message }: { id: string; message?: string }) {
   if (!message) return null;
   return (
-    <p id={id} className="flex items-center gap-1.5 text-xs font-medium text-red-600">
+    <p id={id} className="flex items-center gap-1.5 text-xs font-medium text-red-600 dark:text-red-300">
       <CircleAlert className="size-3.5 shrink-0" aria-hidden="true" />
       {message}
     </p>
@@ -413,18 +413,18 @@ function ProfileSkeleton() {
       className="mx-auto w-full max-w-2xl px-4 py-10 sm:px-6 sm:py-14"
       aria-hidden="true"
     >
-      <div className="rounded-xl bg-white p-6 shadow-lg shadow-slate-900/5 ring-1 ring-foreground/10">
-        <div className="h-7 w-32 animate-pulse rounded bg-slate-100" />
-        <div className="mt-3 h-4 w-72 max-w-full animate-pulse rounded bg-slate-100" />
+      <div className="rounded-xl bg-card p-6 shadow-lg shadow-slate-900/5 ring-1 ring-foreground/10">
+        <div className="h-7 w-32 animate-pulse rounded bg-muted" />
+        <div className="mt-3 h-4 w-72 max-w-full animate-pulse rounded bg-muted" />
         <div className="mt-6 space-y-4">
           <div className="flex items-center gap-4">
-            <div className="size-10 animate-pulse rounded-full bg-slate-100" />
-            <div className="h-5 w-44 animate-pulse rounded bg-slate-100" />
+            <div className="size-10 animate-pulse rounded-full bg-muted" />
+            <div className="h-5 w-44 animate-pulse rounded bg-muted" />
           </div>
-          <div className="h-10 animate-pulse rounded-lg bg-slate-100" />
-          <div className="h-10 animate-pulse rounded-lg bg-slate-100" />
-          <div className="h-24 animate-pulse rounded-lg bg-slate-100" />
-          <div className="h-11 w-40 animate-pulse rounded-full bg-slate-100" />
+          <div className="h-10 animate-pulse rounded-lg bg-muted" />
+          <div className="h-10 animate-pulse rounded-lg bg-muted" />
+          <div className="h-24 animate-pulse rounded-lg bg-muted" />
+          <div className="h-11 w-40 animate-pulse rounded-full bg-muted" />
         </div>
       </div>
     </main>

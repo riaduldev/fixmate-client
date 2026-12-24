@@ -35,9 +35,10 @@ interface BarChartCardProps {
   height?: number;
 }
 
-const AXIS_COLOR = "#64748b";
-const GRID_COLOR = "#e2e8f0";
-const BAR_COLOR = "#0f766e";
+const AXIS_COLOR = "var(--muted-foreground)";
+const GRID_COLOR = "var(--border)";
+const BAR_COLOR = "var(--chart-1)";
+const CURSOR_COLOR = "var(--muted)";
 
 /** 1500 -> "$1.5k", 250 -> "$250" (keeps big axes readable). */
 function formatCompact(value: number, prefix: string): string {
@@ -137,7 +138,7 @@ export default function BarChartCard({
                 />
                 <Tooltip
                   content={<ChartTooltip valuePrefix={valuePrefix} />}
-                  cursor={{ fill: "#f1f5f9" }}
+                  cursor={{ fill: CURSOR_COLOR }}
                 />
                 <Bar dataKey="value" radius={[0, 6, 6, 0]} barSize={20}>
                   {data.map((item, index) => (
@@ -179,13 +180,13 @@ export default function BarChartCard({
                 />
                 <Tooltip
                   content={<ChartTooltip valuePrefix={valuePrefix} />}
-                  cursor={{ fill: "#f1f5f9" }}
+                  cursor={{ fill: CURSOR_COLOR }}
                 />
                 <Bar
                   dataKey="value"
                   radius={[6, 6, 0, 0]}
                   maxBarSize={48}
-                  background={{ fill: "#f1f5f9" }}
+                  background={{ fill: CURSOR_COLOR }}
                 >
                   {data.map((item, index) => (
                     <Cell key={index} fill={item.color ?? BAR_COLOR} />

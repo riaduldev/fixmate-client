@@ -60,7 +60,7 @@ export default function BookingTimeline({
   const current = reachedStep(status, statusHistory, paid);
 
   return (
-    <div className="mt-4 overflow-x-auto rounded-xl border border-slate-100 bg-white px-3 py-3 sm:px-4">
+    <div className="mt-4 overflow-x-auto rounded-xl border border-border bg-card px-3 py-3 sm:px-4">
       <ol className="flex min-w-[320px] items-start" aria-label="Booking progress">
         {STEPS.map((step, index) => {
           const done = index <= current;
@@ -77,7 +77,7 @@ export default function BookingTimeline({
                   className={cn(
                     "h-0.5 flex-1 rounded",
                     index === 0 && "invisible",
-                    done ? "bg-primary" : "bg-slate-200"
+                    done ? "bg-primary" : "bg-muted"
                   )}
                 />
                 <span
@@ -85,9 +85,9 @@ export default function BookingTimeline({
                     "flex size-6 shrink-0 items-center justify-center rounded-full border-2 text-[10px] font-semibold",
                     done
                       ? "border-primary bg-primary text-primary-foreground"
-                      : "border-slate-300 bg-white text-slate-400",
+                      : "border-border bg-card text-muted-foreground/70",
                     active && "ring-4 ring-primary/15",
-                    stopped && active && "border-red-400 bg-red-400 ring-red-100"
+                    stopped && active && "border-red-400 dark:border-red-500 bg-red-400 dark:bg-red-600 ring-red-100 dark:ring-red-900/50"
                   )}
                 >
                   {done && !active ? <Check className="size-3" aria-hidden="true" /> : index + 1}
@@ -96,14 +96,14 @@ export default function BookingTimeline({
                   className={cn(
                     "h-0.5 flex-1 rounded",
                     index === STEPS.length - 1 && "invisible",
-                    index < current ? "bg-primary" : "bg-slate-200"
+                    index < current ? "bg-primary" : "bg-muted"
                   )}
                 />
               </div>
               <span
                 className={cn(
                   "text-center text-[10px] leading-tight sm:text-xs",
-                  done ? "font-medium text-slate-800" : "text-slate-400"
+                  done ? "font-medium text-foreground" : "text-muted-foreground/70"
                 )}
               >
                 {step.label}
@@ -114,7 +114,7 @@ export default function BookingTimeline({
       </ol>
 
       {stopped && (
-        <p className="mt-3 flex items-center gap-1.5 text-xs font-medium text-red-600">
+        <p className="mt-3 flex items-center gap-1.5 text-xs font-medium text-red-600 dark:text-red-300">
           <CircleStop className="size-3.5 shrink-0" aria-hidden="true" />
           {status === "rejected" ? "Request rejected" : "Booking cancelled"} - the
           timeline stopped here.

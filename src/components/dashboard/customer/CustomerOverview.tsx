@@ -90,7 +90,7 @@ export default function CustomerOverview() {
 
       <section aria-labelledby="recent-bookings-heading">
         <div className="flex items-center justify-between">
-          <h2 id="recent-bookings-heading" className="text-sm font-semibold tracking-wide text-slate-500 uppercase">
+          <h2 id="recent-bookings-heading" className="text-sm font-semibold tracking-wide text-muted-foreground uppercase">
             Recent bookings
           </h2>
           {bookingList.length > 0 && (
@@ -111,24 +111,24 @@ export default function CustomerOverview() {
               action={
                 <Link
                   href="/services"
-                  className="inline-flex h-10 items-center rounded-full bg-primary px-5 text-sm font-medium text-white transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
+                  className="inline-flex h-10 items-center rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
                 >
                   Find a Service
                 </Link>
               }
             />
           ) : (
-            <ul className="divide-y divide-slate-100 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
               {recent.map((booking) => (
                 <li
                   key={booking.id}
                   className="flex flex-wrap items-center justify-between gap-3 px-5 py-4"
                 >
                   <div className="min-w-0">
-                    <p className="truncate font-medium text-slate-800">
+                    <p className="truncate font-medium text-foreground">
                       {booking.serviceTitle}
                     </p>
-                    <p className="mt-0.5 text-xs text-slate-500">
+                    <p className="mt-0.5 text-xs text-muted-foreground">
                       {booking.technicianName ?? "Verified Technician"} ·{" "}
                       {formatDate(booking.createdAt)}
                     </p>

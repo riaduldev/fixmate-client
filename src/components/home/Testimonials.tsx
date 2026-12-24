@@ -55,14 +55,14 @@ export default function Testimonials() {
                   />
                 ))}
               </div>
-              <blockquote className="mt-3 flex-1 text-sm leading-relaxed text-slate-600">
+              <blockquote className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
                 “{item.quote}”
               </blockquote>
               <figcaption className="mt-5 border-t border-border pt-4">
                 <span className="block text-sm font-semibold text-foreground">
                   {item.name}
                 </span>
-                <span className="block text-xs text-slate-500">{item.detail}</span>
+                <span className="block text-xs text-muted-foreground">{item.detail}</span>
               </figcaption>
             </figure>
           ))}

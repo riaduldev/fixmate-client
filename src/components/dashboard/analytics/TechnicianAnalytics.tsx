@@ -32,10 +32,10 @@ function RecentBookingRow({ booking }: { booking: BookingActivitySummary }) {
   return (
     <li className="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
       <div className="min-w-0">
-        <p className="truncate font-medium text-slate-800">
+        <p className="truncate font-medium text-foreground">
           {booking.serviceTitle}
         </p>
-        <p className="mt-1 flex items-center gap-1.5 text-xs text-slate-500">
+        <p className="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground">
           <CalendarDays className="size-3.5 shrink-0" aria-hidden="true" />
           {formatDateTime(booking.createdAt)}
         </p>
@@ -125,7 +125,7 @@ export default function TechnicianAnalytics() {
         <div className="flex items-center justify-between gap-4">
           <h2
             id="recent-bookings-heading"
-            className="font-heading text-lg font-semibold text-slate-900"
+            className="font-heading text-lg font-semibold text-foreground"
           >
             Recent bookings
           </h2>
@@ -155,7 +155,7 @@ export default function TechnicianAnalytics() {
               }
             />
           ) : (
-            <ul className="divide-y divide-slate-100 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
               {data.recentBookings.map((booking) => (
                 <RecentBookingRow key={booking.id} booking={booking} />
               ))}

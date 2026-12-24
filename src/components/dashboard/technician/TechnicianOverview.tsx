@@ -53,7 +53,7 @@ export default function TechnicianOverview() {
 
       <section aria-labelledby="incoming-requests-heading">
         <div className="flex items-center justify-between">
-          <h2 id="incoming-requests-heading" className="text-sm font-semibold tracking-wide text-slate-500 uppercase">
+          <h2 id="incoming-requests-heading" className="text-sm font-semibold tracking-wide text-muted-foreground uppercase">
             Incoming requests
           </h2>
           {requestList.length > 0 && (
@@ -73,17 +73,17 @@ export default function TechnicianOverview() {
               message="Customer requests for your services will appear here."
             />
           ) : (
-            <ul className="divide-y divide-slate-100 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
               {recent.map((booking) => (
                 <li
                   key={booking.id}
                   className="flex flex-wrap items-center justify-between gap-3 px-5 py-4"
                 >
                   <div className="min-w-0">
-                    <p className="truncate font-medium text-slate-800">
+                    <p className="truncate font-medium text-foreground">
                       {booking.serviceTitle}
                     </p>
-                    <p className="mt-0.5 text-xs text-slate-500">
+                    <p className="mt-0.5 text-xs text-muted-foreground">
                       {booking.customerName} · {formatDate(booking.createdAt)}
                     </p>
                   </div>

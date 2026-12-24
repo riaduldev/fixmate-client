@@ -47,18 +47,18 @@ export default async function ServiceDetailsPage({
       <main className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
         <Link
           href="/services"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 transition-colors hover:text-primary"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
         >
           <ArrowLeft className="size-4" aria-hidden="true" />
           Back to services
         </Link>
         <div
           role="alert"
-          className="mt-6 flex flex-col items-center rounded-2xl border border-red-200 bg-red-50 px-6 py-10 text-center"
+          className="mt-6 flex flex-col items-center rounded-2xl border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950/40 px-6 py-10 text-center"
         >
-          <CircleAlert className="size-10 text-red-500" aria-hidden="true" />
-          <h1 className="mt-3 font-semibold text-red-700">Could not load this service</h1>
-          <p className="mt-1 text-sm text-red-600">
+          <CircleAlert className="size-10 text-red-500 dark:text-red-400" aria-hidden="true" />
+          <h1 className="mt-3 font-semibold text-red-700 dark:text-red-300">Could not load this service</h1>
+          <p className="mt-1 text-sm text-red-600 dark:text-red-300">
             Please check your connection and try again in a moment.
           </p>
         </div>
@@ -78,7 +78,7 @@ export default async function ServiceDetailsPage({
     <main className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
       <Link
         href="/services"
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 transition-colors hover:text-primary"
+        className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
       >
         <ArrowLeft className="size-4" aria-hidden="true" />
         Back to services
@@ -86,8 +86,8 @@ export default async function ServiceDetailsPage({
 
       <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
         {/* Service information */}
-        <article className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-          <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-100">
+        <article className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+          <div className="relative aspect-[16/9] w-full overflow-hidden bg-muted">
             {service.image ? (
               <Image
                 src={service.image}
@@ -98,17 +98,17 @@ export default async function ServiceDetailsPage({
                 className="object-cover"
               />
             ) : (
-              <div className="flex size-full items-center justify-center text-slate-300">
+              <div className="flex size-full items-center justify-center text-muted-foreground/50">
                 <Wrench className="size-16" aria-hidden="true" />
               </div>
             )}
-            <span className="absolute top-4 left-4 rounded-full bg-white/90 px-3 py-1 text-xs font-medium text-primary shadow-sm backdrop-blur">
+            <span className="absolute top-4 left-4 rounded-full bg-card/90 px-3 py-1 text-xs font-medium text-primary shadow-sm backdrop-blur">
               {service.category}
             </span>
           </div>
 
           <div className="p-6 sm:p-8">
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+            <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
               {service.title}
             </h1>
 
@@ -118,7 +118,7 @@ export default async function ServiceDetailsPage({
               className="mt-2"
             />
 
-            <p className="mt-3 leading-relaxed text-slate-600">
+            <p className="mt-3 leading-relaxed text-muted-foreground">
               {service.description ??
                 "The technician will inspect the device, explain the problem and carry out the repair. Full service details will be provided by the technician."}
             </p>
@@ -165,8 +165,8 @@ export default async function ServiceDetailsPage({
 
           <TechnicianCard technician={service.technician} />
 
-          <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5 text-sm text-slate-600">
-            <p className="flex items-center gap-2 font-medium text-slate-800">
+          <div className="rounded-2xl border border-border bg-muted p-5 text-sm text-muted-foreground">
+            <p className="flex items-center gap-2 font-medium text-foreground">
               <CalendarCheck className="size-4 text-primary" aria-hidden="true" />
               How a request works
             </p>
@@ -193,13 +193,13 @@ function InfoItem({
   value: string;
 }) {
   return (
-    <div className="flex items-start gap-3 rounded-xl border border-slate-100 bg-slate-50/60 p-3.5">
-      <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-white text-primary shadow-sm">
+    <div className="flex items-start gap-3 rounded-xl border border-border bg-muted/60 p-3.5">
+      <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-card text-primary shadow-sm">
         <Icon className="size-4" aria-hidden="true" />
       </span>
       <div className="min-w-0">
-        <dt className="text-xs font-medium text-slate-400">{label}</dt>
-        <dd className="truncate text-sm font-medium text-slate-800">{value}</dd>
+        <dt className="text-xs font-medium text-muted-foreground/70">{label}</dt>
+        <dd className="truncate text-sm font-medium text-foreground">{value}</dd>
       </div>
     </div>
   );

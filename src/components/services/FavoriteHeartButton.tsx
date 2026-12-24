@@ -113,8 +113,8 @@ export function FavoriteHeartButton({ serviceId }: FavoriteHeartButtonProps) {
         <Heart
           className={
             isFavorite
-              ? "size-4 fill-red-500 text-red-500 transition-transform"
-              : "size-4 text-slate-400 transition-colors hover:text-red-500"
+              ? "size-4 fill-red-500 text-red-500 dark:text-red-400 transition-transform"
+              : "size-4 text-muted-foreground/70 transition-colors text-red-500 dark:text-red-400"
           }
           aria-hidden="true"
         />

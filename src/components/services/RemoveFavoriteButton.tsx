@@ -52,7 +52,7 @@ export function RemoveFavoriteButton({
       type="button"
       variant="outline"
       disabled={removing}
-      className="h-9 rounded-full text-red-600 hover:bg-red-50 hover:text-red-700"
+      className="h-9 rounded-full text-red-600 dark:text-red-300 hover:bg-red-50 dark:hover:bg-red-950/40 hover:text-red-700 dark:hover:text-red-300"
       onClick={() => void handleRemove()}
     >
       {removing && <Loader2 className="size-4 animate-spin" aria-hidden="true" />}

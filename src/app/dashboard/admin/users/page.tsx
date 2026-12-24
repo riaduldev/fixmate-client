@@ -87,7 +87,7 @@ export default function AdminUsersPage() {
 
       <div className="relative max-w-sm">
         <Search
-          className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-slate-400"
+          className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground/70"
           aria-hidden="true"
         />
         <label htmlFor="admin-user-search" className="sr-only">
@@ -118,10 +118,10 @@ export default function AdminUsersPage() {
           }
         />
       ) : (
-        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[640px] text-left text-sm">
-              <thead className="bg-slate-50 text-xs tracking-wide text-slate-500 uppercase">
+              <thead className="bg-muted text-xs tracking-wide text-muted-foreground uppercase">
                 <tr>
                   <th scope="col" className="px-5 py-3 font-semibold">User</th>
                   <th scope="col" className="px-5 py-3 font-semibold">Role</th>
@@ -131,23 +131,23 @@ export default function AdminUsersPage() {
                   <th scope="col" className="px-5 py-3 text-right font-semibold">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-border">
                 {users.map((user) => {
                   const isSelf = user.id === session?.user?.id;
                   const busy = busyId === user.id;
 
                   return (
-                    <tr key={user.id} className="transition-colors hover:bg-slate-50/70">
+                    <tr key={user.id} className="transition-colors hover:bg-muted/70">
                       <td className="px-5 py-3.5">
-                        <p className="font-medium text-slate-800">{user.name || "—"}</p>
-                        <p className="text-xs text-slate-500">{user.email}</p>
+                        <p className="font-medium text-foreground">{user.name || "—"}</p>
+                        <p className="text-xs text-muted-foreground">{user.email}</p>
                       </td>
                       <td className="px-5 py-3.5">
                         <StatusBadge status={user.role || "customer"} />
                       </td>
-                      <td className="px-5 py-3.5 text-slate-600">{user.phone || "—"}</td>
-                      <td className="px-5 py-3.5 text-slate-600">{user.area || "—"}</td>
-                      <td className="px-5 py-3.5 text-right text-slate-500">
+                      <td className="px-5 py-3.5 text-muted-foreground">{user.phone || "—"}</td>
+                      <td className="px-5 py-3.5 text-muted-foreground">{user.area || "—"}</td>
+                      <td className="px-5 py-3.5 text-right text-muted-foreground">
                         {formatDate(user.createdAt)}
                       </td>
                       <td className="px-5 py-3.5">
@@ -161,7 +161,7 @@ export default function AdminUsersPage() {
                             onChange={(event) => void changeRole(user, event.target.value)}
                             disabled={busy || isSelf}
                             title={isSelf ? "You cannot change your own role" : undefined}
-                            className="h-9 rounded-lg border border-input bg-transparent px-2 text-sm text-slate-700 outline-none transition-colors focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50"
+                            className="h-9 rounded-lg border border-input bg-transparent px-2 text-sm text-muted-foreground outline-none transition-colors focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50"
                           >
                             {ASSIGNABLE_ROLES.map((role) => (
                               <option key={role} value={role}>
@@ -191,7 +191,7 @@ export default function AdminUsersPage() {
                             </Button>
                           )}
                           {busy && (
-                            <Loader2 className="size-4 animate-spin text-slate-400" aria-hidden="true" />
+                            <Loader2 className="size-4 animate-spin text-muted-foreground/70" aria-hidden="true" />
                           )}
                         </div>
                       </td>

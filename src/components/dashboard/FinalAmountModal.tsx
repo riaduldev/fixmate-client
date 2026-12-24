@@ -58,13 +58,13 @@ export default function FinalAmountModal({
         aria-labelledby="final-amount-title"
         onSubmit={handleSubmit}
         noValidate
-        className="relative w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-xl"
+        className="relative w-full max-w-md rounded-2xl border border-border bg-card p-6 shadow-xl"
       >
-        <h2 id="final-amount-title" className="text-lg font-semibold text-slate-900">
+        <h2 id="final-amount-title" className="text-lg font-semibold text-foreground">
           Complete the job
         </h2>
-        <p className="mt-2 text-sm text-slate-500">
-          Enter the final amount for <span className="font-medium text-slate-700">{serviceTitle}</span>.
+        <p className="mt-2 text-sm text-muted-foreground">
+          Enter the final amount for <span className="font-medium text-muted-foreground">{serviceTitle}</span>.
           The customer will pay this amount.
         </p>
 
@@ -90,7 +90,7 @@ export default function FinalAmountModal({
           {error && (
             <p
               id="final-amount-error"
-              className="flex items-center gap-1.5 text-xs font-medium text-red-600"
+              className="flex items-center gap-1.5 text-xs font-medium text-red-600 dark:text-red-300"
             >
               <CircleAlert className="size-3.5 shrink-0" aria-hidden="true" />
               {error}
@@ -104,7 +104,7 @@ export default function FinalAmountModal({
             variant="outline"
             onClick={onCancel}
             disabled={loading}
-            className="h-10 rounded-full px-5 text-slate-600"
+            className="h-10 rounded-full px-5 text-muted-foreground"
           >
             Cancel
           </Button>

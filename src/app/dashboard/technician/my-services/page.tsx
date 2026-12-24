@@ -80,7 +80,7 @@ export default function MyServicesPage() {
         action={
           <Link
             href="/dashboard/technician/add-service"
-            className="inline-flex h-10 items-center rounded-full bg-primary px-5 text-sm font-medium text-white transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
+            className="inline-flex h-10 items-center rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
           >
             Add Service
           </Link>
@@ -99,7 +99,7 @@ export default function MyServicesPage() {
           action={
             <Link
               href="/dashboard/technician/add-service"
-              className="inline-flex h-10 items-center rounded-full bg-primary px-5 text-sm font-medium text-white transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
+              className="inline-flex h-10 items-center rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
             >
               Create Your First Service
             </Link>
@@ -114,7 +114,7 @@ export default function MyServicesPage() {
             return (
               <li
                 key={service.id}
-                className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+                className="rounded-2xl border border-border bg-card p-5 shadow-sm"
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="flex min-w-0 items-start gap-3">
@@ -132,10 +132,10 @@ export default function MyServicesPage() {
                       </span>
                     )}
                     <div className="min-w-0">
-                      <h2 className="truncate font-semibold text-slate-900">
+                      <h2 className="truncate font-semibold text-foreground">
                         {service.title}
                       </h2>
-                      <p className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-500">
+                      <p className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
                         <span>{service.category}</span>
                         <span className="inline-flex items-center gap-1.5">
                           {isStore ? (
@@ -154,8 +154,8 @@ export default function MyServicesPage() {
                     <span
                       className={
                         service.isAvailable === false
-                          ? "inline-flex rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600 ring-1 ring-slate-200"
-                          : "inline-flex rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700 ring-1 ring-emerald-200"
+                          ? "inline-flex rounded-full bg-muted px-2.5 py-1 text-xs font-medium text-muted-foreground ring-1 ring-border"
+                          : "inline-flex rounded-full bg-emerald-50 dark:bg-emerald-950/40 px-2.5 py-1 text-xs font-medium text-emerald-700 dark:text-emerald-300 ring-1 ring-emerald-200 dark:ring-emerald-800"
                       }
                     >
                       {service.isAvailable === false ? "Hidden" : "Available"}
@@ -164,9 +164,9 @@ export default function MyServicesPage() {
                 </div>
 
                 <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-                  <p className="text-sm text-slate-500">
+                  <p className="text-sm text-muted-foreground">
                     Starting price:{" "}
-                    <span className="font-semibold text-slate-800">
+                    <span className="font-semibold text-foreground">
                       {formatCurrency(service.startingPrice)}
                     </span>
                   </p>
@@ -201,7 +201,7 @@ export default function MyServicesPage() {
                       type="button"
                       variant="outline"
                       onClick={() => setServiceToDelete(service)}
-                      className="h-9 rounded-full text-red-600 hover:bg-red-50 hover:text-red-700"
+                      className="h-9 rounded-full text-red-600 dark:text-red-300 hover:bg-red-50 dark:hover:bg-red-950/40 hover:text-red-700 dark:hover:text-red-300"
                     >
                       <Trash2 className="size-4" aria-hidden="true" />
                       Delete

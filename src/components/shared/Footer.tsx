@@ -34,12 +34,12 @@ export default function Footer() {
           {/* Brand */}
           <div className="lg:col-span-2">
             <Logo />
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-500">
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">
               Smart device and home appliance repair, made simple. Find
               verified technicians, book a repair, and pay only after the job
               is done.
             </p>
-            <p className="mt-4 flex items-center gap-2 text-sm text-slate-500">
+            <p className="mt-4 flex items-center gap-2 text-sm text-muted-foreground">
               <MapPin className="size-4 shrink-0 text-primary" aria-hidden="true" />
               Serving repair requests across Bangladesh
             </p>
@@ -47,13 +47,13 @@ export default function Footer() {
 
           {/* Explore */}
           <nav aria-label="Footer: explore">
-            <h2 className="text-sm font-semibold text-slate-900">Explore</h2>
+            <h2 className="text-sm font-semibold text-foreground">Explore</h2>
             <ul className="mt-4 space-y-2.5">
               {EXPLORE_LINKS.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-slate-500 transition-colors hover:text-primary"
+                    className="text-sm text-muted-foreground transition-colors hover:text-primary"
                   >
                     {link.label}
                   </Link>
@@ -64,27 +64,27 @@ export default function Footer() {
 
           {/* Account */}
           <nav aria-label="Footer: account">
-            <h2 className="text-sm font-semibold text-slate-900">Account</h2>
+            <h2 className="text-sm font-semibold text-foreground">Account</h2>
             <ul className="mt-4 space-y-2.5">
               {ACCOUNT_LINKS.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-slate-500 transition-colors hover:text-primary"
+                    className="text-sm text-muted-foreground transition-colors hover:text-primary"
                   >
                     {link.label}
                   </Link>
                 </li>
               ))}
             </ul>
-            <p className="mt-6 flex items-center gap-2 text-sm text-slate-500">
+            <p className="mt-6 flex items-center gap-2 text-sm text-muted-foreground">
               <Mail className="size-4 shrink-0 text-primary" aria-hidden="true" />
               Reach us through the app once support is live
             </p>
           </nav>
         </div>
 
-        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-slate-200 pt-6 text-xs text-slate-400 sm:flex-row">
+        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-border pt-6 text-xs text-muted-foreground/70 sm:flex-row">
           <p>© {CURRENT_YEAR} FixMate. All rights reserved.</p>
           <p>Built for customers, technicians and admins.</p>
         </div>

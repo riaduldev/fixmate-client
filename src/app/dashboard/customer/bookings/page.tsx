@@ -103,7 +103,7 @@ export default function CustomerBookingsPage() {
           action={
             <Link
               href="/services"
-              className="inline-flex h-10 items-center rounded-full bg-primary px-5 text-sm font-medium text-white transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
+              className="inline-flex h-10 items-center rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
             >
               Browse Services
             </Link>
@@ -122,7 +122,7 @@ export default function CustomerBookingsPage() {
             return (
               <li
                 key={booking.id}
-                className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+                className="rounded-2xl border border-border bg-card p-5 shadow-sm"
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="flex min-w-0 items-start gap-3">
@@ -140,10 +140,10 @@ export default function CustomerBookingsPage() {
                       </span>
                     )}
                     <div className="min-w-0">
-                      <h2 className="truncate font-semibold text-slate-900">
+                      <h2 className="truncate font-semibold text-foreground">
                         {booking.serviceTitle}
                       </h2>
-                      <p className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-500">
+                      <p className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
                         <span className="inline-flex items-center gap-1.5">
                           <Wrench className="size-4" aria-hidden="true" />
                           {booking.technicianId ? (
@@ -170,32 +170,32 @@ export default function CustomerBookingsPage() {
                   </div>
                 </div>
 
-                <div className="mt-3 rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-600">
+                <div className="mt-3 rounded-xl bg-muted px-4 py-3 text-sm text-muted-foreground">
                   <p className="flex items-start gap-1.5">
-                    <MapPin className="mt-0.5 size-4 shrink-0 text-slate-400" aria-hidden="true" />
+                    <MapPin className="mt-0.5 size-4 shrink-0 text-muted-foreground/70" aria-hidden="true" />
                     {booking.address}
                   </p>
-                  <p className="mt-1.5 line-clamp-2 text-slate-500">
+                  <p className="mt-1.5 line-clamp-2 text-muted-foreground">
                     {booking.issueDescription}
                   </p>
                 </div>
 
                 <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-                  <p className="text-sm text-slate-500">
+                  <p className="text-sm text-muted-foreground">
                     Base price:{" "}
-                    <span className="font-semibold text-slate-800">
+                    <span className="font-semibold text-foreground">
                       {formatCurrency(booking.startingPrice)}
                     </span>
                     {typeof booking.finalAmount === "number" && (
                       <>
-                        <span className="mx-2 text-slate-300">·</span>
+                        <span className="mx-2 text-muted-foreground/50">·</span>
                         Final amount:{" "}
-                        <span className="font-semibold text-slate-800">
+                        <span className="font-semibold text-foreground">
                           {formatCurrency(booking.finalAmount)}
                         </span>
                       </>
                     )}
-                    <span className="mx-2 text-slate-300">·</span>
+                    <span className="mx-2 text-muted-foreground/50">·</span>
                     Requested {formatDate(booking.createdAt)}
                   </p>
 
@@ -221,7 +221,7 @@ export default function CustomerBookingsPage() {
                         type="button"
                         variant="outline"
                         onClick={() => setBookingToCancel(booking)}
-                        className="h-9 rounded-full text-red-600 hover:bg-red-50 hover:text-red-700"
+                        className="h-9 rounded-full text-red-600 dark:text-red-300 hover:bg-red-50 dark:hover:bg-red-950/40 hover:text-red-700 dark:hover:text-red-300"
                       >
                         Cancel Booking
                       </Button>

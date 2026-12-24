@@ -18,11 +18,11 @@ export default function TechnicianCard({
   return (
     <section
       aria-labelledby="technician-heading"
-      className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+      className="rounded-2xl border border-border bg-card p-5 shadow-sm"
     >
       <h2
         id="technician-heading"
-        className="text-sm font-semibold tracking-wide text-slate-400 uppercase"
+        className="text-sm font-semibold tracking-wide text-muted-foreground/70 uppercase"
       >
         About the technician
       </h2>
@@ -42,11 +42,11 @@ export default function TechnicianCard({
           </span>
         )}
         <div className="min-w-0">
-          <p className="truncate font-semibold text-slate-900">
+          <p className="truncate font-semibold text-foreground">
             {technician.name || "Verified Technician"}
           </p>
           {technician.area && (
-            <p className="flex items-center gap-1 text-sm text-slate-500">
+            <p className="flex items-center gap-1 text-sm text-muted-foreground">
               <MapPin className="size-3.5 shrink-0" aria-hidden="true" />
               {technician.area}
             </p>
@@ -55,7 +55,7 @@ export default function TechnicianCard({
       </div>
 
       {technician.bio && (
-        <p className="mt-4 text-sm leading-relaxed text-slate-600">
+        <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
           {technician.bio}
         </p>
       )}

@@ -36,17 +36,17 @@ export default function CustomerPaymentsPage() {
           action={
             <Link
               href="/dashboard/customer/bookings"
-              className="inline-flex h-10 items-center rounded-full border border-slate-200 bg-white px-5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-950 focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
+              className="inline-flex h-10 items-center rounded-full border border-border bg-card px-5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
             >
               View My Bookings
             </Link>
           }
         />
       ) : (
-        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[680px] text-left text-sm">
-              <thead className="bg-slate-50 text-xs tracking-wide text-slate-500 uppercase">
+              <thead className="bg-muted text-xs tracking-wide text-muted-foreground uppercase">
                 <tr>
                   <th scope="col" className="px-5 py-3 font-semibold">Service</th>
                   <th scope="col" className="px-5 py-3 font-semibold">Technician</th>
@@ -57,22 +57,22 @@ export default function CustomerPaymentsPage() {
                   <th scope="col" className="px-5 py-3 font-semibold">Invoice</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-border">
                 {data.map((payment) => (
                   <tr key={payment.id}>
-                    <td className="px-5 py-3.5 font-medium text-slate-800">
+                    <td className="px-5 py-3.5 font-medium text-foreground">
                       {payment.serviceTitle ?? "—"}
                     </td>
-                    <td className="px-5 py-3.5 text-slate-600">
+                    <td className="px-5 py-3.5 text-muted-foreground">
                       {payment.technicianName ?? "—"}
                     </td>
-                    <td className="px-5 py-3.5 font-mono text-xs text-slate-500">
+                    <td className="px-5 py-3.5 font-mono text-xs text-muted-foreground">
                       {payment.transactionId ?? payment.id.slice(-8)}
                     </td>
-                    <td className="px-5 py-3.5 text-slate-600">
+                    <td className="px-5 py-3.5 text-muted-foreground">
                       {formatDate(payment.createdAt)}
                     </td>
-                    <td className="px-5 py-3.5 text-right font-medium text-slate-800">
+                    <td className="px-5 py-3.5 text-right font-medium text-foreground">
                       {formatCurrency(payment.amount, "—")}
                     </td>
                     <td className="px-5 py-3.5 text-right">

@@ -19,6 +19,7 @@ import { getInitials } from "@/lib/initials";
 import { cn } from "@/lib/utils";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { buttonVariants } from "@/components/ui/button";
+import ThemeToggle from "@/components/ui/theme-toggle";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -106,7 +107,7 @@ export default function Navbar() {
                   "group relative py-2 text-sm font-medium transition-colors",
                   active
                     ? "text-primary"
-                    : "text-slate-600 hover:text-slate-950"
+                    : "text-muted-foreground hover:text-foreground"
                 )}
               >
                 {link.label}
@@ -124,11 +125,12 @@ export default function Navbar() {
 
         {/* Right side: auth buttons / user menu (desktop) + hamburger (mobile) */}
         <div className="flex items-center gap-2 sm:gap-3">
+          <ThemeToggle />
           {isPending ? (
             // Keep the space reserved while the session is loading.
             <div className="hidden items-center gap-2 md:flex" aria-hidden="true">
-              <div className="h-9 w-20 animate-pulse rounded-full bg-slate-100" />
-              <div className="h-9 w-24 animate-pulse rounded-full bg-slate-100" />
+              <div className="h-9 w-20 animate-pulse rounded-full bg-muted" />
+              <div className="h-9 w-24 animate-pulse rounded-full bg-muted" />
             </div>
            ) : user ? (
              <>
@@ -138,7 +140,7 @@ export default function Navbar() {
              <div className="hidden md:block">
                <DropdownMenu>
                 <DropdownMenuTrigger
-                  className="flex items-center gap-2 rounded-full py-1 pr-1.5 pl-1 outline-none transition-colors hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-ring/50"
+                  className="flex items-center gap-2 rounded-full py-1 pr-1.5 pl-1 outline-none transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50"
                   aria-label="Open user menu"
                 >
                   <Avatar>
@@ -149,19 +151,19 @@ export default function Navbar() {
                       {getInitials(user.name, user.email)}
                     </AvatarFallback>
                   </Avatar>
-                  <span className="hidden max-w-32 truncate text-sm font-medium text-slate-800 lg:block">
+                  <span className="hidden max-w-32 truncate text-sm font-medium text-foreground lg:block">
                     {displayName}
                   </span>
-                  <ChevronDown className="size-4 text-slate-500" />
+                  <ChevronDown className="size-4 text-muted-foreground" />
                 </DropdownMenuTrigger>
 
                 <DropdownMenuContent align="end" style={{ minWidth: "16rem" }}>
                   {/* Menu header: name, email and role badge */}
                   <div className="px-2.5 py-2">
-                    <p className="truncate text-sm font-semibold text-slate-900">
+                    <p className="truncate text-sm font-semibold text-foreground">
                       {displayName}
                     </p>
-                    <p className="truncate text-xs text-slate-500">{user.email}</p>
+                    <p className="truncate text-xs text-muted-foreground">{user.email}</p>
                     <span className="mt-1.5 inline-flex rounded-full bg-accent px-2 py-0.5 text-xs font-medium text-accent-foreground ring-1 ring-primary/20">
                       {ROLE_LABELS[role]}
                     </span>
@@ -204,7 +206,7 @@ export default function Navbar() {
                 href="/sign-in"
                 className={cn(
                   buttonVariants({ variant: "ghost" }),
-                  "h-9 rounded-full px-4 text-slate-700 hover:text-slate-950"
+                  "h-9 rounded-full px-4 text-muted-foreground hover:text-foreground"
                 )}
               >
                 Sign In
@@ -222,7 +224,7 @@ export default function Navbar() {
             aria-expanded={mobileOpen}
             aria-controls="fixmate-mobile-menu"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            className="inline-flex size-10 items-center justify-center rounded-lg text-slate-700 transition-colors hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none md:hidden"
+            className="inline-flex size-10 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none md:hidden"
           >
             {mobileOpen ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>
@@ -242,13 +244,13 @@ export default function Navbar() {
         <div className="overflow-hidden">
           <nav
             aria-label="Mobile"
-            className="space-y-1 border-t border-slate-100 px-4 py-4 sm:px-6"
+            className="space-y-1 border-t border-border px-4 py-4 sm:px-6"
           >
             {isPending ? (
               <div className="space-y-2 py-2" aria-hidden="true">
-                <div className="h-10 animate-pulse rounded-lg bg-slate-100" />
-                <div className="h-10 animate-pulse rounded-lg bg-slate-100" />
-                <div className="h-10 animate-pulse rounded-lg bg-slate-100" />
+                <div className="h-10 animate-pulse rounded-lg bg-muted" />
+                <div className="h-10 animate-pulse rounded-lg bg-muted" />
+                <div className="h-10 animate-pulse rounded-lg bg-muted" />
               </div>
             ) : (
               <>
@@ -265,10 +267,10 @@ export default function Navbar() {
                         </AvatarFallback>
                       </Avatar>
                       <div className="min-w-0">
-                        <p className="truncate text-sm font-semibold text-slate-900">
+                        <p className="truncate text-sm font-semibold text-foreground">
                           {displayName}
                         </p>
-                        <p className="truncate text-xs text-slate-500">
+                        <p className="truncate text-xs text-muted-foreground">
                           {user.email}
                         </p>
                       </div>
@@ -276,7 +278,7 @@ export default function Navbar() {
                         {ROLE_LABELS[role]}
                       </span>
                     </div>
-                    <div className="my-2 border-t border-slate-100" />
+                    <div className="my-2 border-t border-border" />
                   </>
                 )}
 
@@ -293,7 +295,7 @@ export default function Navbar() {
                         "flex items-center rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
                         active
                           ? "bg-accent text-accent-foreground"
-                          : "text-slate-700 hover:bg-muted hover:text-slate-950"
+                          : "text-muted-foreground hover:bg-muted hover:text-foreground"
                       )}
                     >
                       {link.label}
@@ -304,11 +306,11 @@ export default function Navbar() {
                 {/* Auth actions / dashboard actions */}
                 {user ? (
                   <>
-                    <div className="my-2 border-t border-slate-100" />
+                    <div className="my-2 border-t border-border" />
                     <Link
                       href={ROLE_DASHBOARD[role]}
                       onClick={() => setMobileOpen(false)}
-                      className="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-950"
+                      className="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                     >
                       <LayoutDashboard className="size-4" />
                       Dashboard
@@ -316,7 +318,7 @@ export default function Navbar() {
                     <Link
                       href="/dashboard/profile"
                       onClick={() => setMobileOpen(false)}
-                      className="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-950"
+                      className="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                     >
                       <User className="size-4" />
                       Update Profile
@@ -324,7 +326,7 @@ export default function Navbar() {
                     <button
                       type="button"
                       onClick={() => void handleSignOut()}
-                      className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-sm font-medium text-red-600 transition-colors hover:bg-red-50"
+                      className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-sm font-medium text-red-600 dark:text-red-300 transition-colors hover:bg-red-50 dark:hover:bg-red-950/40"
                     >
                       <LogOut className="size-4" />
                       Sign Out

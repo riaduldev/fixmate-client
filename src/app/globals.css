@@ -78,6 +78,12 @@
   --chart-3: #0284c7;
   --chart-4: #d97706;
   --chart-5: #64748b;
+  --status-requested: #0284c7;
+  --status-accepted: #4f46e5;
+  --status-in-progress: #d97706;
+  --status-completed: #059669;
+  --status-rejected: #dc2626;
+  --status-neutral: #64748b;
   --radius: 0.75rem;
   --sidebar: #ffffff;
   --sidebar-foreground: #1e293b;
@@ -90,37 +96,43 @@
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --background: #111a19;
+  --foreground: #e7f0ee;
+  --card: #192321;
+  --card-foreground: #e7f0ee;
+  --popover: #1d2927;
+  --popover-foreground: #e7f0ee;
+  --primary: #2dd4bf;
+  --primary-foreground: #07332f;
+  --secondary: #273532;
+  --secondary-foreground: #e7f0ee;
+  --muted: #202d2a;
+  --muted-foreground: #a7b8b4;
+  --accent: #173c36;
+  --accent-foreground: #a7f3e5;
+  --destructive: #b91c1c;
+  --border: #344440;
+  --input: #3a4b47;
+  --ring: #2dd4bf;
+  --chart-1: #2dd4bf;
+  --chart-2: #fb923c;
+  --chart-3: #38bdf8;
+  --chart-4: #fbbf24;
+  --chart-5: #94a3b8;
+  --status-requested: #38bdf8;
+  --status-accepted: #818cf8;
+  --status-in-progress: #fbbf24;
+  --status-completed: #34d399;
+  --status-rejected: #f87171;
+  --status-neutral: #94a3b8;
+  --sidebar: #192321;
+  --sidebar-foreground: #e7f0ee;
+  --sidebar-primary: #2dd4bf;
+  --sidebar-primary-foreground: #07332f;
+  --sidebar-accent: #173c36;
+  --sidebar-accent-foreground: #a7f3e5;
+  --sidebar-border: #344440;
+  --sidebar-ring: #2dd4bf;
 }
 
 @layer base {

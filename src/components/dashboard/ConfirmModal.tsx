@@ -52,12 +52,12 @@ export default function ConfirmModal({
         aria-modal="true"
         aria-labelledby="confirm-modal-title"
         aria-describedby="confirm-modal-message"
-        className="relative w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-xl"
+        className="relative w-full max-w-md rounded-2xl border border-border bg-card p-6 shadow-xl"
       >
-        <h2 id="confirm-modal-title" className="text-lg font-semibold text-slate-900">
+        <h2 id="confirm-modal-title" className="text-lg font-semibold text-foreground">
           {title}
         </h2>
-        <p id="confirm-modal-message" className="mt-2 text-sm leading-relaxed text-slate-500">
+        <p id="confirm-modal-message" className="mt-2 text-sm leading-relaxed text-muted-foreground">
           {message}
         </p>
 
@@ -67,7 +67,7 @@ export default function ConfirmModal({
             variant="outline"
             onClick={onCancel}
             disabled={loading}
-            className="h-10 rounded-full px-5 text-slate-600"
+            className="h-10 rounded-full px-5 text-muted-foreground"
           >
             {cancelLabel}
           </Button>
@@ -76,10 +76,10 @@ export default function ConfirmModal({
             onClick={onConfirm}
             disabled={loading}
             className={cn(
-              "h-10 rounded-full px-5 text-white",
+              "h-10 rounded-full px-5",
               destructive
-                ? "bg-red-600 hover:bg-red-700"
-                : "bg-primary hover:bg-primary/90"
+                ? "bg-red-600 text-white hover:bg-red-700"
+                : "bg-primary text-primary-foreground hover:bg-primary/90"
             )}
           >
             {loading && <Loader2 className="size-4 animate-spin" aria-hidden="true" />}

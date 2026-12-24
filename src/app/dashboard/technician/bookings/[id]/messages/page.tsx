@@ -21,7 +21,7 @@ export default async function TechnicianBookingMessagesPage({
     <div className="w-full space-y-4">
       <Link
         href="/dashboard/technician/requests"
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 transition-colors hover:text-primary"
+        className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
       >
         <ArrowLeft className="size-4" aria-hidden="true" />
         Back to Manage Requests

@@ -63,20 +63,20 @@ export default async function TechnicianProfilePage({
       <main className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
         <Link
           href="/services"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 transition-colors hover:text-primary"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
         >
           <ArrowLeft className="size-4" aria-hidden="true" />
           Back to services
         </Link>
         <div
           role="alert"
-          className="mt-6 flex flex-col items-center rounded-2xl border border-red-200 bg-red-50 px-6 py-10 text-center"
+          className="mt-6 flex flex-col items-center rounded-2xl border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950/40 px-6 py-10 text-center"
         >
-          <CircleAlert className="size-10 text-red-500" aria-hidden="true" />
-          <h1 className="mt-3 font-semibold text-red-700">
+          <CircleAlert className="size-10 text-red-500 dark:text-red-400" aria-hidden="true" />
+          <h1 className="mt-3 font-semibold text-red-700 dark:text-red-300">
             Could not load this technician
           </h1>
-          <p className="mt-1 text-sm text-red-600">
+          <p className="mt-1 text-sm text-red-600 dark:text-red-300">
             Please check your connection and try again in a moment.
           </p>
         </div>
@@ -91,7 +91,7 @@ export default async function TechnicianProfilePage({
     <main className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
       <Link
         href="/services"
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 transition-colors hover:text-primary"
+        className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
       >
         <ArrowLeft className="size-4" aria-hidden="true" />
         Back to services

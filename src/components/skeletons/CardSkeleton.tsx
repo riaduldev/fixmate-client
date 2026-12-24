@@ -22,7 +22,7 @@ export default function CardSkeleton({
       {Array.from({ length: count }).map((_, index) => (
         <div
           key={index}
-          className="h-40 animate-pulse rounded-2xl border border-slate-200 bg-white"
+          className="h-40 animate-pulse rounded-2xl border border-border bg-card"
         />
       ))}
     </div>

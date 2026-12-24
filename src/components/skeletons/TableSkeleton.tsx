@@ -17,19 +17,19 @@ export default function TableSkeleton({
   return (
     <div
       className={cn(
-        "overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm",
+        "overflow-hidden rounded-2xl border border-border bg-card shadow-sm",
         className
       )}
       aria-hidden="true"
     >
-      <div className="h-10 animate-pulse border-b border-slate-100 bg-slate-50" />
-      <div className="divide-y divide-slate-100">
+      <div className="h-10 animate-pulse border-b border-border bg-muted" />
+      <div className="divide-y divide-border">
         {Array.from({ length: rows }).map((_, index) => (
           <div key={index} className="flex items-center gap-4 px-5 py-4">
-            <div className="h-4 w-1/3 animate-pulse rounded bg-slate-100" />
-            <div className="h-4 w-1/5 animate-pulse rounded bg-slate-100" />
-            <div className="h-4 flex-1 animate-pulse rounded bg-slate-100" />
-            <div className="h-6 w-16 animate-pulse rounded-full bg-slate-100" />
+            <div className="h-4 w-1/3 animate-pulse rounded bg-muted" />
+            <div className="h-4 w-1/5 animate-pulse rounded bg-muted" />
+            <div className="h-4 flex-1 animate-pulse rounded bg-muted" />
+            <div className="h-6 w-16 animate-pulse rounded-full bg-muted" />
           </div>
         ))}
       </div>

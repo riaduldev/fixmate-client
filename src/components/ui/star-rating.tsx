@@ -29,7 +29,7 @@ export default function StarRating({
           aria-hidden="true"
           className={cn(
             "size-3.5 shrink-0",
-            star <= rounded ? "fill-amber-400 text-amber-400" : "text-slate-300"
+            star <= rounded ? "fill-amber-400 text-amber-400" : "text-muted-foreground/50"
           )}
         />
       ))}

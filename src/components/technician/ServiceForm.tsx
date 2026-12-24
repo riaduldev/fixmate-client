@@ -178,14 +178,14 @@ export default function ServiceForm({
   }
 
   const selectClassName =
-    "h-10 w-full rounded-lg border border-input bg-transparent px-3 text-sm text-slate-800 outline-none transition-colors focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50";
+    "h-10 w-full rounded-lg border border-input bg-transparent px-3 text-sm text-foreground outline-none transition-colors focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50";
   const busy = loading || uploading;
 
   return (
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8"
+      className="rounded-2xl border border-border bg-card p-6 shadow-sm sm:p-8"
     >
       <div className="grid gap-5 sm:grid-cols-2">
         {/* Identity of the signed-in technician (session values, read-only). */}
@@ -198,7 +198,7 @@ export default function ServiceForm({
                 value={session.user.name ?? ""}
                 readOnly
                 aria-readonly="true"
-                className="h-10 bg-slate-50 text-slate-500"
+                className="h-10 bg-muted text-muted-foreground"
               />
             </div>
             <div className="space-y-1.5">
@@ -208,7 +208,7 @@ export default function ServiceForm({
                 value={session.user.email}
                 readOnly
                 aria-readonly="true"
-                className="h-10 bg-slate-50 text-slate-500"
+                className="h-10 bg-muted text-muted-foreground"
               />
             </div>
           </>
@@ -327,7 +327,7 @@ export default function ServiceForm({
           <Label htmlFor="service-image">Service image (optional)</Label>
           <label
             htmlFor="service-image"
-            className="flex h-10 cursor-pointer items-center gap-2 rounded-lg border border-dashed border-slate-300 bg-slate-50 px-3 text-sm text-slate-500 transition-colors hover:border-primary/40 hover:text-primary"
+            className="flex h-10 cursor-pointer items-center gap-2 rounded-lg border border-dashed border-border bg-muted px-3 text-sm text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
           >
             {uploading ? (
               <Loader2 className="size-4 animate-spin" aria-hidden="true" />
@@ -345,7 +345,7 @@ export default function ServiceForm({
             className="sr-only"
           />
           {image && (
-            <div className="relative mt-2 aspect-video w-full max-w-sm overflow-hidden rounded-xl border border-slate-200 bg-slate-100">
+            <div className="relative mt-2 aspect-video w-full max-w-sm overflow-hidden rounded-xl border border-border bg-muted">
               <Image
                 src={image}
                 alt="Service image preview"
@@ -377,7 +377,7 @@ export default function ServiceForm({
         </div>
       </div>
 
-      <p className="mt-5 flex items-start gap-1.5 text-xs text-slate-400">
+      <p className="mt-5 flex items-start gap-1.5 text-xs text-muted-foreground/70">
         <Info className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
         {isEdit
           ? "Saving changes sends the service back to review, so an admin approves it again."
@@ -388,7 +388,7 @@ export default function ServiceForm({
         <Button
           type="submit"
           disabled={busy}
-          className="h-11 rounded-full bg-primary px-8 text-white hover:bg-primary/90"
+          className="h-11 rounded-full bg-primary px-8 text-primary-foreground hover:bg-primary/90"
         >
           {loading ? (
             <>
@@ -407,7 +407,7 @@ export default function ServiceForm({
             variant="outline"
             onClick={onCancel}
             disabled={busy}
-            className="h-11 rounded-full px-6 text-slate-600"
+            className="h-11 rounded-full px-6 text-muted-foreground"
           >
             Cancel
           </Button>
@@ -421,7 +421,7 @@ export default function ServiceForm({
 function FieldError({ id, message }: { id: string; message?: string }) {
   if (!message) return null;
   return (
-    <p id={id} className="flex items-center gap-1.5 text-xs font-medium text-red-600">
+    <p id={id} className="flex items-center gap-1.5 text-xs font-medium text-red-600 dark:text-red-300">
       <CircleAlert className="size-3.5 shrink-0" aria-hidden="true" />
       {message}
     </p>

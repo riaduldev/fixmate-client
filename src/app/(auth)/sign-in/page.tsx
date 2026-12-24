@@ -179,7 +179,7 @@ function SignInForm() {
             <Button
               type="submit"
               disabled={loading}
-              className="h-11 w-full rounded-full bg-primary text-white hover:bg-primary/90"
+              className="h-11 w-full rounded-full bg-primary text-primary-foreground hover:bg-primary/90"
             >
               {loading ? (
                 <>
@@ -193,11 +193,11 @@ function SignInForm() {
           </form>
 
           <div className="my-6 flex items-center gap-3" aria-hidden="true">
-            <span className="h-px flex-1 bg-slate-200" />
-            <span className="text-xs font-medium tracking-wide text-slate-400 uppercase">
+            <span className="h-px flex-1 bg-muted" />
+            <span className="text-xs font-medium tracking-wide text-muted-foreground/70 uppercase">
               or continue with
             </span>
-            <span className="h-px flex-1 bg-slate-200" />
+            <span className="h-px flex-1 bg-muted" />
           </div>
 
           {/* Google: honour a safe intended destination if there is one,
@@ -207,7 +207,7 @@ function SignInForm() {
         </CardContent>
 
         <CardFooter className="justify-center">
-          <p className="text-sm text-slate-600">
+          <p className="text-sm text-muted-foreground">
             Don’t have an account?{" "}
             <Link
               href="/sign-up"
@@ -226,7 +226,7 @@ function SignInForm() {
 function FieldError({ id, message }: { id: string; message?: string }) {
   if (!message) return null;
   return (
-    <p id={id} className="flex items-center gap-1.5 text-xs font-medium text-red-600">
+    <p id={id} className="flex items-center gap-1.5 text-xs font-medium text-red-600 dark:text-red-300">
       <CircleAlert className="size-3.5 shrink-0" aria-hidden="true" />
       {message}
     </p>
@@ -237,15 +237,15 @@ function FieldError({ id, message }: { id: string; message?: string }) {
 function SignInCardSkeleton() {
   return (
     <div
-      className="rounded-xl bg-white p-6 shadow-lg shadow-slate-900/5 ring-1 ring-foreground/10"
+      className="rounded-xl bg-card p-6 shadow-lg shadow-slate-900/5 ring-1 ring-foreground/10"
       aria-hidden="true"
     >
-      <div className="mx-auto h-7 w-40 animate-pulse rounded bg-slate-100" />
-      <div className="mt-3 mx-auto h-4 w-56 animate-pulse rounded bg-slate-100" />
+      <div className="mx-auto h-7 w-40 animate-pulse rounded bg-muted" />
+      <div className="mt-3 mx-auto h-4 w-56 animate-pulse rounded bg-muted" />
       <div className="mt-6 space-y-4">
-        <div className="h-10 animate-pulse rounded-lg bg-slate-100" />
-        <div className="h-10 animate-pulse rounded-lg bg-slate-100" />
-        <div className="h-11 animate-pulse rounded-full bg-slate-100" />
+        <div className="h-10 animate-pulse rounded-lg bg-muted" />
+        <div className="h-10 animate-pulse rounded-lg bg-muted" />
+        <div className="h-11 animate-pulse rounded-full bg-muted" />
       </div>
     </div>
   );

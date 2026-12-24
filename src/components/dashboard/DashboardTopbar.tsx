@@ -23,6 +23,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import Logo from "@/components/shared/Logo";
+import ThemeToggle from "@/components/ui/theme-toggle";
 
 interface DashboardTopbarProps {
   user: { name: string; email: string; image?: string | null };
@@ -66,7 +67,7 @@ export default function DashboardTopbar({
           onClick={onOpenSidebar}
           aria-label="Open sidebar"
           aria-controls="dashboard-sidebar"
-          className="inline-flex size-10 items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none lg:hidden"
+          className="inline-flex size-10 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none lg:hidden"
         >
           <Menu className="size-5" />
         </button>
@@ -77,7 +78,7 @@ export default function DashboardTopbar({
           aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
           aria-controls="dashboard-sidebar"
           aria-expanded={!collapsed}
-          className="hidden size-10 items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none lg:inline-flex"
+          className="hidden size-10 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none lg:inline-flex"
         >
           <PanelLeft className="size-5" />
         </button>
@@ -85,7 +86,7 @@ export default function DashboardTopbar({
         <div className="lg:hidden">
           <Logo />
         </div>
-        <span className="hidden text-sm font-medium text-slate-400 lg:inline">
+        <span className="hidden text-sm font-medium text-muted-foreground/70 lg:inline">
           Dashboard
         </span>
         {/* Home: present on every dashboard page, all screen sizes */}
@@ -93,20 +94,21 @@ export default function DashboardTopbar({
           href="/"
           aria-label="Go to the FixMate home page"
           title="Home"
-          className="inline-flex size-10 items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-muted hover:text-primary focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
+          className="inline-flex size-10 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-primary focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
         >
           <House className="size-5" aria-hidden="true" />
         </Link>
       </div>
 
       <div className="flex items-center gap-2 sm:gap-3">
+        <ThemeToggle />
         <span className="hidden rounded-full bg-accent px-2.5 py-1 text-xs font-medium text-primary ring-1 ring-primary/20 sm:inline-flex">
           {ROLE_LABELS[role]}
         </span>
 
         <DropdownMenu>
           <DropdownMenuTrigger
-            className="flex items-center gap-2 rounded-full py-1 pr-1.5 pl-1 outline-none transition-colors hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-ring/50"
+            className="flex items-center gap-2 rounded-full py-1 pr-1.5 pl-1 outline-none transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50"
             aria-label="Open account menu"
           >
             <Avatar>
@@ -115,18 +117,18 @@ export default function DashboardTopbar({
                 {getInitials(user.name, user.email)}
               </AvatarFallback>
             </Avatar>
-            <span className="hidden max-w-36 truncate text-sm font-medium text-slate-800 sm:block">
+            <span className="hidden max-w-36 truncate text-sm font-medium text-foreground sm:block">
               {displayName}
             </span>
-            <ChevronDown className="size-4 text-slate-500" />
+            <ChevronDown className="size-4 text-muted-foreground" />
           </DropdownMenuTrigger>
 
           <DropdownMenuContent align="end" style={{ minWidth: "16rem" }}>
             <div className="px-2.5 py-2">
-              <p className="truncate text-sm font-semibold text-slate-900">
+              <p className="truncate text-sm font-semibold text-foreground">
                 {displayName}
               </p>
-              <p className="truncate text-xs text-slate-500">{user.email}</p>
+              <p className="truncate text-xs text-muted-foreground">{user.email}</p>
               <span className="mt-1.5 inline-flex rounded-full bg-accent px-2 py-0.5 text-xs font-medium text-primary ring-1 ring-primary/20">
                 {ROLE_LABELS[role]}
               </span>

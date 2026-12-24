@@ -22,7 +22,7 @@ export default function StatsSkeleton({
       {Array.from({ length: cards }).map((_, index) => (
         <div
           key={index}
-          className="h-28 animate-pulse rounded-2xl border border-slate-200 bg-white"
+          className="h-28 animate-pulse rounded-2xl border border-border bg-card"
         />
       ))}
     </div>

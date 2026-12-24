@@ -58,7 +58,7 @@ export default function PasswordField({
           aria-label={visible ? "Hide password" : "Show password"}
           aria-pressed={visible}
           disabled={disabled}
-          className="absolute top-1/2 right-2 flex size-7 -translate-y-1/2 items-center justify-center rounded-md text-slate-400 transition-colors hover:text-slate-700 focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none disabled:pointer-events-none"
+          className="absolute top-1/2 right-2 flex size-7 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground/70 transition-colors hover:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none disabled:pointer-events-none"
         >
           {visible ? (
             <EyeOff className="size-4" aria-hidden="true" />
@@ -72,7 +72,7 @@ export default function PasswordField({
           {errors.map((message) => (
             <p
               key={message}
-              className="flex items-center gap-1.5 text-xs font-medium text-red-600"
+              className="flex items-center gap-1.5 text-xs font-medium text-red-600 dark:text-red-300"
             >
               <CircleAlert className="size-3.5 shrink-0" aria-hidden="true" />
               {message}

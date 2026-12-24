@@ -153,8 +153,8 @@ export default function BookingMessages({
 
   if (error && !booking) {
     return (
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm">
-        <p className="text-sm text-red-600">{error}</p>
+      <div className="rounded-2xl border border-border bg-card p-6 text-center shadow-sm">
+        <p className="text-sm text-red-600 dark:text-red-300">{error}</p>
         <Button
           type="button"
           variant="outline"
@@ -181,22 +181,22 @@ export default function BookingMessages({
   return (
     <section
       aria-labelledby="booking-messages-heading"
-      className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
+      className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm"
     >
-      <header className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 px-4 py-4 sm:px-6">
+      <header className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-4 sm:px-6">
         <div className="min-w-0">
           <h1
             id="booking-messages-heading"
-            className="text-lg font-semibold text-slate-900"
+            className="text-lg font-semibold text-foreground"
           >
             Messages
           </h1>
-          <p className="truncate text-sm text-slate-500">
+          <p className="truncate text-sm text-muted-foreground">
             {booking.serviceTitle} · with {counterpart}
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <span className="text-xs text-slate-400">
+          <span className="text-xs text-muted-foreground/70">
             {messageCount} message{messageCount === 1 ? "" : "s"}
           </span>
           <Button
@@ -217,13 +217,13 @@ export default function BookingMessages({
       >
         {messageCount === 0 ? (
           <div className="flex flex-col items-center py-10 text-center">
-            <span className="flex size-12 items-center justify-center rounded-full bg-slate-100 text-slate-400">
+            <span className="flex size-12 items-center justify-center rounded-full bg-muted text-muted-foreground/70">
               <MessageCircle className="size-6" aria-hidden="true" />
             </span>
-            <p className="mt-3 text-sm font-medium text-slate-800">
+            <p className="mt-3 text-sm font-medium text-foreground">
               No messages yet
             </p>
-            <p className="mt-1 text-sm text-slate-500">
+            <p className="mt-1 text-sm text-muted-foreground">
               Start the conversation with {counterpart}.
             </p>
           </div>
@@ -256,14 +256,14 @@ export default function BookingMessages({
                       mine ? "justify-end" : "justify-start"
                     )}
                   >
-                    <span className="font-medium text-slate-700">
+                    <span className="font-medium text-muted-foreground">
                       {mine ? "You" : name}
                     </span>
-                    <span className="text-slate-400">
+                    <span className="text-muted-foreground/70">
                       {formatDateTime(message.createdAt)}
                     </span>
                     {!message.read && (
-                      <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-700">
+                      <span className="rounded-full bg-amber-100 dark:bg-amber-950/60 px-2 py-0.5 text-[10px] font-semibold text-amber-700 dark:text-amber-300">
                         Unread
                       </span>
                     )}
@@ -274,7 +274,7 @@ export default function BookingMessages({
                       "mt-1 inline-block rounded-2xl px-3.5 py-2 text-sm break-words whitespace-pre-wrap",
                       mine
                         ? "rounded-br-sm bg-primary text-primary-foreground"
-                        : "rounded-bl-sm bg-slate-100 text-slate-800"
+                        : "rounded-bl-sm bg-muted text-foreground"
                     )}
                   >
                     {message.message}
@@ -288,7 +288,7 @@ export default function BookingMessages({
 
       <form
         onSubmit={handleSubmit}
-        className="flex items-center gap-2 border-t border-slate-200 bg-slate-50/70 p-3 sm:p-4"
+        className="flex items-center gap-2 border-t border-border bg-muted/70 p-3 sm:p-4"
       >
         <Input
           value={draft}
@@ -297,7 +297,7 @@ export default function BookingMessages({
           placeholder={`Message ${counterpart}...`}
           aria-label="Message"
           disabled={sending}
-          className="h-10 flex-1 rounded-full bg-white"
+          className="h-10 flex-1 rounded-full bg-card"
         />
         <Button
           type="submit"
@@ -321,11 +321,11 @@ function MessagesSkeleton() {
   return (
     <div
       aria-hidden="true"
-      className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
+      className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm"
     >
-      <div className="border-b border-slate-200 px-6 py-4">
-        <div className="h-5 w-32 animate-pulse rounded bg-slate-200" />
-        <div className="mt-2 h-4 w-56 animate-pulse rounded bg-slate-100" />
+      <div className="border-b border-border px-6 py-4">
+        <div className="h-5 w-32 animate-pulse rounded bg-muted" />
+        <div className="mt-2 h-4 w-56 animate-pulse rounded bg-muted" />
       </div>
       <div className="space-y-4 px-6 py-6">
         {[0, 1, 2].map((index) => (
@@ -336,8 +336,8 @@ function MessagesSkeleton() {
               index % 2 === 1 && "flex-row-reverse"
             )}
           >
-            <div className="size-6 animate-pulse rounded-full bg-slate-200" />
-            <div className="h-12 w-52 animate-pulse rounded-2xl bg-slate-100" />
+            <div className="size-6 animate-pulse rounded-full bg-muted" />
+            <div className="h-12 w-52 animate-pulse rounded-2xl bg-muted" />
           </div>
         ))}
       </div>

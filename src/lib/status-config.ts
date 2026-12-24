@@ -24,65 +24,73 @@ export const STATUS_CONFIG: Record<string, StatusStyle> = {
   // Booking statuses
   requested: {
     label: "Requested",
-    badge: "bg-sky-50 text-sky-700 ring-sky-200",
-    color: "#0284c7",
+    badge:
+      "bg-sky-50 text-sky-700 ring-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:ring-sky-800",
+    color: "var(--status-requested)",
   },
   accepted: {
     label: "Accepted",
-    badge: "bg-indigo-50 text-indigo-700 ring-indigo-200",
-    color: "#4f46e5",
+    badge:
+      "bg-indigo-50 text-indigo-700 ring-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:ring-indigo-800",
+    color: "var(--status-accepted)",
   },
   "in-progress": {
     label: "In Progress",
-    badge: "bg-amber-50 text-amber-700 ring-amber-200",
-    color: "#d97706",
+    badge:
+      "bg-amber-50 text-amber-700 ring-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:ring-amber-800",
+    color: "var(--status-in-progress)",
   },
   completed: {
     label: "Completed",
-    badge: "bg-emerald-50 text-emerald-700 ring-emerald-200",
-    color: "#059669",
+    badge:
+      "bg-emerald-50 text-emerald-700 ring-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:ring-emerald-800",
+    color: "var(--status-completed)",
   },
   rejected: {
     label: "Rejected",
-    badge: "bg-red-50 text-red-700 ring-red-200",
-    color: "#dc2626",
+    badge:
+      "bg-red-50 text-red-700 ring-red-200 dark:bg-red-950/50 dark:text-red-300 dark:ring-red-800",
+    color: "var(--status-rejected)",
   },
   cancelled: {
     label: "Cancelled",
-    badge: "bg-slate-100 text-slate-600 ring-slate-200",
-    color: "#64748b",
+    badge: "bg-muted text-muted-foreground ring-border",
+    color: "var(--status-neutral)",
   },
 
   // Service approval statuses
   pending: {
     label: "Pending",
-    badge: "bg-amber-50 text-amber-700 ring-amber-200",
-    color: "#d97706",
+    badge:
+      "bg-amber-50 text-amber-700 ring-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:ring-amber-800",
+    color: "var(--status-in-progress)",
   },
   approved: {
     label: "Approved",
-    badge: "bg-emerald-50 text-emerald-700 ring-emerald-200",
-    color: "#059669",
+    badge:
+      "bg-emerald-50 text-emerald-700 ring-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:ring-emerald-800",
+    color: "var(--status-completed)",
   },
 
   // Payment statuses
   unpaid: {
     label: "Unpaid",
-    badge: "bg-slate-100 text-slate-600 ring-slate-200",
-    color: "#64748b",
+    badge: "bg-muted text-muted-foreground ring-border",
+    color: "var(--status-neutral)",
   },
   paid: {
     label: "Paid",
-    badge: "bg-emerald-50 text-emerald-700 ring-emerald-200",
-    color: "#059669",
+    badge:
+      "bg-emerald-50 text-emerald-700 ring-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:ring-emerald-800",
+    color: "var(--status-completed)",
   },
 };
 
 /** Neutral style for any status that is not configured above. */
 export const FALLBACK_STATUS: StatusStyle = {
   label: "Unknown",
-  badge: "bg-slate-100 text-slate-600 ring-slate-200",
-  color: "#64748b",
+  badge: "bg-muted text-muted-foreground ring-border",
+  color: "var(--status-neutral)",
 };
 
 /** Look up the style of a status (case-insensitive, never throws). */

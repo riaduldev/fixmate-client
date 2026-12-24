@@ -57,13 +57,13 @@ function SidebarLink({
         compact && "justify-center px-0",
         active
           ? "bg-accent text-primary"
-          : "text-slate-600 hover:bg-muted hover:text-slate-950"
+          : "text-muted-foreground hover:bg-muted hover:text-foreground"
       )}
     >
       <Icon
         className={cn(
           "size-4.5 shrink-0",
-          active ? "text-primary" : "text-slate-400"
+          active ? "text-primary" : "text-muted-foreground/70"
         )}
         aria-hidden="true"
       />
@@ -96,7 +96,7 @@ export default function DashboardSidebar({
               type="button"
               onClick={onClose}
               aria-label="Close sidebar"
-              className="inline-flex size-9 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
+              className="inline-flex size-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
             >
               <X className="size-5" />
             </button>
@@ -132,7 +132,7 @@ export default function DashboardSidebar({
           aria-label={compact ? "Back to FixMate" : undefined}
           title={compact ? "Back to FixMate" : undefined}
           className={cn(
-            "mt-4 flex items-center gap-2 rounded-xl border border-border px-3 py-2.5 text-sm font-medium text-slate-600 transition-colors hover:border-primary/20 hover:text-primary focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none",
+            "mt-4 flex items-center gap-2 rounded-xl border border-border px-3 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:border-primary/20 hover:text-primary focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none",
             compact && "justify-center px-0"
           )}
         >

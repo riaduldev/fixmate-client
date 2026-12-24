@@ -98,24 +98,24 @@ export default function ServicesFilters({
   );
 
   const selectClassName =
-    "h-10 w-full rounded-lg border border-input bg-transparent px-3 text-sm text-slate-800 outline-none transition-colors focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50";
+    "h-10 w-full rounded-lg border border-input bg-transparent px-3 text-sm text-foreground outline-none transition-colors focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50";
 
   return (
     <div
       className={cn(
-        "mt-8 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition-opacity sm:p-5",
+        "mt-8 rounded-2xl border border-border bg-card p-4 shadow-sm transition-opacity sm:p-5",
         isPending && "opacity-60"
       )}
     >
       <form onSubmit={handleSubmit} className="grid gap-4 sm:grid-cols-2">
         {/* Keyword search */}
         <div className="space-y-1.5 sm:col-span-1">
-          <Label htmlFor="services-search" className="text-xs text-slate-500">
+          <Label htmlFor="services-search" className="text-xs text-muted-foreground">
             Search
           </Label>
           <div className="relative">
             <Search
-              className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-slate-400"
+              className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground/70"
               aria-hidden="true"
             />
             <Input
@@ -131,7 +131,7 @@ export default function ServicesFilters({
 
         {/* Service area */}
         <div className="space-y-1.5">
-          <Label htmlFor="services-area" className="text-xs text-slate-500">
+          <Label htmlFor="services-area" className="text-xs text-muted-foreground">
             Service area
           </Label>
           <Input
@@ -146,7 +146,7 @@ export default function ServicesFilters({
 
         {/* Category + mode + sort */}
         <div className="space-y-1.5">
-          <Label htmlFor="services-category" className="text-xs text-slate-500">
+          <Label htmlFor="services-category" className="text-xs text-muted-foreground">
             Category
           </Label>
           <select
@@ -168,7 +168,7 @@ export default function ServicesFilters({
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div className="space-y-1.5">
-            <Label htmlFor="services-mode" className="text-xs text-slate-500">
+            <Label htmlFor="services-mode" className="text-xs text-muted-foreground">
               Service mode
             </Label>
             <select
@@ -187,7 +187,7 @@ export default function ServicesFilters({
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="services-sort" className="text-xs text-slate-500">
+            <Label htmlFor="services-sort" className="text-xs text-muted-foreground">
               Sort by
             </Label>
             <select
@@ -209,7 +209,7 @@ export default function ServicesFilters({
         <div className="flex items-end gap-2 sm:col-span-2">
           <Button
             type="submit"
-            className="h-10 rounded-full bg-primary px-6 text-white hover:bg-primary/90"
+            className="h-10 rounded-full bg-primary px-6 text-primary-foreground hover:bg-primary/90"
           >
             Apply filters
           </Button>
@@ -222,7 +222,7 @@ export default function ServicesFilters({
                 setArea("");
                 startTransition(() => router.replace("/services"));
               }}
-              className="h-10 rounded-full px-4 text-slate-600"
+              className="h-10 rounded-full px-4 text-muted-foreground"
             >
               <RotateCcw className="size-4" aria-hidden="true" />
               Clear all

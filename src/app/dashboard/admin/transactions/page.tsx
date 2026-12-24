@@ -31,15 +31,15 @@ export default function AdminTransactionsPage() {
       {loading ? (
         <StatsSkeleton cards={1} />
       ) : error ? null : (
-        <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-5 shadow-sm">
-          <p className="flex items-center gap-2 text-sm font-medium text-emerald-700">
+        <div className="rounded-2xl border border-emerald-200 dark:border-emerald-900 bg-emerald-50 dark:bg-emerald-950/40 p-5 shadow-sm">
+          <p className="flex items-center gap-2 text-sm font-medium text-emerald-700 dark:text-emerald-300">
             <Wallet className="size-4" aria-hidden="true" />
             Total Revenue
           </p>
-          <p className="mt-1 text-3xl font-bold tracking-tight text-emerald-900">
+          <p className="mt-1 text-3xl font-bold tracking-tight text-emerald-900 dark:text-emerald-200">
             {formatCurrency(totalRevenue)}
           </p>
-          <p className="mt-1 text-xs text-emerald-700">
+          <p className="mt-1 text-xs text-emerald-700 dark:text-emerald-300">
             Sum of every successful payment.
           </p>
         </div>
@@ -56,10 +56,10 @@ export default function AdminTransactionsPage() {
           message="Payment records appear here after customers pay for completed repairs."
         />
       ) : (
-        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[760px] text-left text-sm">
-              <thead className="bg-slate-50 text-xs tracking-wide text-slate-500 uppercase">
+              <thead className="bg-muted text-xs tracking-wide text-muted-foreground uppercase">
                 <tr>
                   <th scope="col" className="px-5 py-3 font-semibold">Service</th>
                   <th scope="col" className="px-5 py-3 font-semibold">Customer</th>
@@ -70,25 +70,25 @@ export default function AdminTransactionsPage() {
                   <th scope="col" className="px-5 py-3 text-right font-semibold">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-border">
                 {data.map((payment) => (
-                  <tr key={payment.id} className="transition-colors hover:bg-slate-50/70">
-                    <td className="px-5 py-3.5 font-medium text-slate-800">
+                  <tr key={payment.id} className="transition-colors hover:bg-muted/70">
+                    <td className="px-5 py-3.5 font-medium text-foreground">
                       {payment.serviceTitle ?? "—"}
                     </td>
-                    <td className="px-5 py-3.5 text-slate-600">
+                    <td className="px-5 py-3.5 text-muted-foreground">
                       {payment.customerName ?? "—"}
                     </td>
-                    <td className="px-5 py-3.5 text-slate-600">
+                    <td className="px-5 py-3.5 text-muted-foreground">
                       {payment.technicianName ?? "—"}
                     </td>
-                    <td className="px-5 py-3.5 font-mono text-xs text-slate-500">
+                    <td className="px-5 py-3.5 font-mono text-xs text-muted-foreground">
                       {payment.transactionId ?? payment.id.slice(-8)}
                     </td>
-                    <td className="px-5 py-3.5 text-slate-500">
+                    <td className="px-5 py-3.5 text-muted-foreground">
                       {formatDate(payment.createdAt)}
                     </td>
-                    <td className="px-5 py-3.5 text-right font-medium text-slate-800">
+                    <td className="px-5 py-3.5 text-right font-medium text-foreground">
                       {formatCurrency(payment.amount, "—")}
                     </td>
                     <td className="px-5 py-3.5 text-right">
