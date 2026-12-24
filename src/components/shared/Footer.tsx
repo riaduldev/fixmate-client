@@ -35,12 +35,14 @@ export default function Footer() {
           <div className="lg:col-span-2">
             <Logo />
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">
-              Smart device and home appliance repair, made simple. Find
-              verified technicians, book a repair, and pay only after the job
-              is done.
+              Smart device and home appliance repair, made simple. Find verified
+              technicians, book a repair, and pay only after the job is done.
             </p>
             <p className="mt-4 flex items-center gap-2 text-sm text-muted-foreground">
-              <MapPin className="size-4 shrink-0 text-primary" aria-hidden="true" />
+              <MapPin
+                className="size-4 shrink-0 text-primary"
+                aria-hidden="true"
+              />
               Serving repair requests across Bangladesh
             </p>
           </div>
@@ -78,8 +80,16 @@ export default function Footer() {
               ))}
             </ul>
             <p className="mt-6 flex items-center gap-2 text-sm text-muted-foreground">
-              <Mail className="size-4 shrink-0 text-primary" aria-hidden="true" />
-              Reach us through the app once support is live
+              <Mail
+                className="size-4 shrink-0 text-primary"
+                aria-hidden="true"
+              />
+              <a
+                href="mailto:support@fixmate.com"
+                className="transition-colors hover:text-primary"
+              >
+                support@fixmate.com
+              </a>
             </p>
           </nav>
         </div>
