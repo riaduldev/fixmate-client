@@ -27,6 +27,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import Logo from "./Logo";
+import NotificationBell from "./NotificationBell";
 
 /** Main navigation links shown on desktop and mobile. */
 const NAV_LINKS = [
@@ -129,9 +130,13 @@ export default function Navbar() {
               <div className="h-9 w-20 animate-pulse rounded-full bg-slate-100" />
               <div className="h-9 w-24 animate-pulse rounded-full bg-slate-100" />
             </div>
-          ) : user ? (
-            <div className="hidden md:block">
-              <DropdownMenu>
+           ) : user ? (
+             <>
+             <div className="hidden md:block">
+               <NotificationBell />
+             </div>
+             <div className="hidden md:block">
+               <DropdownMenu>
                 <DropdownMenuTrigger
                   className="flex items-center gap-2 rounded-full py-1 pr-1.5 pl-1 outline-none transition-colors hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-ring/50"
                   aria-label="Open user menu"
@@ -190,9 +195,10 @@ export default function Navbar() {
                     Sign Out
                   </DropdownMenuItem>
                 </DropdownMenuContent>
-              </DropdownMenu>
-            </div>
-          ) : (
+               </DropdownMenu>
+             </div>
+             </>
+           ) : (
             <div className="hidden items-center gap-2 md:flex">
               <Link
                 href="/sign-in"
