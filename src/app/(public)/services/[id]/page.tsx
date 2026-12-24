@@ -123,7 +123,7 @@ export default async function ServiceDetailsPage({
                 "The technician will inspect the device, explain the problem and carry out the repair. Full service details will be provided by the technician."}
             </p>
 
-            <dl className="mt-6 grid gap-4 sm:grid-cols-2">
+            <dl className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
               <InfoItem icon={Wallet} label="Base price" value={priceLabel} />
               <InfoItem
                 icon={UserRound}
