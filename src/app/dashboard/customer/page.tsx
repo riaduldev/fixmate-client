@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { Search, UserRound, type LucideIcon } from "lucide-react";
 
@@ -27,24 +28,44 @@ const QUICK_ACTIONS: {
   },
 ];
 
-export default async function CustomerDashboardPage() {
+function BookRepairAction() {
+  return (
+    <Link
+      href="/services"
+      className="inline-flex h-10 items-center rounded-full bg-primary px-5 text-sm font-medium text-white transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
+    >
+      Book a Repair
+    </Link>
+  );
+}
+
+async function CustomerWelcomeHeader() {
   const user = await requireUser();
   const firstName = user.name?.trim().split(/\s+/)[0] || "there";
 
   return (
+    <PageHeader
+      title={`Welcome back, ${firstName}`}
+      description="Here is an overview of your repair activity."
+      action={<BookRepairAction />}
+    />
+  );
+}
+
+export default function CustomerDashboardPage() {
+  return (
     <div className="w-full space-y-8">
-      <PageHeader
-        title={`Welcome back, ${firstName}`}
-        description="Here is an overview of your repair activity."
-        action={
-          <Link
-            href="/services"
-            className="inline-flex h-10 items-center rounded-full bg-primary px-5 text-sm font-medium text-white transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
-          >
-            Book a Repair
-          </Link>
+      <Suspense
+        fallback={
+          <PageHeader
+            title="Welcome back"
+            description="Here is an overview of your repair activity."
+            action={<BookRepairAction />}
+          />
         }
-      />
+      >
+        <CustomerWelcomeHeader />
+      </Suspense>
 
       <CustomerOverview /><CustomerAnalytics />
 

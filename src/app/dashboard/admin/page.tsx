@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import {
   CalendarCheck,
@@ -21,25 +22,45 @@ const QUICK_ACTIONS: { href: string; label: string; icon: LucideIcon }[] = [
   { href: "/dashboard/admin/transactions", label: "Transactions", icon: Receipt },
 ];
 
-export default async function AdminDashboardPage() {
+function BookingsAction() {
+  return (
+    <Link
+      href="/dashboard/admin/bookings"
+      className="inline-flex h-10 items-center gap-2 rounded-full border border-slate-200 bg-white px-4 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-950 focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
+    >
+      <CalendarCheck className="size-4" aria-hidden="true" />
+      Bookings
+    </Link>
+  );
+}
+
+async function AdminWelcomeHeader() {
   const user = await requireUser();
   const firstName = user.name?.trim().split(/\s+/)[0] || "there";
 
   return (
+    <PageHeader
+      title={`Welcome back, ${firstName}`}
+      description="Platform overview for administrators."
+      action={<BookingsAction />}
+    />
+  );
+}
+
+export default function AdminDashboardPage() {
+  return (
     <div className="w-full space-y-8">
-      <PageHeader
-        title={`Welcome back, ${firstName}`}
-        description="Platform overview for administrators."
-        action={
-          <Link
-            href="/dashboard/admin/bookings"
-            className="inline-flex h-10 items-center gap-2 rounded-full border border-slate-200 bg-white px-4 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-950 focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
-          >
-            <CalendarCheck className="size-4" aria-hidden="true" />
-            Bookings
-          </Link>
+      <Suspense
+        fallback={
+          <PageHeader
+            title="Welcome back"
+            description="Platform overview for administrators."
+            action={<BookingsAction />}
+          />
         }
-      />
+      >
+        <AdminWelcomeHeader />
+      </Suspense>
 
       <AdminOverview /><AdminAnalytics />
 

@@ -41,12 +41,12 @@ function RecentBookingRow({ id, serviceTitle, status, createdAt }: BookingActivi
 }
 
 export default function AdminAnalytics() {
-  const { data, error, loading } = useApi<
+  const { data, error, loading, refetch } = useApi<
     import("@/types/analytics").AdminAnalyticsData
   >("/api/analytics/admin");
 
   if (loading) return <StatsSkeleton cards={6} />;
-  if (error) return <ErrorState message={error} onRetry={() => { } } />;
+  if (error) return <ErrorState message={error} onRetry={refetch} />;
 
   const a = data;
   if (!a) return <p className="text-red-500">Failed to load analytics.</p>;
