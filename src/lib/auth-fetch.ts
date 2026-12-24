@@ -52,10 +52,11 @@ async function getAuthToken(): Promise<string> {
  * @example
  * const bookings = await authFetch<Booking[]>("/api/bookings/mine");
  */
-export async function authFetch<T>(
-  path: string,
-  init: RequestInit = {}
-): Promise<T> {
+/**
+ * Build the headers for an authenticated API call: JSON content type
+ * (unless the body is FormData) plus the short-lived JWT.
+ */
+async function authHeaders(init: RequestInit = {}): Promise<Headers> {
   const headers = new Headers(init.headers);
   // FormData sets its own multipart boundary, so it must never get a
   // JSON content type.
@@ -65,6 +66,14 @@ export async function authFetch<T>(
     headers.set("Content-Type", "application/json");
   }
   headers.set("Authorization", `Bearer ${await getAuthToken()}`);
+  return headers;
+}
+
+export async function authFetch<T>(
+  path: string,
+  init: RequestInit = {}
+): Promise<T> {
+  const headers = await authHeaders(init);
 
   const response = await fetch(`${API_BASE_URL}${path}`, {
     ...init,
@@ -83,4 +92,35 @@ export async function authFetch<T>(
   }
 
   return body.data;
+}
+
+/**
+ * Authenticated fetch that returns the raw Response (no JSON parsing).
+ *
+ * Used for endpoints that answer with a binary body (e.g. the invoice PDF).
+ * Throws ApiError when the response is not ok, so callers can show the
+ * server's error message.
+ */
+export async function authFetchResponse(
+  path: string,
+  init: RequestInit = {}
+): Promise<Response> {
+  const headers = await authHeaders(init);
+
+  const response = await fetch(`${API_BASE_URL}${path}`, {
+    ...init,
+    headers,
+  });
+
+  if (!response.ok) {
+    const body = (await response.json().catch(() => null)) as
+      | ApiEnvelope<unknown>
+      | null;
+    throw new ApiError(
+      response.status,
+      body?.message ?? `Request failed (${response.status})`
+    );
+  }
+
+  return response;
 }

@@ -1,18 +1,29 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { House, MapPin, Store, UserRound, Wrench } from "lucide-react";
 
 import { formatCurrency } from "@/lib/format";
 import type { Service } from "@/types/service";
 import { Button } from "@/components/ui/button";
 import RatingSummary from "@/components/services/RatingSummary";
+import { FavoriteHeartButton } from "@/components/services/FavoriteHeartButton";
 
 /**
  * One service in a grid, styled like a repair ticket (FixMate's signature
  * element). Cards stretch to equal height: the body grows and the price row
  * sits at the bottom, so every card in a row lines up.
+ *
+ * `actions` is an optional slot (e.g. a "Remove Favorite" button) rendered
+ * next to the "View Details" button.
  */
-export default function ServiceCard({ service }: { service: Service }) {
+export default function ServiceCard({
+  service,
+  actions,
+}: {
+  service: Service;
+  actions?: ReactNode;
+}) {
   const isShopDropOff = service.serviceMode === "Shop Drop-off";
   const priceLabel =
     typeof service.startingPrice === "number"
@@ -26,9 +37,12 @@ export default function ServiceCard({ service }: { service: Service }) {
         <span className="font-mono text-[11px] font-semibold tracking-widest text-cta uppercase">
           Repair Ticket
         </span>
-        <span className="rounded-full bg-accent px-2.5 py-0.5 text-xs font-medium text-accent-foreground">
-          {service.category}
-        </span>
+        <div className="flex items-center gap-2">
+          <span className="rounded-full bg-accent px-2.5 py-0.5 text-xs font-medium text-accent-foreground">
+            {service.category}
+          </span>
+          <FavoriteHeartButton serviceId={service.id} />
+        </div>
       </div>
 
       {/* Fixed 4:3 image so every ticket matches */}
@@ -112,14 +126,17 @@ export default function ServiceCard({ service }: { service: Service }) {
             )}
           </p>
 
-          <Button
-            render={<Link href={`/services/${service.id}`} />}
-            nativeButton={false}
-            variant="default"
-            className="mt-4 w-full"
-          >
-            View Details
-          </Button>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <Button
+              render={<Link href={`/services/${service.id}`} />}
+              nativeButton={false}
+              variant="default"
+              className="w-full flex-1"
+            >
+              View Details
+            </Button>
+            {actions}
+          </div>
         </div>
       </div>
     </article>

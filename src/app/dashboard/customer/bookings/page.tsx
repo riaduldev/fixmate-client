@@ -27,6 +27,7 @@ import EmptyState from "@/components/dashboard/EmptyState";
 import ErrorState from "@/components/dashboard/ErrorState";
 import TableSkeleton from "@/components/skeletons/TableSkeleton";
 import { Button } from "@/components/ui/button";
+import { DownloadInvoiceButton } from "@/components/payments/DownloadInvoiceButton";
 
 export default function CustomerBookingsPage() {
   const { data, error, loading, refetch } = useApi<Booking[]>("/api/bookings/mine");
@@ -212,6 +213,9 @@ export default function CustomerBookingsPage() {
                       <MessageCircle className="size-4" aria-hidden="true" />
                       Messages
                     </Button>
+                    {booking.paymentStatus === "paid" && (
+                      <DownloadInvoiceButton bookingId={booking.id} />
+                    )}
                     {canCancel && (
                       <Button
                         type="button"

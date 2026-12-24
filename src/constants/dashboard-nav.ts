@@ -2,6 +2,7 @@ import {
   CalendarCheck,
   ClipboardList,
   CreditCard,
+  Heart,
   Inbox,
   LayoutDashboard,
   Layers,
@@ -27,6 +28,7 @@ export const DASHBOARD_NAV: Record<UserRole, DashboardNavItem[]> = {
     { label: "Overview", href: "/dashboard/customer", icon: LayoutDashboard },
     { label: "My Bookings", href: "/dashboard/customer/bookings", icon: CalendarCheck },
     { label: "Payment History", href: "/dashboard/customer/payments", icon: CreditCard },
+    { label: "Favorites", href: "/dashboard/customer/favorites", icon: Heart },
   ],
   technician: [
     { label: "Overview", href: "/dashboard/technician", icon: LayoutDashboard },

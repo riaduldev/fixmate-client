@@ -6,6 +6,7 @@ import { CreditCard } from "lucide-react";
 import { useApi } from "@/hooks/use-api";
 import { formatCurrency, formatDate } from "@/lib/format";
 import { getPaymentStatus } from "@/lib/payment-status";
+import { DownloadInvoiceButton } from "@/components/payments/DownloadInvoiceButton";
 import type { Payment } from "@/types/admin";
 import PageHeader from "@/components/dashboard/PageHeader";
 import StatusBadge from "@/components/ui/status-badge";
@@ -53,6 +54,7 @@ export default function CustomerPaymentsPage() {
                   <th scope="col" className="px-5 py-3 font-semibold">Date</th>
                   <th scope="col" className="px-5 py-3 text-right font-semibold">Amount</th>
                   <th scope="col" className="px-5 py-3 text-right font-semibold">Status</th>
+                  <th scope="col" className="px-5 py-3 font-semibold">Invoice</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
@@ -75,6 +77,11 @@ export default function CustomerPaymentsPage() {
                     </td>
                     <td className="px-5 py-3.5 text-right">
                       <StatusBadge status={getPaymentStatus(payment)} />
+                    </td>
+                    <td className="px-5 py-3.5">
+                      {payment.bookingId ? (
+                        <DownloadInvoiceButton bookingId={payment.bookingId} />
+                      ) : null}
                     </td>
                   </tr>
                 ))}

@@ -46,6 +46,11 @@ export const auth = betterAuth({
       skills: { type: "string[]", required: false, defaultValue: [] },
       experience: { type: "number", required: false, defaultValue: 0 },
       serviceAreas: { type: "string[]", required: false, defaultValue: [] },
+      // Customer "favorites": ids of services the customer saved via
+      // POST /api/users/favorites/:serviceId. Stored on the existing
+      // user document (no separate collection). Existing users may not
+      // have the field yet; the API defaults it to [].
+      favoriteServiceIds: { type: "string[]", required: false, defaultValue: [] },
       // `input: false` = users can never set this themselves through
       // authClient.updateUser; only a trusted process (admin/seed) may.
       isVerified: { type: "boolean", required: false, defaultValue: false, input: false },
