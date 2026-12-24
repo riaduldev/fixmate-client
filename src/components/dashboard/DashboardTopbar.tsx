@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import type { RefObject } from "react";
 import {
   ChevronDown,
   House,
@@ -31,6 +32,7 @@ interface DashboardTopbarProps {
   collapsed: boolean;
   onToggleCollapsed: () => void;
   onOpenSidebar: () => void;
+  mobileTriggerRef: RefObject<HTMLButtonElement | null>;
 }
 
 /**
@@ -44,6 +46,7 @@ export default function DashboardTopbar({
   collapsed,
   onToggleCollapsed,
   onOpenSidebar,
+  mobileTriggerRef,
 }: DashboardTopbarProps) {
   const displayName = user.name.trim() || user.email.split("@")[0] || "User";
 
@@ -64,6 +67,7 @@ export default function DashboardTopbar({
         {/* Mobile: open the sidebar drawer */}
         <button
           type="button"
+          ref={mobileTriggerRef}
           onClick={onOpenSidebar}
           aria-label="Open sidebar"
           aria-controls="dashboard-sidebar"

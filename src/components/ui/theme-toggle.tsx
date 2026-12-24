@@ -14,8 +14,8 @@ export default function ThemeToggle() {
     <button
       type="button"
       onClick={toggleTheme}
-      aria-label="Toggle dark mode"
-      title="Toggle light/dark theme"
+      aria-label="Toggle color theme"
+      title="Switch between light and dark themes"
       className="relative inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-border bg-card text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
     >
       <Sun

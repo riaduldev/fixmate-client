@@ -228,6 +228,7 @@ export default function ServiceForm({
             placeholder="e.g. iPhone screen replacement"
             disabled={busy}
             aria-invalid={Boolean(errors.title)}
+            aria-describedby={errors.title ? "service-title-error" : undefined}
             className="h-10"
           />
           <FieldError id="service-title-error" message={errors.title} />
@@ -285,6 +286,7 @@ export default function ServiceForm({
             placeholder="e.g. 4500"
             disabled={busy}
             aria-invalid={Boolean(errors.startingPrice)}
+            aria-describedby={errors.startingPrice ? "service-price-error" : undefined}
             className="h-10"
           />
           <FieldError id="service-price-error" message={errors.startingPrice} />
@@ -303,6 +305,7 @@ export default function ServiceForm({
             placeholder="e.g. Mirpur, Dhaka"
             disabled={busy}
             aria-invalid={Boolean(errors.serviceArea)}
+            aria-describedby={errors.serviceArea ? "service-area-error" : undefined}
             className="h-10"
           />
           <FieldError id="service-area-error" message={errors.serviceArea} />
@@ -371,6 +374,9 @@ export default function ServiceForm({
             rows={5}
             disabled={busy}
             aria-invalid={Boolean(errors.description)}
+            aria-describedby={
+              errors.description ? "service-description-error" : undefined
+            }
             className="flex w-full rounded-lg border border-input bg-transparent px-3 py-2 text-sm transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50"
           />
           <FieldError id="service-description-error" message={errors.description} />

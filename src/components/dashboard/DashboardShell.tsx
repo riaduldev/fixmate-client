@@ -1,6 +1,12 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 
 import type { UserRole } from "@/lib/roles";
 import DashboardSidebar from "@/components/dashboard/DashboardSidebar";
@@ -30,14 +36,36 @@ export default function DashboardShell({
 }: DashboardShellProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
+  const mobileTriggerRef = useRef<HTMLButtonElement>(null);
+
+  const closeMobileSidebar = useCallback(() => {
+    setMobileOpen(false);
+    window.requestAnimationFrame(() => mobileTriggerRef.current?.focus());
+  }, []);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [mobileOpen]);
 
   return (
     <div className="min-h-screen bg-background lg:flex">
+      <a
+        href="#dashboard-content"
+        className="sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:not-sr-only focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:font-medium focus:text-primary-foreground focus:shadow-lg focus:outline-none"
+      >
+        Skip to content
+      </a>
       <DashboardSidebar
         role={role}
         mobileOpen={mobileOpen}
         collapsed={collapsed}
-        onClose={() => setMobileOpen(false)}
+        onClose={closeMobileSidebar}
       />
       <div className="flex min-w-0 flex-1 flex-col">
         <DashboardTopbar
@@ -46,8 +74,15 @@ export default function DashboardShell({
           collapsed={collapsed}
           onToggleCollapsed={() => setCollapsed((value) => !value)}
           onOpenSidebar={() => setMobileOpen(true)}
+          mobileTriggerRef={mobileTriggerRef}
         />
-        <main className="flex-1 p-4 sm:p-6 lg:p-8">{children}</main>
+        <main
+          id="dashboard-content"
+          tabIndex={-1}
+          className="flex-1 p-4 sm:p-6 lg:p-8 focus:outline-none"
+        >
+          {children}
+        </main>
       </div>
     </div>
   );

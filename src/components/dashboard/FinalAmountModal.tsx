@@ -6,6 +6,7 @@ import { CircleAlert, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { useDialogFocus } from "@/hooks/use-dialog-focus";
 
 /**
  * Small dialog used by technicians to finish a job: they confirm the final
@@ -25,6 +26,11 @@ export default function FinalAmountModal({
   onCancel: () => void;
   onConfirm: (amount: number) => void;
 }) {
+  const dialogRef = useDialogFocus<HTMLFormElement>(
+    () => {
+      if (!loading) onCancel();
+    }
+  );
   const [amount, setAmount] = useState(
     initialAmount !== null ? String(initialAmount) : ""
   );
@@ -53,9 +59,11 @@ export default function FinalAmountModal({
       />
 
       <form
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="final-amount-title"
+        tabIndex={-1}
         onSubmit={handleSubmit}
         noValidate
         className="relative w-full max-w-md rounded-2xl border border-border bg-card p-6 shadow-xl"

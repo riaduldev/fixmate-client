@@ -350,6 +350,7 @@ function RepairRequestForm({
               autoComplete="tel"
               disabled={loading}
               aria-invalid={Boolean(errors.phone)}
+              aria-describedby={errors.phone ? "booking-phone-error" : undefined}
               className="h-10"
             />
             <FieldError id="booking-phone-error" message={errors.phone} />
@@ -372,6 +373,9 @@ function RepairRequestForm({
                 }
                 disabled={loading}
                 aria-invalid={Boolean(errors.preferredDate)}
+                aria-describedby={
+                  errors.preferredDate ? "booking-date-error" : undefined
+                }
                 className="h-10 pl-9"
               />
             </div>
@@ -390,6 +394,7 @@ function RepairRequestForm({
             autoComplete="street-address"
             disabled={loading}
             aria-invalid={Boolean(errors.address)}
+            aria-describedby={errors.address ? "booking-address-error" : undefined}
             className="h-10"
           />
           <FieldError id="booking-address-error" message={errors.address} />
@@ -408,7 +413,11 @@ function RepairRequestForm({
             maxLength={MAX_DESCRIPTION_LENGTH}
             disabled={loading}
             aria-invalid={Boolean(errors.issueDescription)}
-            aria-describedby="booking-issue-hint booking-issue-error"
+            aria-describedby={
+              errors.issueDescription
+                ? "booking-issue-hint booking-issue-error"
+                : "booking-issue-hint"
+            }
             className="flex w-full rounded-lg border border-input bg-transparent px-3 py-2 text-sm transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50"
           />
           <div className="flex items-center justify-between gap-2">

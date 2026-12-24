@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowLeft, X } from "lucide-react";
@@ -83,6 +84,49 @@ export default function DashboardSidebar({
 }: DashboardSidebarProps) {
   const pathname = usePathname();
   const items = [...DASHBOARD_NAV[role], PROFILE_NAV_ITEM];
+  const drawerRef = useRef<HTMLElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+
+    closeButtonRef.current?.focus();
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        onClose();
+        return;
+      }
+
+      if (event.key !== "Tab") return;
+      const drawer = drawerRef.current;
+      if (!drawer) return;
+
+      const focusable = Array.from(
+        drawer.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )
+      );
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const activeElement = document.activeElement;
+
+      if (event.shiftKey && (activeElement === first || !drawer.contains(activeElement))) {
+        event.preventDefault();
+        last?.focus();
+      } else if (
+        !event.shiftKey &&
+        (activeElement === last || !drawer.contains(activeElement))
+      ) {
+        event.preventDefault();
+        first?.focus();
+      }
+    }
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [mobileOpen, onClose]);
 
   /** Shared sidebar body; the mobile drawer is never collapsed. */
   function renderContent(compact: boolean, showClose: boolean) {
@@ -94,6 +138,7 @@ export default function DashboardSidebar({
           {showClose && (
             <button
               type="button"
+              ref={closeButtonRef}
               onClick={onClose}
               aria-label="Close sidebar"
               className="inline-flex size-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
@@ -161,6 +206,8 @@ export default function DashboardSidebar({
           "fixed inset-0 z-50 lg:hidden",
           mobileOpen ? "" : "pointer-events-none"
         )}
+        aria-hidden={!mobileOpen}
+        inert={!mobileOpen}
       >
         <button
           type="button"
@@ -174,6 +221,12 @@ export default function DashboardSidebar({
         />
         <aside
           id="dashboard-sidebar"
+          ref={drawerRef}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Dashboard navigation"
+          aria-hidden={!mobileOpen}
+          tabIndex={-1}
           className={cn(
             "absolute inset-y-0 left-0 w-72 max-w-[85vw] bg-card shadow-xl transition-transform duration-300",
             mobileOpen ? "translate-x-0" : "-translate-x-full"

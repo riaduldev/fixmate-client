@@ -168,7 +168,7 @@ function ProfileForm({ user }: { user: ProfileUser }) {
   }
 
   return (
-    <main className="mx-auto w-full max-w-2xl px-4 py-10 sm:px-6 sm:py-14">
+    <div className="mx-auto w-full max-w-2xl px-4 py-10 sm:px-6 sm:py-14">
       <h1 className="sr-only">Profile</h1>
       <Card className="shadow-lg shadow-slate-900/5">
         <CardHeader>
@@ -391,7 +391,7 @@ function ProfileForm({ user }: { user: ProfileUser }) {
           </form>
         </CardContent>
       </Card>
-    </main>
+    </div>
   );
 }
 
@@ -409,7 +409,7 @@ function FieldError({ id, message }: { id: string; message?: string }) {
 /** Shown while the session is loading (avoids flashing an empty form). */
 function ProfileSkeleton() {
   return (
-    <main
+    <div
       className="mx-auto w-full max-w-2xl px-4 py-10 sm:px-6 sm:py-14"
       aria-hidden="true"
     >
@@ -427,6 +427,6 @@ function ProfileSkeleton() {
           <div className="h-11 w-40 animate-pulse rounded-full bg-muted" />
         </div>
       </div>
-    </main>
+    </div>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { toast } from "sonner";
@@ -56,6 +56,7 @@ export default function Navbar() {
 
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   // Add a soft shadow once the page is scrolled a little.
   useEffect(() => {
@@ -65,8 +66,27 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Note: the mobile menu closes on every link click (see onClick handlers
-  // below), so no route-change effect is needed here.
+  useEffect(() => {
+    if (!mobileOpen) return;
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key !== "Escape") return;
+      setMobileOpen(false);
+      menuButtonRef.current?.focus();
+    }
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [mobileOpen]);
+
+  useEffect(() => {
+    function handleHistoryNavigation() {
+      setMobileOpen(false);
+    }
+
+    window.addEventListener("popstate", handleHistoryNavigation);
+    return () => window.removeEventListener("popstate", handleHistoryNavigation);
+  }, []);
 
   async function handleSignOut() {
     const { error } = await authClient.signOut();
@@ -133,12 +153,12 @@ export default function Navbar() {
               <div className="h-9 w-24 animate-pulse rounded-full bg-muted" />
             </div>
            ) : user ? (
-             <>
-             <div className="hidden md:block">
-               <NotificationBell />
-             </div>
-             <div className="hidden md:block">
-               <DropdownMenu>
+            <>
+              <div className="hidden md:block">
+                <NotificationBell role={role} />
+              </div>
+              <div className="hidden md:block">
+                <DropdownMenu>
                 <DropdownMenuTrigger
                   className="flex items-center gap-2 rounded-full py-1 pr-1.5 pl-1 outline-none transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50"
                   aria-label="Open user menu"
@@ -197,9 +217,9 @@ export default function Navbar() {
                     Sign Out
                   </DropdownMenuItem>
                 </DropdownMenuContent>
-               </DropdownMenu>
-             </div>
-             </>
+                </DropdownMenu>
+              </div>
+            </>
            ) : (
             <div className="hidden items-center gap-2 md:flex">
               <Link
@@ -220,6 +240,7 @@ export default function Navbar() {
           {/* Mobile hamburger button */}
           <button
             type="button"
+            ref={menuButtonRef}
             onClick={() => setMobileOpen((open) => !open)}
             aria-expanded={mobileOpen}
             aria-controls="fixmate-mobile-menu"
@@ -234,6 +255,8 @@ export default function Navbar() {
       {/* Mobile menu panel: expands/collapses with a smooth height animation */}
       <div
         id="fixmate-mobile-menu"
+        aria-hidden={!mobileOpen}
+        inert={!mobileOpen}
         className={cn(
           "grid transition-all duration-300 ease-in-out md:hidden",
           mobileOpen
@@ -277,6 +300,10 @@ export default function Navbar() {
                       <span className="ml-auto inline-flex shrink-0 rounded-full bg-accent px-2 py-0.5 text-xs font-medium text-accent-foreground ring-1 ring-primary/20">
                         {ROLE_LABELS[role]}
                       </span>
+                    </div>
+                    <div className="my-2 border-t border-border" />
+                    <div className="flex items-center px-2 py-2">
+                      <NotificationBell role={role} showLabel />
                     </div>
                     <div className="my-2 border-t border-border" />
                   </>

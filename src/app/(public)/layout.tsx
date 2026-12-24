@@ -11,8 +11,16 @@ import Footer from "@/components/shared/Footer";
 export default function PublicLayout({ children }: { children: ReactNode }) {
   return (
     <>
+      <a
+        href="#main-content"
+        className="sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:not-sr-only focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:font-medium focus:text-primary-foreground focus:shadow-lg focus:outline-none"
+      >
+        Skip to content
+      </a>
       <Navbar />
-      <div className="flex flex-1 flex-col">{children}</div>
+      <div id="main-content" tabIndex={-1} className="flex flex-1 flex-col focus:outline-none">
+        {children}
+      </div>
       <Footer />
     </>
   );

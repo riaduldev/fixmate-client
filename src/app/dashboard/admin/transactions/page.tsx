@@ -57,7 +57,15 @@ export default function AdminTransactionsPage() {
         />
       ) : (
         <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
-          <div className="overflow-x-auto">
+          <p className="px-4 py-2 text-xs text-muted-foreground sm:hidden">
+            Scroll horizontally to view all columns.
+          </p>
+          <div
+            role="region"
+            aria-label="Transactions table"
+            tabIndex={0}
+            className="overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring/50"
+          >
             <table className="w-full min-w-[760px] text-left text-sm">
               <thead className="bg-muted text-xs tracking-wide text-muted-foreground uppercase">
                 <tr>

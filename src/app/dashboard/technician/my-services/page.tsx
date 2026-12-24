@@ -18,6 +18,7 @@ import EmptyState from "@/components/dashboard/EmptyState";
 import ErrorState from "@/components/dashboard/ErrorState";
 import TableSkeleton from "@/components/skeletons/TableSkeleton";
 import { Button } from "@/components/ui/button";
+import { useDialogFocus } from "@/hooks/use-dialog-focus";
 
 export default function MyServicesPage() {
   const { data, error, loading, refetch } =
@@ -27,6 +28,10 @@ export default function MyServicesPage() {
   const [editing, setEditing] = useState<Service | null>(null);
   const [serviceToDelete, setServiceToDelete] = useState<Service | null>(null);
   const [deleting, setDeleting] = useState(false);
+  const editDialogRef = useDialogFocus<HTMLDivElement>(
+    () => setEditing(null),
+    Boolean(editing)
+  );
 
   async function toggleAvailability(service: Service) {
     setBusyId(service.id);
@@ -224,9 +229,11 @@ export default function MyServicesPage() {
             className="fixed inset-0 bg-slate-900/50 backdrop-blur-[1px]"
           />
           <div
+            ref={editDialogRef}
             role="dialog"
             aria-modal="true"
             aria-label="Edit service"
+            tabIndex={-1}
             className="relative mx-auto my-6 w-[calc(100%-2rem)] max-w-3xl"
           >
             <ServiceForm

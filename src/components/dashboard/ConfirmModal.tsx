@@ -3,6 +3,7 @@
 import { Loader2 } from "lucide-react";
 
 import { cn } from "@/lib/utils";
+import { useDialogFocus } from "@/hooks/use-dialog-focus";
 import { Button } from "@/components/ui/button";
 
 interface ConfirmModalProps {
@@ -37,6 +38,12 @@ export default function ConfirmModal({
   onConfirm,
   onCancel,
 }: ConfirmModalProps) {
+  const dialogRef = useDialogFocus<HTMLDivElement>(
+    () => {
+      if (!loading) onCancel();
+    }
+  );
+
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <button
@@ -48,10 +55,12 @@ export default function ConfirmModal({
       />
 
       <div
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="confirm-modal-title"
         aria-describedby="confirm-modal-message"
+        tabIndex={-1}
         className="relative w-full max-w-md rounded-2xl border border-border bg-card p-6 shadow-xl"
       >
         <h2 id="confirm-modal-title" className="text-lg font-semibold text-foreground">
