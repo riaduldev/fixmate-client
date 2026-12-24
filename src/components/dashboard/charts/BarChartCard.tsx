@@ -129,11 +129,11 @@ export default function BarChartCard({
                 <YAxis
                   type="category"
                   dataKey="name"
-                  width={124}
+                  width={104}
                   tickLine={false}
                   axisLine={false}
-                  tick={{ fontSize: 12, fill: AXIS_COLOR }}
-                  tickFormatter={(name) => shortName(String(name))}
+                  tick={{ fontSize: 11, fill: AXIS_COLOR }}
+                  tickFormatter={(name) => shortName(String(name), 13)}
                 />
                 <Tooltip
                   content={<ChartTooltip valuePrefix={valuePrefix} />}
@@ -166,8 +166,9 @@ export default function BarChartCard({
                   dataKey="name"
                   tickLine={false}
                   axisLine={false}
-                  tick={{ fontSize: 12, fill: AXIS_COLOR }}
-                  interval={0}
+                  tick={{ fontSize: 11, fill: AXIS_COLOR }}
+                  interval="preserveStartEnd"
+                  minTickGap={4}
                 />
                 <YAxis
                   allowDecimals={false}

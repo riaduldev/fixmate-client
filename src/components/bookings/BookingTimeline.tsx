@@ -60,8 +60,8 @@ export default function BookingTimeline({
   const current = reachedStep(status, statusHistory, paid);
 
   return (
-    <div className="mt-4 rounded-xl border border-slate-100 bg-white px-4 py-3">
-      <ol className="flex items-start" aria-label="Booking progress">
+    <div className="mt-4 overflow-x-auto rounded-xl border border-slate-100 bg-white px-3 py-3 sm:px-4">
+      <ol className="flex min-w-[320px] items-start" aria-label="Booking progress">
         {STEPS.map((step, index) => {
           const done = index <= current;
           const active = index === current;

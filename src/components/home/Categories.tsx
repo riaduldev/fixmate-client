@@ -16,7 +16,7 @@ export default function Categories() {
           subtitle="Find the right experts for all your device and home appliance repair needs."
         />
 
-        <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4">
+        <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
           {CATEGORIES.map((category) => (
             <Link
               key={category.label}

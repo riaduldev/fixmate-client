@@ -32,7 +32,7 @@ export default function TechnicianProfileHeader({
 
       <div className="px-5 pb-6 sm:px-8 sm:pb-8">
         <div className="-mt-10 flex flex-wrap items-end justify-between gap-4">
-          <div className="flex items-end gap-4">
+          <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-end sm:gap-4">
             {profile.image ? (
               <Image
                 src={profile.image}

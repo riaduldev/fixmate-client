@@ -58,8 +58,8 @@ export default function DashboardTopbar({
   }
 
   return (
-    <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-border bg-card px-4 sm:px-6">
-      <div className="flex items-center gap-3">
+    <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-2 border-b border-border bg-card px-3 sm:gap-3 sm:px-6">
+      <div className="flex min-w-0 items-center gap-1.5 sm:gap-3">
         {/* Mobile: open the sidebar drawer */}
         <button
           type="button"
