@@ -25,13 +25,11 @@ interface ServicesSearchParams {
  * the single source of truth: every filter is forwarded to the backend API,
  * which searches, filters and sorts with MongoDB (see fix-mate-server).
  */
-export default async function ServicesPage({
+export default function ServicesPage({
   searchParams,
 }: {
   searchParams: Promise<ServicesSearchParams>;
 }) {
-  const { category, search, mode, area, sort, page } = await searchParams;
-
   return (
     <main className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
       <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
@@ -42,6 +40,22 @@ export default async function ServicesPage({
         filter and sort to find the right repair.
       </p>
 
+      <Suspense fallback={<ServicesContentSkeleton />}>
+        <ServicesContent searchParams={searchParams} />
+      </Suspense>
+    </main>
+  );
+}
+
+async function ServicesContent({
+  searchParams,
+}: {
+  searchParams: Promise<ServicesSearchParams>;
+}) {
+  const { category, search, mode, area, sort, page } = await searchParams;
+
+  return (
+    <>
       <ServicesFilters current={{ search, category, mode, area, sort }} />
 
       <div className="mt-10">
@@ -56,7 +70,7 @@ export default async function ServicesPage({
           />
         </Suspense>
       </div>
-    </main>
+    </>
   );
 }
 
@@ -139,6 +153,18 @@ async function ServicesResults({
         current={{ search, category, mode, area, sort }}
       />
     </>
+  );
+}
+
+/** Placeholder for the URL-dependent filters and results while they resolve. */
+function ServicesContentSkeleton() {
+  return (
+    <div aria-hidden="true">
+      <div className="mt-8 h-64 animate-pulse rounded-2xl border border-slate-200 bg-white" />
+      <div className="mt-10">
+        <ServicesGridSkeleton />
+      </div>
+    </div>
   );
 }
 
