@@ -95,7 +95,8 @@ export default function TechnicianAnalytics() {
     },
   ];
 
-  const monthlyData = data.monthlyCompleted.map(monthlyPointToDatum);
+  const monthlyData = (data.monthlyCompleted ?? []).map(monthlyPointToDatum);
+  const recentBookings = data.recentBookings ?? [];
 
   return (
     <section className="space-y-8">
@@ -129,7 +130,7 @@ export default function TechnicianAnalytics() {
           >
             Recent bookings
           </h2>
-          {data.recentBookings.length > 0 && (
+          {recentBookings.length > 0 && (
             <Link
               href="/dashboard/technician/requests"
               className="shrink-0 text-sm font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
@@ -140,7 +141,7 @@ export default function TechnicianAnalytics() {
         </div>
 
         <div className="mt-3">
-          {data.recentBookings.length === 0 ? (
+          {recentBookings.length === 0 ? (
             <EmptyState
               icon={Inbox}
               title="No booking activity yet"
@@ -156,7 +157,7 @@ export default function TechnicianAnalytics() {
             />
           ) : (
             <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
-              {data.recentBookings.map((booking) => (
+              {recentBookings.map((booking) => (
                 <RecentBookingRow key={booking.id} booking={booking} />
               ))}
             </ul>

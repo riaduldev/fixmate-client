@@ -6,8 +6,80 @@ import { MongoClient } from "mongodb";
 import { mongodbAdapter } from "@better-auth/mongo-adapter";
 import { jwt } from "better-auth/plugins";
 
-const client = new MongoClient(process.env.MONGODB_URI as string);
+// One shared MongoDB client for the whole process. Cached on globalThis so
+// Next.js server chunks and dev HMR reloads reuse the same client instead
+// of leaking a new MongoClient per module instance.
+const globalForMongo = globalThis as unknown as {
+  __fixmateMongoClient?: MongoClient;
+};
+const client = (globalForMongo.__fixmateMongoClient ??= new MongoClient(
+  process.env.MONGODB_URI as string
+));
 const db = client.db("fixmate");
+
+/** True when the shared client's topology is in the connected state. */
+function isMongoConnected(): boolean {
+  const topology = (
+    client as unknown as {
+      topology?: { isConnected?: () => boolean };
+    }
+  ).topology;
+  return topology?.isConnected?.() ?? false;
+}
+
+let connectPromise: Promise<MongoClient> | null = null;
+
+/**
+ * Make sure the shared MongoClient is connected, reviving it when needed.
+ *
+ * Why this exists: when a connect attempt fails (server-selection timeout,
+ * transient network/DNS failure, a frozen serverless instance thawing with
+ * stale sockets), the driver closes the topology and every later operation
+ * throws MongoTopologyClosedError until someone calls connect() again —
+ * "Topology is closed" for the rest of the instance's life, which used to
+ * crash every dashboard/profile render into the root error page. Calling
+ * connect() creates a fresh topology whenever the client is not connected,
+ * so this revives a closed client. Concurrent callers share one attempt
+ * (the driver also dedupes via its own connection lock).
+ */
+export async function ensureMongoConnected(): Promise<void> {
+  if (isMongoConnected()) return;
+  connectPromise ??= client.connect().finally(() => {
+    connectPromise = null;
+  });
+  await connectPromise;
+}
+
+/**
+ * True for errors meaning "the Mongo client is not connected / its topology
+ * is closed", including when Better Auth wraps the driver error as `cause`.
+ */
+export function isMongoConnectionError(error: unknown): boolean {
+  let current: unknown = error;
+  for (let depth = 0; depth < 5 && current != null; depth++) {
+    const entry = current as {
+      name?: unknown;
+      message?: unknown;
+      cause?: unknown;
+    };
+    const name = typeof entry.name === "string" ? entry.name : "";
+    const message = typeof entry.message === "string" ? entry.message : "";
+    if (
+      name === "MongoTopologyClosedError" ||
+      name === "MongoNotConnectedError" ||
+      name === "MongoServerSelectionError"
+    ) {
+      return true;
+    }
+    if (
+      /topology is closed|client is closed|not connected/i.test(message)
+    ) {
+      return true;
+    }
+    current = entry.cause;
+  }
+  return false;
+}
 
 export const auth = betterAuth({
   emailAndPassword: {

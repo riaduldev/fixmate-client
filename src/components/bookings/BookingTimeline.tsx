@@ -35,10 +35,11 @@ function reachedStep(
 
   const lastKnown = [...(statusHistory ?? [])]
     .reverse()
-    .map((entry) => entry.status.toLowerCase())
+    // Legacy/partial history entries may lack a status — never throw on them.
+    .map((entry) => (entry?.status ?? "").toLowerCase())
     .find((entryStatus) => STEP_STATUSES.includes(entryStatus));
 
-  return STEP_STATUSES.indexOf(lastKnown ?? status.toLowerCase());
+  return STEP_STATUSES.indexOf(lastKnown ?? (status ?? "").toLowerCase());
 }
 
 /**

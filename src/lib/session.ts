@@ -4,7 +4,11 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 
-import { auth } from "@/lib/auth";
+import {
+  auth,
+  ensureMongoConnected,
+  isMongoConnectionError,
+} from "@/lib/auth";
 import { normalizeRole, ROLE_DASHBOARD, type UserRole } from "@/lib/roles";
 
 /**
@@ -14,12 +18,31 @@ import { normalizeRole, ROLE_DASHBOARD, type UserRole } from "@/lib/roles";
  * Fetches the session on every call to ensure the latest user state is always
  * available. This avoids issues with React's cache() hook and session
  * expiration that could cause dashboard data to disappear after initial render.
+ *
+ * The Mongo connection is verified (and revived when its topology was closed
+ * by a transient failure) before reading the session, and a topology-closed
+ * failure is retried once after reconnecting. Without this, one failed
+ * connect poisons the shared MongoClient for the rest of the serverless
+ * instance's life: every dashboard/profile render then throws
+ * MongoTopologyClosedError into the root error boundary ("Something went
+ * wrong") until the instance is recycled.
  */
 export const getSessionUser = async () => {
-  const session = await auth.api.getSession({
-    headers: await headers(),
-  });
-  return session?.user ?? null;
+  const requestHeaders = await headers();
+
+  // Revive a closed topology up front; if the reconnect itself fails, the
+  // getSession attempt below surfaces the real error through the retry path.
+  await ensureMongoConnected().catch(() => undefined);
+
+  try {
+    const session = await auth.api.getSession({ headers: requestHeaders });
+    return session?.user ?? null;
+  } catch (error) {
+    if (!isMongoConnectionError(error)) throw error;
+    await ensureMongoConnected();
+    const session = await auth.api.getSession({ headers: requestHeaders });
+    return session?.user ?? null;
+  }
 };
 
 /** Like getSessionUser(), but sends logged-out visitors to /sign-in. */

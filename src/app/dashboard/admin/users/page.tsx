@@ -73,8 +73,8 @@ export default function AdminUsersPage() {
   const users = (data ?? []).filter(
     (user) =>
       !needle ||
-      user.name.toLowerCase().includes(needle) ||
-      user.email.toLowerCase().includes(needle) ||
+      (user.name ?? "").toLowerCase().includes(needle) ||
+      (user.email ?? "").toLowerCase().includes(needle) ||
       (user.role ?? "").toLowerCase().includes(needle)
   );
 

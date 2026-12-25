@@ -44,20 +44,57 @@ function toList(value: string): string[] {
     .filter(Boolean);
 }
 
+/** Saved list value -> comma-separated text. Tolerates legacy documents
+ *  where the field is missing or was stored as a plain string. */
+function toTextList(value: unknown): string {
+  if (Array.isArray(value)) return value.join(", ");
+  return typeof value === "string" ? value : "";
+}
+
 export default function ProfilePage() {
   const router = useRouter();
-  const { data: session, isPending } = authClient.useSession();
+  const { data: session, isPending, error: sessionError, refetch } =
+    authClient.useSession();
   const user = session?.user;
 
   // Signed-out visitors go to sign-in first (and come back here afterwards).
+  // A failed session fetch (sessionError) is NOT proof of sign-out — a
+  // transient server error must not bounce a signed-in user to sign-in or
+  // blank this page; it gets a retry below instead.
   useEffect(() => {
-    if (!isPending && !user) {
+    if (!isPending && !user && !sessionError) {
       router.replace("/sign-in?callbackUrl=/dashboard/profile");
     }
-  }, [isPending, user, router]);
+  }, [isPending, user, router, sessionError]);
 
   if (isPending) {
     return <ProfileSkeleton />;
+  }
+
+  if (sessionError && !user) {
+    return (
+      <div className="mx-auto w-full max-w-2xl px-4 py-10 sm:px-6 sm:py-14">
+        <div
+          role="alert"
+          className="rounded-xl border border-border bg-card p-6 text-center shadow-lg shadow-slate-900/5"
+        >
+          <p className="font-semibold text-foreground">
+            We couldn’t load your profile
+          </p>
+          <p className="mt-1.5 text-sm text-muted-foreground">
+            Your session could not be verified just now. Please try again — if
+            you were signed out, you will be sent to sign-in.
+          </p>
+          <Button
+            type="button"
+            onClick={() => void refetch()}
+            className="mt-4 h-10 rounded-full px-6"
+          >
+            Try again
+          </Button>
+        </div>
+      </div>
+    );
   }
 
   if (!user) {
@@ -83,16 +120,14 @@ function ProfileForm({ user }: { user: ProfileUser }) {
   const [experience, setExperience] = useState(
     typeof user.experience === "number" ? String(user.experience) : ""
   );
-  const [skills, setSkills] = useState((user.skills ?? []).join(", "));
-  const [serviceAreas, setServiceAreas] = useState(
-    (user.serviceAreas ?? []).join(", ")
-  );
+  const [skills, setSkills] = useState(toTextList(user.skills));
+  const [serviceAreas, setServiceAreas] = useState(toTextList(user.serviceAreas));
   const [nameError, setNameError] = useState<string | undefined>(undefined);
   const [loading, setLoading] = useState(false);
   const [uploading, setUploading] = useState(false);
 
   const trimmedImage = image.trim();
-  const initials = (name.trim() || user.email)
+  const initials = (name.trim() || user.email || "")
     .split(/\s+/)
     .map((part) => part[0])
     .slice(0, 2)

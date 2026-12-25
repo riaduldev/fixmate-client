@@ -76,7 +76,7 @@ export default function AdminOverview() {
         />
         <StatsCard
           label="Pending services"
-          value={String(stats?.services.pending ?? 0)}
+          value={String(stats?.services?.pending ?? 0)}
           hint="Waiting for approval"
           icon={Layers}
         />
