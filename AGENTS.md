@@ -25,7 +25,6 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - `npx.cmd tsc --noEmit` — TypeScript typecheck.
 - `npm.cmd run build` — production build.
 - `npm.cmd run start` — production server.
-- `npm.cmd run seed` — `scripts/seed.js` (ES module).
 - No test runner exists.
 
 ### Framework quirks

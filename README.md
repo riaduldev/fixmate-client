@@ -206,12 +206,11 @@ fix-mate-client/
 │   │   ├── booking-messages.ts
 │   │   ├── image-upload.ts
 │   │   ├── initials.ts
-│   │   └── utils.ts          ← cn (clsx + tailwind-merge replacement)
+│   │   └── utils.ts          ← cn re-export (from the cn package)
 │   ├── constants/
-│   │   ├── categories.ts     ← 7 categories + icons (must match server seed)
+│   │   ├── categories.ts     ← 7 categories + icons (must match the server category list)
 │   │   ├── dashboard-nav.ts  ← nav items per role
-│   │   ├── service-filters.ts← service modes & sort options
-│   │   └── .gitkeep
+│   │   └── service-filters.ts← service modes & sort options
 │   ├── hooks/
 │   │   ├── use-api.ts        ← authenticated API caller (uses authFetch)
 │   │   └── use-dialog-focus.ts
@@ -222,9 +221,8 @@ fix-mate-client/
 │   │   ├── admin.ts          ← AdminStats, AdminUser, Payment interfaces
 │   │   └── analytics.ts      ← analytics data shapes (Admin/Customer/Technician)
 │   └── app/globals.css       ← Tailwind v4 tokens (colors, fonts, radii — CSS-first)
-├── scripts/
-│   └── seed.js               ← Demo data seeder (users + services + bookings + payments)
 ├── .env                      ← env vars (gitignored; see section 8)
+├── .env.example              ← env var names with placeholder values
 ├── .env.local                ← empty, gitignored (for local overrides)
 ├── package.json
 ├── next.config.ts            ← cacheComponents, reactCompiler, turbopack CSS, images.remotePatterns
@@ -292,9 +290,6 @@ npm.cmd run build     # next build
 
 # 6. Start production server
 npm.cmd run start     # next start
-
-# 7. Seed demo data (requires .env + running API server)
-npm.cmd run seed      # node scripts/seed.js
 ```
 
 ### Linux / macOS
@@ -306,7 +301,6 @@ npm run lint         # ESLint
 npx tsc --noEmit     # TypeScript typecheck
 npm run build        # Production build
 npm run start        # Production server
-npm run seed         # Seed demo data
 ```
 
 ---
@@ -336,8 +330,6 @@ MONGODB_URI=mongodb://localhost:27017
 NEXT_PUBLIC_API_URL=http://localhost:5000
 IMAGE_BB_API_KEY=your-imgbb-key
 ```
-
-> **Never publish seeded account passwords in documentation.** The seed script uses `SEED_ADMIN_PASSWORD`, `SEED_TECH_PASSWORD`, `SEED_CUSTOMER_PASSWORD` from the `.env` file. These are **not** included in this README.
 
 ---
 
@@ -446,7 +438,6 @@ Errors throw `ApiError` with `{ status, message }` (from `src/lib/auth-fetch.ts`
 | `npm.cmd run start` | Start production server (`next start`). |
 | `npm.cmd run lint` | ESLint — flat config (`eslint.config.mjs`). |
 | `npx.cmd tsc --noEmit` | TypeScript type-check (no emit). |
-| `npm.cmd run seed` | Seed demo data (users + services + bookings + payments). Requires `.env` with `MONGODB_URI`, `BETTER_AUTH_URL`, `NEXT_PUBLIC_API_URL`, and `SEED_ADMIN_PASSWORD`, `SEED_TECH_PASSWORD`, `SEED_CUSTOMER_PASSWORD`. Run from `fix-mate-client/`. |
 
 > **Server scripts**: `fix-mate-server/` has no test runner (`npm test` is a placeholder `exit 1`). Verification is manual via `curl http://localhost:5000/api/services?limit=6` and `node --check index.js`.
 
@@ -494,8 +485,8 @@ The client is configured for Vercel with the following environment variables (ad
 | Issue | Cause | Fix |
 |---|---|---|
 | `403 INVALID_ORIGIN` during sign-in/sign-up | Better Auth `Origin` header not matching server URL | Add `Origin: http://localhost:3000` (or the dev server URL) to request headers. In curl: `-H "Origin: http://localhost:3000"`. |
-| `422 USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL` | Duplicate email sign-up | Use a different email, or delete the existing user/session from MongoDB and re-seed. |
-| Services not appearing on `/services` | Backend `approvalStatus` not `"approved"` or `isAvailable` not `true` | Ensure services are seeded with `approvalStatus: "approved"` and `isAvailable: true` (admin PATCH). |
+| `422 USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL` | Duplicate email sign-up | Use a different email, or delete the existing user/session from MongoDB. |
+| Services not appearing on `/services` | Backend `approvalStatus` not `"approved"` or `isAvailable` not `true` | Ensure services are approved with `approvalStatus: "approved"` and `isAvailable: true` (admin PATCH). |
 | `useSearchParams()` error in Next.js 16 | `useSearchParams()` must be inside `<Suspense>` | Wrap the form/page in `<Suspense>` boundary (see `SignInPage`, `ServicesPage`, `HomePage`). |
 | Dynamic data inside Suspense throws during prerender | Forgetting `await connection()` outside try/catch | Add `await connection()` from `next/server` at the top of the async function, **outside** `try/catch` (see `ServiceDetailsPage`, `FeaturedServices`). |
 | `params`/`searchParams` are Promises in App Router | Next.js 16 Promises for dynamic params | Always `await` them: `const { id } = await params;` or `const searchParams = await useSearchParams();`. |
@@ -525,10 +516,6 @@ The client is configured for Vercel with the following environment variables (ad
 - **Role-based middleware** (`verifyAdmin`, `verifyTechnician`, `verifyCustomer`) check `req.user.role` (403 if mismatch). Never trust a `role` field sent in request bodies.
 - **CORS** — configured with `CLIENT_ORIGIN` and `credentials: true`. Misconfigured CORS will block authenticated requests.
 - **MongoDB** — the `fixmate` db is the single source of truth. Collections: `user`, `session`, `account`, `verification`, `services`, `bookings`, `payments`, `reviews`. Never create a separate `users` collection.
-
-### Demo Data
-
-- Seed script (`scripts/seed.js`) creates demo users with passwords from `SEED_*_PASSWORD` env vars. Demo payment records are marked `demo: true` with fake Stripe IDs (`pi_demo_*`, `cs_demo_*`). **Do not use real Stripe keys in demo data.**
 
 ---
 
