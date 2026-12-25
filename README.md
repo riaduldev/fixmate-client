@@ -5,7 +5,9 @@
 **Full-stack device & home-appliance repair marketplace**  
 Next.js 16 (App Router) · Express 5 · MongoDB · Better Auth (JWKS/JWT) · Stripe Webhooks
 
-[Architecture](#architecture) · [Key Workflows](#key-workflows) · [Quick Start](#quick-start) · [Security & Reliability](#security--reliability) · [API Reference](#api-reference)
+[Architecture](#architecture) · [Key Workflows](#key-workflows) · [Demo Accounts](#demo-accounts) · [Quick Start](#quick-start) · [Security & Reliability](#security--reliability) · [API Reference](#api-reference)
+
+[Portfolio](https://riaduldev.vercel.app) · [GitHub](https://github.com/riaduldev) · [LinkedIn](https://www.linkedin.com/in/riaduldev365)
 
 </div>
 
@@ -62,6 +64,20 @@ Browser
 | **Customer** | Search/filter/sort/paginate services; book with address & date; track timeline (`requested` → `accepted` → `in-progress` → `completed` / `rejected` / `cancelled`); pay via Stripe Checkout; download PDF invoices; review paid completed jobs; manage favorites. |
 | **Technician** | Create/edit/hide/delete listings (edits reset `approvalStatus` to `pending`); accept/reject requests; set `finalAmount` on completion; message customers; view earnings analytics; display `isVerified` badge. |
 | **Admin** | Approve/reject services & toggle availability; manage users, roles, and technician verification; inspect bookings, transactions, and platform analytics. |
+
+---
+
+## Demo Accounts
+
+Use these seeded/staging credentials to test role-based flows (note that dev-only one-click demo sign-in is disabled outside `development`):
+
+| Role | Email | Password |
+| --- | --- | --- |
+| **Technician** | `xuhocuwywy@mailinator.com` | `Pa$$w0rd!` |
+| **Customer** | `feleteg@mailinator.com` | `Pa$$w0rd!` |
+| **Admin** | `xesajapo@mailinator.com` | `Pa$$w0rd!` |
+
+> Testing only — Mailinator is a public inbox, so do not reuse these credentials in production.
 
 ---
 
@@ -172,3 +188,13 @@ Most JSON endpoints return `{ statusCode, success, message, data }`; `authFetch`
 - **`422 USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL`:** Email is already registered in Better Auth's `user` collection.
 - **Webhook not fulfilling payments:** Verify `STRIPE_WEBHOOK_SECRET`, raw body parsing on `/api/payments/webhook`, and unique indexes on `payments.bookingId` and `payments.stripeSessionId`.
 - **Stale role in API calls:** Confirm Express reads `req.user.role` from MongoDB after JWKS verification rather than trusting client state.
+
+---
+
+## Author
+
+**Riadul Islam**
+
+- Portfolio: [riaduldev.vercel.app](https://riaduldev.vercel.app)
+- GitHub: [github.com/riaduldev](https://github.com/riaduldev)
+- LinkedIn: [linkedin.com/in/riaduldev365](https://www.linkedin.com/in/riaduldev365)
