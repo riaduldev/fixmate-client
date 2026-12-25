@@ -7,7 +7,9 @@ import FeaturedServices, {
 import HowItWorks from "@/components/home/HowItWorks";
 import Categories from "@/components/home/Categories";
 import WhyChooseUs from "@/components/home/WhyChooseUs";
-import Testimonials from "@/components/home/Testimonials";
+import Testimonials, {
+  TestimonialsSkeleton,
+} from "@/components/home/Testimonials";
 import SectionHeading from "@/components/ui/section-heading";
 
 export const metadata: Metadata = {
@@ -19,7 +21,8 @@ export const metadata: Metadata = {
 /**
  * Home page (/): hero, dynamic featured services (latest 6 approved +
  * available, streamed in behind Suspense), how-it-works, categories,
- * trust points and sample testimonials.
+ * trust points and the latest real customer reviews (also streamed in
+ * behind Suspense; hidden until the first review exists).
  */
 export default function HomePage() {
   return (
@@ -44,7 +47,12 @@ export default function HomePage() {
       <HowItWorks />
       <Categories />
       <WhyChooseUs />
-      <Testimonials />
+
+      {/* Latest real reviews fetch on the server; skeleton while loading,
+          and the section hides itself when there are no reviews yet. */}
+      <Suspense fallback={<TestimonialsSkeleton />}>
+        <Testimonials />
+      </Suspense>
     </main>
   );
 }

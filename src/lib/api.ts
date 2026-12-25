@@ -1,3 +1,4 @@
+import type { LatestReview } from "@/types/review";
 import type { ApiResponse, Service, ServicesPage } from "@/types/service";
 import type {
   TechnicianProfile,
@@ -113,6 +114,23 @@ export async function getTechnicianServices(id: string): Promise<Service[]> {
   }
 
   const body = (await response.json()) as ApiResponse<Service[]>;
+  return body.data ?? [];
+}
+
+/**
+ * Newest real customer reviews (completed + paid bookings, newest first)
+ * for the home page "What Customers Say" section. Throws on network/server
+ * errors so callers can hide the section instead of breaking the page.
+ */
+export async function getLatestReviews(limit = 3): Promise<LatestReview[]> {
+  const response = await fetch(
+    `${API_BASE_URL}/api/reviews/latest?limit=${limit}`
+  );
+  if (!response.ok) {
+    throw new Error(`Failed to fetch latest reviews (${response.status})`);
+  }
+
+  const body = (await response.json()) as ApiResponse<LatestReview[]>;
   return body.data ?? [];
 }
 
