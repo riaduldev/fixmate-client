@@ -81,7 +81,34 @@ export function isMongoConnectionError(error: unknown): boolean {
   return false;
 }
 
+/** True for strings that parse as an https URL (used to reject arbitrary
+ *  image URLs — e.g. http:// or javascript: — stored on user profiles). */
+function isHttpsUrl(value: string): boolean {
+  try {
+    return new URL(value).protocol === "https:";
+  } catch {
+    return false;
+  }
+}
+
 export const auth = betterAuth({
+  // Explicitly enabled (Better Auth only enables it by default in
+  // production): 100 requests/minute/IP baseline, with Better Auth's
+  // stricter built-in rules for sensitive endpoints on top. This is the
+  // brute-force protection for sign-in/sign-up/token endpoints.
+  rateLimit: {
+    enabled: true,
+    window: 60,
+    max: 100,
+    // Explicit per-endpoint rules (Better Auth's built-in sign-up rule is
+    // stricter than a shared-IP classroom/demo easily satisfies). Sign-in
+    // stays tight against credential stuffing; sign-up allows legitimate
+    // bursts while still capping automated account creation.
+    customRules: {
+      "/sign-in/email": { window: 60, max: 10 },
+      "/sign-up/email": { window: 60, max: 10 },
+    },
+  },
   emailAndPassword: {
     enabled: true,
     // Spec password policy starts at 6 characters (Better Auth default is 8).
@@ -150,14 +177,27 @@ export const auth = betterAuth({
   // Better Auth merges hook results over the original data, so deleting a
   // key there would not actually remove it.) Promoting someone to admin
   // must happen separately through a trusted admin-only process.
+  // Also strips a non-https `image` on update/sign-up so arbitrary URLs
+  // (http trackers, javascript:, data:) can never be stored on a profile;
+  // legitimate uploads (ImgBB/Google avatars) are always https.
   hooks: {
     before: createAuthMiddleware(async (ctx) => {
       if (
-        ctx.path === "/update-user" &&
+        (ctx.path === "/update-user" || ctx.path === "/sign-up/email") &&
         ctx.body &&
         typeof ctx.body === "object"
       ) {
-        delete (ctx.body as Record<string, unknown>).role;
+        const body = ctx.body as Record<string, unknown>;
+        if (ctx.path === "/update-user") {
+          delete body.role;
+        }
+        if (
+          typeof body.image === "string" &&
+          body.image.trim() &&
+          !isHttpsUrl(body.image.trim())
+        ) {
+          delete body.image;
+        }
       }
     }),
   },

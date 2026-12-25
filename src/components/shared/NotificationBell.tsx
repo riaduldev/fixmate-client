@@ -45,7 +45,7 @@ export default function NotificationBell({
   const router = useRouter();
 
   const fetchNotifications = useCallback(
-    () => authFetch<Notification[]>("/api/notifications"),
+    () => authFetch<Notification[]>("/api/users/notifications"),
     []
   );
 
@@ -107,7 +107,7 @@ export default function NotificationBell({
 
   async function markRead(id: string) {
     try {
-      await authFetch(`/api/notifications/${id}/read`, { method: "PATCH" });
+      await authFetch(`/api/users/notifications/${encodeURIComponent(id)}/read`, { method: "PATCH" });
       setItems((previous) =>
         previous.map((notification) =>
           notification.id === id
@@ -125,7 +125,7 @@ export default function NotificationBell({
 
     setUpdating(true);
     try {
-      await authFetch("/api/notifications/read-all", { method: "PATCH" });
+      await authFetch("/api/users/notifications/read-all", { method: "PATCH" });
       setItems((previous) =>
         previous.map((notification) => ({ ...notification, isRead: true }))
       );
